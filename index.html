@@ -207,7 +207,40 @@ function applyLanguage(){
  setupFilters('gp');setupFilters('lp');render('gp');render('lp');renderPA();renderOutlookNews();
 }
 $('langBtn').onclick=()=>{lang=lang==='en'?'kr':'en';applyLanguage()};
-$('excelBtn').onclick=()=>{let rows=[...DATA.gps,...DATA.lps],keys=[...new Set(rows.flatMap(Object.keys))],csv=[keys.join(','),...rows.map(o=>keys.map(k=>'"'+String(o[k]??'').replaceAll('"','""')+'"').join(','))].join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Daishin_GP_LP_Dashboard_Export.csv';a.click();URL.revokeObjectURL(a.href)};
+$('excelBtn').onclick=()=>{
+ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+ const colName=n=>{let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};
+ const makeSheet=(name,rows,subtitle)=>{
+  const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
+  const colCount=Math.max(keys.length,1), lastCol=colName(colCount), lastRow=4+rows.length;
+  const widths=keys.map(k=>Math.min(260,Math.max(90,String(k).length*8+26)));
+  const cols=widths.map(w=>'<Column ss:Width="'+w+'"/>').join('');
+  const title='<Row ss:Height="30"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Title"><Data ss:Type="String">'+esc(name)+'</Data></Cell></Row>';
+  const sub='<Row ss:Height="24"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Subtitle"><Data ss:Type="String">'+esc(subtitle)+'</Data></Cell></Row>';
+  const blank='<Row ss:Height="8"><Cell><Data ss:Type="String"></Data></Cell></Row>';
+  const header='<Row ss:Height="32">'+keys.map(k=>'<Cell ss:StyleID="Header"><Data ss:Type="String">'+esc(k)+'</Data></Cell>').join('')+'</Row>';
+  const body=rows.map((o,i)=>'<Row ss:Height="22">'+keys.map(k=>'<Cell ss:StyleID="'+(i%2?'BodyAlt':'Body')+'"><Data ss:Type="String">'+esc(o[k]??'')+'</Data></Cell>').join('')+'</Row>').join('');
+  return '<Worksheet ss:Name="'+esc(name)+'"><Table ss:ExpandedColumnCount="'+colCount+'" ss:ExpandedRowCount="'+lastRow+'" x:FullColumns="1" x:FullRows="1">'+cols+title+sub+blank+header+body+'</Table>'+
+   '<AutoFilter x:Range="R4C1:R'+lastRow+'C'+colCount+'"/>'+
+   '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/></PageSetup><FitToPage/><Print><ValidPrinterInfo/><HorizontalResolution>600</HorizontalResolution><VerticalResolution>600</VerticalResolution></Print><FreezePanes/><FrozenNoSplit/><SplitHorizontal>4</SplitHorizontal><TopRowBottomPane>4</TopRowBottomPane><ActivePane>2</ActivePane><Panes><Pane><Number>3</Number><ActiveRow>4</ActiveRow><ActiveCol>0</ActiveCol></Pane></Panes></WorksheetOptions></Worksheet>';
+ };
+ const styles='<Styles>'+
+ '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="Aptos" ss:Size="10" ss:Color="#243247"/></Style>'+
+ '<Style ss:ID="Title"><Font ss:FontName="Aptos Display" ss:Size="18" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#17365D" ss:Pattern="Solid"/><Alignment ss:Vertical="Center" ss:Horizontal="Left"/></Style>'+
+ '<Style ss:ID="Subtitle"><Font ss:FontName="Aptos" ss:Size="10" ss:Italic="1" ss:Color="#44546A"/><Interior ss:Color="#DCE6F1" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>'+
+ '<Style ss:ID="Header"><Font ss:FontName="Aptos" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#4472C4" ss:Pattern="Solid"/><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#17365D"/></Borders></Style>'+
+ '<Style ss:ID="Body"><Alignment ss:Vertical="Top" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5EAF0"/></Borders></Style>'+
+ '<Style ss:ID="BodyAlt"><Interior ss:Color="#F3F6FA" ss:Pattern="Solid"/><Alignment ss:Vertical="Top" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5EAF0"/></Borders></Style>'+
+ '</Styles>';
+ const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'+
+ '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">'+styles+
+ makeSheet('GP Pipeline',DATA.gps,'DAISHIN | GP PIPELINE  •  Records: '+DATA.gps.length)+
+ makeSheet('LP Pipeline',DATA.lps,'DAISHIN | LP PIPELINE  •  Records: '+DATA.lps.length)+'</Workbook>';
+ const blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Daishin_GP_LP_Dashboard_Export.xls';a.style.display='none';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
 
 
 function renderOutlookNews(){
