@@ -1,4 +1,60 @@
 {
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-17T22:28:32.456009+00:00",
+  "items": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVG5FdklUdDdKSmpLWDhyZ1huT2lTUUwzRm0yNUp0Zno1VUowQ3RycC13bmdmbFBYb3FRWldVdG9mZVllYTFvUmFuUlBIMl9YejdNYllhSkFQclRpeDhEWTZITmNRQndOWFlHWlFmZC1BdU15bTVZNXR1X2FXY1ZQS3hVeTNrTG90RXRiWkY2TlZQcGRLRjVRb2p5RTI1REhoU0dwbDdzOVFlOWlscHJHWDhrV1Rnd0V0WVRkR1JoWEc5YmgzWW56SWxNMVN5djJCT0UycQ?oc=5",
+      "date": "17 Dec 2026",
+      "published_ts": 1797474278.0,
+      "source": "ION Analytics",
+      "title_en": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview - ION Analytics",
+      "desc_en": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview ION Analytics",
+      "title_ko": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview - ION Analytics",
+      "desc_ko": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview ION Analytics",
+      "kind": "research"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBkSktJMmpta1g0LWJoakg0SkZROXJmOFI5SC1BUGtOUmloS19KbkhMYV82c1FxNkNRY3dLUXRXcW9XZXk4OFVuV19tMW4xNW5fdXc?oc=5",
+      "date": "12 Nov 2026",
+      "published_ts": 1794470400.0,
+      "source": "매일경제",
+      "title_ko": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" - 매일경제",
+      "desc_ko": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" 매일경제",
+      "title_en": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" - 매일경제",
+      "desc_en": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" 매일경제",
+      "kind": "news"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBWMi1XMlZERUp2MlU2UkY2Z2E4ak1aX1lYT0Q5VlJ4UXVJNk43QUdTd25wM3ZhQWl6cXVpaFhFMkNKdjFPbXFCWkJVQ1BNa2l6REhoeE9aWQ?oc=5",
+      "date": "18 Oct 2026",
+      "published_ts": 1792306800.0,
+      "source": "서울경제",
+      "title_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
+      "desc_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
+      "title_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
+      "desc_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
+      "kind": "news"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUlM5SkIxU0VVdElFcnhVYTJHdWhIS01QaXNNWjNCdWs5OEtab0pZYnBhYTJuUXVpV0RJQ3UtN0hHTTh1OWQzd0JaRmYtalJaN0IwRGMwUm1rWHBrY1NPSmRKdFRSS0wyWXN2U24xRm5RZTRxZU04bnRnQUZyU3lDSFdqQ1pib3p2SmhZZHpDX0g?oc=5",
+      "date": "17 Dec 2026",
+      "published_ts": 1797510567.0,
+      "source": "PEI Private Equity",
+      "title_en": "FirstPoint hires new private credit partner - PEI Private Equity",
+      "desc_en": "FirstPoint hires new private credit partner PEI Private Equity",
+      "title_ko": "FirstPoint hires new private credit partner - PEI Private Equity",
+      "desc_ko": "FirstPoint hires new private credit partner PEI Private Equity",
+      "kind": "news"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0tSUR2SXdwRjdiS0hSOUdaRldtRnEzbmNIYVp2NUhIRE4xY3NKUWtIc0pfRmNXcEJEb1FOTGJBOVM2c0xIRmN0Vklqa1VPbXpTblQyZjFCdVIzdDd4ZENjYktaM3FMR2RySjNyYTFWaHJGTU5vZEE?oc=5",
+      "date": "16 Dec 2026",
+      "published_ts": 1797426300.0,
+      "source": "KED Global",
+      "title_en": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
+      "desc_en": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global",
+      "title_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
+      "desc_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global",
+      "kind": "news"
+    }
+  ]
 }
