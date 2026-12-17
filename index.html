@@ -241,6 +241,6 @@ function renderOutlookNews(){
  $('outlookNewsNote').textContent=kr?'요약은 링크된 발행기관의 공개 자료를 기준으로 작성했습니다. 기사·보고서의 발행일은 각 원문에 표시된 날짜이며, 당일 신규 발행물이 없는 경우 가장 최근에 확인 가능한 관련 자료를 포함합니다.':'Summaries are based on the linked publishers’ public materials. Dates reflect the source publication dates; where no new item was available on the current day, the most recent relevant source verified is shown.';
 }
 function renderPA(){ $('paBody').innerHTML=DATA.pa.map(r=>`<tr>${[...r,'',''].map(x=>`<td contenteditable="${editing}">${esc(x)}</td>`).join('')}</tr>`).join('')}
-setupFilters('gp');setupFilters('lp');$('gpCount').textContent=DATA.gps.length;$('lpCount').textContent=DATA.lps.length;render('gp');render('lp');renderPA();
+setupFilters('gp');setupFilters('lp');$('gpCount').textContent=DATA.gps.length;$('lpCount').textContent=DATA.lps.length;render('gp');render('lp');renderPA();renderOutlookNews();
 
 </script></body></html>
