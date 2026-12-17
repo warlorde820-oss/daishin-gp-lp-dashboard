@@ -19,6 +19,20 @@ NEWS_QUERIES = [
 ]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DaishinDashboard/1.0)"}
 
+# Canonical article URLs for known stories. Avoid linking to publisher homepages
+# or Google News redirect wrappers when a verified article page is available.
+CANONICAL_ARTICLE_URLS = {
+    "nps singapore office becomes asia-pacific alternative investment hub":
+        "https://en.sedaily.com/market/2026/12/15/nps-singapore-office-becomes-asia-pacific-alternative",
+}
+
+def canonical_article_url(title, url):
+    normalized = re.sub(r"\s+", " ", (title or "").lower()).strip()
+    for headline, article_url in CANONICAL_ARTICLE_URLS.items():
+        if headline in normalized:
+            return article_url
+    return url
+
 class TextOnly(HTMLParser):
     def __init__(self): super().__init__(); self.parts=[]
     def handle_data(self, data): self.parts.append(data)
@@ -53,8 +67,40 @@ def fetch(query, hl="en-US", gl="US", ceid="US:en"):
         except Exception: stamp=0; date=pub
         source=item.find("source"); source_name=clean_text(source.text if source is not None else "")
         if title and url.startswith("http"):
+            url = canonical_article_url(title, url)
             rows.append({"title":title,"desc":summary(desc,title),"url":url,"date":date,"published_ts":stamp,"source":source_name})
     return rows
+
+def article_page_title(url, fallback):
+    """Read the publisher page title so the dashboard headline matches the linked article."""
+    if not url or not url.startswith("https://"):
+        return fallback
+    try:
+        req=urllib.request.Request(url,headers=HEADERS)
+        with urllib.request.urlopen(req,timeout=15) as response:
+            raw=response.read(300000).decode("utf-8",errors="replace")
+        patterns=[r'<meta[^>]+property=[\"\']og:title[\"\'][^>]+content=[\"\']([^\"\']+)',
+                  r'<meta[^>]+content=[\"\']([^\"\']+)[\"\'][^>]+property=[\"\']og:title[\"\']',
+                  r'<title[^>]*>(.*?)</title>']
+        for pattern in patterns:
+            m=re.search(pattern,raw,re.I|re.S)
+            if m:
+                value=clean_text(m.group(1))
+                if value: return value
+    except Exception as exc:
+        print(f"Article title fetch failed ({url}): {exc}")
+    return fallback
+
+def display_headline(article_title, publisher):
+    """Keep the article's actual headline and append its publisher after a dash."""
+    title = clean_text(article_title)
+    publisher = clean_text(publisher)
+    if not publisher:
+        return title
+    # Avoid duplicate publisher suffixes if the source page already includes one.
+    suffix = re.compile(r"\s+[–—-]\s+" + re.escape(publisher) + r"\s*$", re.I)
+    title = suffix.sub("", title).strip()
+    return f"{title} - {publisher}"
 
 def collect(queries):
     merged={}
@@ -71,6 +117,10 @@ def collect(queries):
     result=[]
     for rec in merged.values():
         rec.setdefault("title_en",rec.get("title_ko","")); rec.setdefault("title_ko",rec.get("title_en",""))
+        exact_title=article_page_title(rec.get("url"), rec.get("title_en") or rec.get("title_ko") or "")
+        headline=display_headline(exact_title, rec.get("source", ""))
+        rec["title_en"]=headline
+        rec["title_ko"]=headline
         rec.setdefault("desc_en",rec.get("desc_ko", "")); rec.setdefault("desc_ko",rec.get("desc_en", ""))
         result.append(rec)
     return sorted(result,key=lambda x:x.get("published_ts",0),reverse=True)
