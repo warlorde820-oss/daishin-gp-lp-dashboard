@@ -208,19 +208,63 @@ function applyLanguage(){
 }
 $('langBtn').onclick=()=>{lang=lang==='en'?'kr':'en';applyLanguage()};
 $('excelBtn').onclick=()=>{
+ const kr=lang==='kr';
  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  const colName=n=>{let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};
+ const HEADER_KR={
+  'GP Name':'GP명','HQ Country':'본사 국가','HQ City':'본사 도시','APAC HQ / Offices (verify before outreach)':'아시아태평양 본사 / 사무소 (접촉 전 확인)',
+  'Primary Strategies':'주요 투자전략','Firm AUM (USD bn)':'회사 전체 운용자산 (USD 십억)','AUM Currency':'운용자산 통화','AUM As Of':'운용자산 기준일',
+  '5Y PE Fundraising (USD bn)':'최근 5년 사모펀드 모집액 (USD 십억)','Fundraising Currency':'모집액 통화','Fundraising Period / Basis':'모집 기간 / 산정 기준',
+  'Homepage':'홈페이지','Public Contact / IR Page':'공개 연락처 / IR 페이지','Source / Verification Note':'출처 / 확인 비고','Confidence':'신뢰도',
+  'Manual Notes / 수기 메모':'수기 메모','Last Edited / 수정일':'최종 수정일','Change Type / 변경 구분':'변경 구분','Office Address (PDF reference)':'사무실 주소 (PDF 참조)',
+  'Public Contact (PDF reference)':'공개 연락처 (PDF 참조)','Website':'웹사이트','Office Verification':'사무소 정보 확인','GP Type / Strategy':'GP 유형 / 투자전략',
+  'Primary Markets':'주요 투자시장','APAC HQ / Key Office':'아시아태평양 본사 / 주요 사무소','Office Address':'사무실 주소','Public Contact':'공개 연락처',
+  'AUM':'운용자산','AUM (in USD)':'운용자산 (USD)','Capital managed / fund size':'운용자산 / 펀드 규모','AUM scope & as-of':'운용자산 범위 및 기준일',
+  'Coverage / note':'커버리지 / 비고','Source':'출처','Record status':'데이터 상태','Latest GP Report':'최신 GP 보고서','Latest GP Report Date':'최신 GP 보고서 날짜',
+  'Latest GP Report URL':'최신 GP 보고서 링크','Latest GP Report Note':'최신 GP 보고서 비고','2027 Market Outlook':'2027년 시장 전망','2027 Market Outlook URL':'2027년 시장 전망 링크',
+  'LP Name (EN)':'LP명 (영문)','LP Name (KR)':'LP명 (국문)','LP Name':'LP명','Institution Type':'기관 유형','HQ / Location':'본사 / 소재지',
+  'Institutional AUM':'기관 운용자산','AUM As Of / Basis':'운용자산 기준일 / 기준','Known / Potential Private Markets Appetite':'확인된 / 잠재 사모시장 투자 수요',
+  'Relevant Contact Route / Team (public only)':'관련 연락 경로 / 담당 부서 (공개 정보만)','Source / Contact Page':'출처 / 연락처 페이지',
+  'Country / Region':'국가 / 지역','Total AUM / FUM':'총 운용자산 / FUM','Mandate / Private Markets Appetite':'투자 위임 / 사모시장 투자 수요',
+  'HQ / Key Office':'본사 / 주요 사무소','LP Type':'LP 유형','AUM (USD)':'운용자산 (USD)','Private capital allocation':'사모자산 배정액',
+  'Commitment / co-invest focus':'출자 / 공동투자 중점 분야','Latest reported date':'최근 공시일','Relationship status':'관계 진행 상태',
+  'Last reviewed':'최근 검토일','Owner / next action':'담당자 / 다음 조치','AUM USD Conversion Basis':'AUM의 USD 환산 기준',
+  'Latest LP Report':'최신 LP 보고서','Latest LP Report Date':'최신 LP 보고서 날짜','Latest LP Report URL':'최신 LP 보고서 링크'
+ };
+ const PHRASE_KR=[
+  [/Research prospect \/ not contacted/gi,'리서치 대상 / 미접촉'],[/Research prospect/gi,'리서치 대상'],[/not contacted/gi,'미접촉'],
+  [/Not separately disclosed \/ not verified/gi,'별도 공시되지 않음 / 미확인'],[/Not separately disclosed/gi,'별도 공시되지 않음'],
+  [/Not captured in PDF; verify official office directory/gi,'PDF에 미수록; 공식 사무소 목록 확인 필요'],[/Not captured in PDF/gi,'PDF에 미수록'],
+  [/verify official office directory/gi,'공식 사무소 목록 확인 필요'],[/verify mandate and contact/gi,'투자 위임 및 연락처 확인 필요'],
+  [/Owner not assigned/gi,'담당자 미지정'],[/not verified/gi,'미확인'],[/not recorded/gi,'기록 없음'],[/not disclosed/gi,'공개되지 않음'],
+  [/public snapshot/gi,'공개 자료 기준'],[/period differs/gi,'기준 기간 상이'],[/not PM-only/gi,'사모시장 전용 수치 아님'],
+  [/Firm AUM/gi,'회사 전체 운용자산'],[/5Y PE fundraising/gi,'최근 5년 사모펀드 모집액'],[/PDF reference/gi,'PDF 참조'],
+  [/official Q3 2026 earnings release/gi,'2026년 3분기 공식 실적 발표'],[/official Q3 2026 announcement/gi,'2026년 3분기 공식 발표'],[/official Q3 2026 results/gi,'2026년 3분기 공식 실적'],[/official November 2026 investor presentation/gi,'2026년 11월 공식 투자자 프레젠테이션'],[/AUM and capital raised/gi,'운용자산 및 자금 모집액'],[/total AUM/gi,'총 운용자산'],[/fee-generating AUM/gi,'수수료 수익 창출 운용자산'],[/firm AUM snapshot/gi,'회사 전체 운용자산 공개 자료'],[/Public AUM snapshot/gi,'공개된 운용자산 자료'],[/verify latest filing before outreach/gi,'접촉 전 최신 공시 확인 필요'],[/verify official source/gi,'공식 출처 확인 필요'],[/before formal LP outreach/gi,'공식 LP 접촉 전'],[/current specific report was not verified in this pass/gi,'이번 확인 과정에서 최신 개별 보고서는 확인되지 않음'],[/a current specific report was not verified in this pass/gi,'이번 확인 과정에서 최신 개별 보고서는 확인되지 않음'],[/Official IR \/ website route only/gi,'공식 IR / 웹사이트 경로만 확인'],[/official investment management statistics \/ fund overview/gi,'공식 투자 운용 통계 / 기금 개요'],[/Latest public annual \/ investment report route/gi,'최신 공개 연차보고서 / 투자보고서 경로'],[/Global PE/gi,'글로벌 사모투자'],[/Private markets exposure to be verified/gi,'사모시장 투자 현황 확인 필요'],[/Software buyout/gi,'소프트웨어 바이아웃'],[/Software & services buyout/gi,'소프트웨어 및 서비스 바이아웃'],[/Software growth/gi,'소프트웨어 성장투자'],[/operational improvement/gi,'운영 개선'],[/Large-cap buyout/gi,'대형 바이아웃'],[/Buyout/gi,'바이아웃'],[/growth/gi,'성장투자'],[/infrastructure/gi,'인프라'],[/real estate/gi,'부동산'],[/credit/gi,'크레딧'],[/private debt/gi,'사모대출'],[/private credit/gi,'사모 크레딧'],[/secondaries/gi,'세컨더리'],[/venture/gi,'벤처'],[/impact/gi,'임팩트 투자'],[/hedge funds/gi,'헤지펀드'],[/PEI 300/gi,'PEI 300'],[/official/gi,'공식'],[/as of/gi,'기준'],[/end-Sep/gi,'9월 말'],[/year-end assets/gi,'연말 자산'],[/reported in news coverage/gi,'언론 보도 기준'],[/included as major potential institutional LP/gi,'주요 잠재 기관 LP로 포함'],[/company total assets not equated to investable LP AUM/gi,'회사 총자산을 LP 투자 가능 운용자산과 동일시하지 않음'],[/no verified separate LP AUM figure inserted/gi,'별도로 검증된 LP 운용자산 수치는 기재하지 않음'],[/distinct pools and mandates; AUM not consolidated here/gi,'자금 풀과 투자 위임이 구분되므로 운용자산을 여기서 합산하지 않음'],[/High/gi,'높음'],[/Medium/gi,'보통'],[/Low/gi,'낮음'],[/Global/gi,'글로벌'],[/United States/gi,'미국'],[/South Korea/gi,'대한민국'],
+  [/Hong Kong/gi,'홍콩'],[/Singapore/gi,'싱가포르'],[/Japan/gi,'일본'],[/Australia/gi,'호주'],[/United Kingdom/gi,'영국'],[/China/gi,'중국'],[/India/gi,'인도']
+ ];
+ const exportCell=(key,value,obj)=>{
+  if(value==null||value==='')return '';
+  if(!kr)return String(value);
+  if(key==='LP Name (EN)'||key==='LP Name')return obj['LP Name (KR)']||String(value);
+  let v=translateCell(key,value,obj);
+  if(v==null)return '';
+  v=String(v);
+  PHRASE_KR.forEach(([re,to])=>{v=v.replace(re,to)});
+  return v;
+ };
  const makeSheet=(name,rows,subtitle)=>{
   const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
-  const colCount=Math.max(keys.length,1), lastCol=colName(colCount), lastRow=4+rows.length;
-  const widths=keys.map(k=>Math.min(260,Math.max(90,String(k).length*8+26)));
+  const sheetName=kr?(name==='GP Pipeline'?'GP 파이프라인':'LP 파이프라인'):name;
+  const colCount=Math.max(keys.length,1), lastRow=4+rows.length;
+  const widths=keys.map(k=>Math.min(260,Math.max(90,String(kr?(HEADER_KR[k]||k):k).length*8+26)));
   const cols=widths.map(w=>'<Column ss:Width="'+w+'"/>').join('');
-  const title='<Row ss:Height="30"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Title"><Data ss:Type="String">'+esc(name)+'</Data></Cell></Row>';
-  const sub='<Row ss:Height="24"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Subtitle"><Data ss:Type="String">'+esc(subtitle)+'</Data></Cell></Row>';
+  const title='<Row ss:Height="30"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Title"><Data ss:Type="String">'+esc(sheetName)+'</Data></Cell></Row>';
+  const subText=kr?('DAISHIN | '+sheetName+'  •  전체 '+rows.length+'건'):('DAISHIN | '+name.toUpperCase()+'  •  Records: '+rows.length);
+  const sub='<Row ss:Height="24"><Cell ss:MergeAcross="'+(colCount-1)+'" ss:StyleID="Subtitle"><Data ss:Type="String">'+esc(subText)+'</Data></Cell></Row>';
   const blank='<Row ss:Height="8"><Cell><Data ss:Type="String"></Data></Cell></Row>';
-  const header='<Row ss:Height="32">'+keys.map(k=>'<Cell ss:StyleID="Header"><Data ss:Type="String">'+esc(k)+'</Data></Cell>').join('')+'</Row>';
-  const body=rows.map((o,i)=>'<Row ss:Height="22">'+keys.map(k=>'<Cell ss:StyleID="'+(i%2?'BodyAlt':'Body')+'"><Data ss:Type="String">'+esc(o[k]??'')+'</Data></Cell>').join('')+'</Row>').join('');
-  return '<Worksheet ss:Name="'+esc(name)+'"><Table ss:ExpandedColumnCount="'+colCount+'" ss:ExpandedRowCount="'+lastRow+'" x:FullColumns="1" x:FullRows="1">'+cols+title+sub+blank+header+body+'</Table>'+
+  const header='<Row ss:Height="32">'+keys.map(k=>'<Cell ss:StyleID="Header"><Data ss:Type="String">'+esc(kr?(HEADER_KR[k]||k):k)+'</Data></Cell>').join('')+'</Row>';
+  const body=rows.map((o,i)=>'<Row ss:Height="22">'+keys.map(k=>'<Cell ss:StyleID="'+(i%2?'BodyAlt':'Body')+'"><Data ss:Type="String">'+esc(exportCell(k,o[k],o))+'</Data></Cell>').join('')+'</Row>').join('');
+  return '<Worksheet ss:Name="'+esc(sheetName)+'"><Table ss:ExpandedColumnCount="'+colCount+'" ss:ExpandedRowCount="'+lastRow+'" x:FullColumns="1" x:FullRows="1">'+cols+title+sub+blank+header+body+'</Table>'+
    '<AutoFilter x:Range="R4C1:R'+lastRow+'C'+colCount+'"/>'+
    '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/></PageSetup><FitToPage/><Print><ValidPrinterInfo/><HorizontalResolution>600</HorizontalResolution><VerticalResolution>600</VerticalResolution></Print><FreezePanes/><FrozenNoSplit/><SplitHorizontal>4</SplitHorizontal><TopRowBottomPane>4</TopRowBottomPane><ActivePane>2</ActivePane><Panes><Pane><Number>3</Number><ActiveRow>4</ActiveRow><ActiveCol>0</ActiveCol></Pane></Panes></WorksheetOptions></Worksheet>';
  };
@@ -234,11 +278,10 @@ $('excelBtn').onclick=()=>{
  '</Styles>';
  const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'+
  '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">'+styles+
- makeSheet('GP Pipeline',DATA.gps,'DAISHIN | GP PIPELINE  •  Records: '+DATA.gps.length)+
- makeSheet('LP Pipeline',DATA.lps,'DAISHIN | LP PIPELINE  •  Records: '+DATA.lps.length)+'</Workbook>';
+ makeSheet('GP Pipeline',DATA.gps,'')+makeSheet('LP Pipeline',DATA.lps,'')+'</Workbook>';
  const blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='Daishin_GP_LP_Dashboard_Export.xls';a.style.display='none';
+ a.href=url;a.download=kr?'Daishin_GP_LP_Dashboard_KR.xls':'Daishin_GP_LP_Dashboard_EN.xls';a.style.display='none';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 
