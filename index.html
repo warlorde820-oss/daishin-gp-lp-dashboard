@@ -307,7 +307,7 @@ function renderOutlookNews(newsItems){
  const news=[...liveNews,...fallbackNews].slice(0,4);
  const items=[...research,...news];
  $('outlookNewsTitle').textContent=kr?'PA 시장 전망 및 뉴스':'PA Market Outlook & News';
- $('outlookNewsIntro').textContent=kr?'최신 리서치 보고서 1건과 시장 뉴스 4건을 매일 오전 7시(한국시간)에 업데이트합니다.':'One latest research report and four latest market news items, refreshed daily at 7:00 AM Korea time.';
+ $('outlookNewsIntro').textContent=kr?'최신 리서치 보고서 1건과 주요 한국 언론의 한국어 뉴스 1~2건을 포함한 시장 뉴스 4건을 매일 오전 7시(한국시간)에 업데이트합니다.':'One latest research report and four market news items daily, including 1–2 Korean-language stories from major Korean media, refreshed at 7:00 AM Korea time.';
  $('outlookNewsGrid').className='news-list';
  $('outlookNewsGrid').innerHTML=items.map((c,i)=>{
   const title=(c.title_en||c.title||c.title_ko||'');
@@ -317,7 +317,7 @@ function renderOutlookNews(newsItems){
   const kind=c.kind==='research';
   return `<article class="news-item"><div class="news-item-head"><span class="news-number">${kind?(kr?'리서치':'REPORT'):(kr?'뉴스':'NEWS')}</span><span class="news-kicker">${kind?(kr?'최신 리서치 보고서':'LATEST RESEARCH REPORT'):(kr?'시장 뉴스':'MARKET NEWS')}</span><span class="news-date">${esc(date)}</span></div><h3>${esc(title)}</h3><p class="news-summary">${esc(desc)}</p><div class="news-link-label"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a></div></article>`;
  }).join('');
- $('outlookNewsNote').textContent=kr?'보고서 1건과 최신 뉴스 4건을 표시합니다.':'Showing one research report and four latest news items.';
+ $('outlookNewsNote').textContent=kr?'주요 한국 언론의 한국어 뉴스 1~2건과 해외 시장 뉴스를 함께 표시합니다.':'Includes 1–2 Korean-language stories from major Korean media, alongside international market coverage.';
 }
 async function refreshOutlookNews(){
  try{
