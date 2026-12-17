@@ -17,6 +17,22 @@ NEWS_QUERIES = [
     'Asia Pacific private equity fund close fundraising',
     'institutional investors private markets allocation Asia',
 ]
+KOREAN_NEWS_QUERIES = [
+    '국내 기관투자자 해외 사모펀드 출자 대체투자',
+    '한국 사모펀드 펀드레이징 기관투자자 연기금',
+    '아시아 사모펀드 세컨더리 대체투자 시장',
+    '국민연금 해외투자 사모펀드 대체투자',
+]
+# Korean-language news must come from established Korean business/general newsrooms.
+KOREAN_MAJOR_PUBLISHERS = (
+    '연합뉴스', '뉴시스', '뉴스1', '한국경제', '매일경제', '서울경제',
+    '조선일보', '중앙일보', '동아일보', '한겨레', '한국일보', '서울신문',
+    '머니투데이', '이데일리', '파이낸셜뉴스', '아시아경제', '전자신문',
+    'Korea Economic Daily', 'Maeil Business', 'Seoul Economic Daily',
+    'Yonhap', 'Newsis', 'News1', 'Chosun', 'JoongAng', 'Dong-A',
+    'Hankyoreh', 'Korea Times', 'Edaily', 'MoneyToday', 'Financial News',
+    'Asia Business Daily', 'ETNews',
+)
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DaishinDashboard/1.0)"}
 
 # Canonical article URLs for known stories. Avoid linking to publisher homepages
@@ -102,10 +118,14 @@ def display_headline(article_title, publisher):
     title = suffix.sub("", title).strip()
     return f"{title} - {publisher}"
 
-def collect(queries):
+def is_major_korean_publisher(name):
+    normalized = (name or "").casefold()
+    return any(candidate.casefold() in normalized for candidate in KOREAN_MAJOR_PUBLISHERS)
+
+def collect(queries, locales):
     merged={}
     for query in queries:
-        for lang,gl,ceid,suffix in [("en-US","US","US:en","en"),("ko","KR","KR:ko","ko")]:
+        for lang,gl,ceid,suffix in locales:
             try:
                 for row in fetch(query,lang,gl,ceid):
                     rec=merged.setdefault(row["url"],{"url":row["url"],"date":row["date"],"published_ts":row["published_ts"],"source":row["source"]})
@@ -113,6 +133,8 @@ def collect(queries):
                     rec["desc_"+suffix]=row["desc"]
                     if row["published_ts"]>rec.get("published_ts",0):
                         rec["published_ts"]=row["published_ts"]; rec["date"]=row["date"]
+                    if row.get("source") and not rec.get("source"):
+                        rec["source"]=row["source"]
             except Exception as exc: print(f"RSS fetch failed ({suffix}, {query}): {exc}")
     result=[]
     for rec in merged.values():
@@ -126,8 +148,9 @@ def collect(queries):
     return sorted(result,key=lambda x:x.get("published_ts",0),reverse=True)
 
 def main():
-    reports=collect(REPORT_QUERIES)
-    news=collect(NEWS_QUERIES)
+    locales_en=[("en-US","US","US:en","en")]
+    locales_ko=[("ko","KR","KR:ko","ko")]
+    reports=collect(REPORT_QUERIES, locales_en + locales_ko)
     report=None
     for item in reports:
         title=(item.get("title_en","")+" "+item.get("title_ko","")).lower()
@@ -135,13 +158,29 @@ def main():
             report={**item,"kind":"research"}; break
     if report is None and reports:
         report={**reports[0],"kind":"research"}
-    # A report-like article should not also appear in the four news slots.
-    filtered=[]
-    for item in news:
-        if report and item["url"]==report["url"]: continue
-        filtered.append({**item,"kind":"news"})
-    items=([report] if report else [])+filtered[:4]
+
+    # Four news slots: target one or two Korean-language stories from major Korean
+    # publishers, then fill the remaining slots with the latest international coverage.
+    korean_candidates=collect(KOREAN_NEWS_QUERIES, locales_ko)
+    korean_candidates=[x for x in korean_candidates if is_major_korean_publisher(x.get("source"))]
+    international_candidates=collect(NEWS_QUERIES, locales_en)
+    international_candidates=[x for x in international_candidates if not is_major_korean_publisher(x.get("source"))]
+
+    report_url=report.get("url") if report else None
+    korean_candidates=[x for x in korean_candidates if x.get("url") != report_url]
+    international_candidates=[x for x in international_candidates if x.get("url") != report_url]
+    selected_korean=korean_candidates[:2]
+    selected=[]
+    seen=set()
+    for item in selected_korean + international_candidates:
+        if item.get("url") in seen: continue
+        selected.append({**item,"kind":"news"}); seen.add(item.get("url"))
+        if len(selected)==4: break
+
+    items=([report] if report else [])+selected
     Path("data").mkdir(exist_ok=True)
     Path("data/news.json").write_text(json.dumps({"updated_at":datetime.now(timezone.utc).isoformat(),"items":items},ensure_ascii=False,indent=2),encoding="utf-8")
-    print(f"Wrote {len(items)} items ({1 if report else 0} report, {min(4,len(filtered))} news)")
+    korean_count=sum(1 for x in selected if is_major_korean_publisher(x.get("source")))
+    print(f"Wrote {len(items)} items ({1 if report else 0} report, {len(selected)} news, {korean_count} Korean major-media stories)")
+
 if __name__=="__main__": main()
