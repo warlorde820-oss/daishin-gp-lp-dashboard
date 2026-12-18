@@ -1,0 +1,75 @@
+{
+  "description": "Seed APAC fund-close comparables from the recovered source dashboard. Add verified records over time; do not treat closed funds as active mandates.",
+  "records": [
+    {
+      "GP / Manager": "EQT / BPEA",
+      "Fund / Strategy": "Baring Asia Private Equity Fund IX",
+      "Reported Size": "US$15.6bn",
+      "Close Status / Timing": "Closed Apr 2026",
+      "PA Implication": "Comparable; successor timing unknown",
+      "Source": "EQT release",
+      "Owner": "",
+      "Next Research Step": "Confirm next vintage and placement-agent use"
+    },
+    {
+      "GP / Manager": "Blackstone",
+      "Fund / Strategy": "Blackstone Capital Partners Asia III",
+      "Reported Size": "US$13.1bn",
+      "Close Status / Timing": "Closed H1 2026",
+      "PA Implication": "Comparable; successor timing unknown",
+      "Source": "PitchBook summary",
+      "Owner": "",
+      "Next Research Step": "Confirm next Asia fund and target LP regions"
+    },
+    {
+      "GP / Manager": "Bain Capital",
+      "Fund / Strategy": "Bain Capital Asia Fund VI",
+      "Reported Size": "US$10.5bn",
+      "Close Status / Timing": "Closed H1 2026",
+      "PA Implication": "Comparable; successor timing unknown",
+      "Source": "PitchBook summary",
+      "Owner": "",
+      "Next Research Step": "Confirm next Asia fund and target LP regions"
+    },
+    {
+      "GP / Manager": "Pacific Equity Partners",
+      "Fund / Strategy": "PEP VII",
+      "Reported Size": "A$3.2bn",
+      "Close Status / Timing": "Closed 2025",
+      "PA Implication": "Australasia comparable; next cycle unknown",
+      "Source": "Australian Private Capital Yearbook 2026",
+      "Owner": "",
+      "Next Research Step": "Confirm next fund timing and target LP profile"
+    },
+    {
+      "GP / Manager": "ChrysCapital",
+      "Fund / Strategy": "ChrysCapital X",
+      "Reported Size": "US$2.2bn",
+      "Close Status / Timing": "Raised in 2025; final close to confirm",
+      "PA Implication": "India comparable; next cycle unknown",
+      "Source": "Bain APAC PE Report 2026",
+      "Owner": "",
+      "Next Research Step": "Verify final close and successor fund plan"
+    },
+    {
+      "GP / Manager": "Ikhlas Capital",
+      "Fund / Strategy": "Fund II",
+      "Reported Size": "US$370m",
+      "Close Status / Timing": "Closed Q3 2026",
+      "PA Implication": "Southeast Asia comparable",
+      "Source": "EY Q3 2026 pulse",
+      "Owner": "",
+      "Next Research Step": "Research successor and LP base"
+    },
+    {
+      "GP / Manager": "Lakeshore Capital Partners",
+      "Fund / Strategy": "Fund III",
+      "Reported Size": "US$305m",
+      "Close Status / Timing": "Closed Q3 2026",
+      "PA Implication": "Southeast Asia comparable",
+      "Source": "EY Q3 2026 pulse",
+      "Owner": "",
+      "Next Research Step": "Research successor and target investor"
+    }
+  ]
+}

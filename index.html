@@ -48,20 +48,46 @@ footer{color:var(--muted);font-size:11px;margin-top:18px}
 .news-link-label a{font-weight:700;text-decoration:underline}
 
 .news-summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:7px 0 8px!important}.news-link-label{margin-top:5px}.news-link-label a{font-weight:700}
+.crm-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.crm-form .wide{grid-column:1/-1}.crm-form input,.crm-form select,.crm-form textarea,.filters select{width:100%;border:1px solid #cbd5df;border-radius:8px;padding:10px;font:inherit}.match-result{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}.match-score{font-size:28px;font-weight:800;color:var(--navy)}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#e8f3f4;color:#245b61;font-size:12px;font-weight:700;margin:3px}.danger{color:#a33;border-color:#d9aaaa}@media(max-width:800px){.crm-form{grid-template-columns:1fr 1fr}}@media(max-width:560px){.crm-form{grid-template-columns:1fr}}
+
+.date-picker-wrap{position:relative}.date-picker-wrap>input[type=text]{width:100%;cursor:pointer;background:#fff}.calendar-popover{position:absolute;z-index:50;top:calc(100% + 6px);left:0;width:290px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 30px #0f172a22}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.calendar-head button,.calendar-day{border:1px solid #e2e8f0;background:#fff;border-radius:7px;padding:6px;cursor:pointer}.calendar-title{font-weight:700}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calendar-weekday{font-size:12px;color:#64748b;padding:5px 0}.calendar-day{min-height:32px}.calendar-day.selected{background:#173b63;color:#fff;border-color:#173b63}.calendar-day.today{outline:1px solid #64748b}.calendar-day:disabled{opacity:.25;cursor:default}
+
 </style></head><body>
 <header><div class="brand"><small>PLACEMENT AGENT PIPELINE</small><h1>GP and LP Status Dashboard</h1><p>Global GP coverage · Korean institutional LP universe · fundraising comparables and PA outreach planning</p></div>
 <div class="actions"><button class="btn" id="langBtn">한국어</button><button class="btn" id="editBtn">✎ Edit Data</button><button class="btn primary" id="excelBtn">↓ Download Excel</button></div></header>
 <main><div class="note"><b>Working database:</b> Filter GP and LP universes, qualify current mandates, then match capital needs. PA Plan fund examples are market comparables and historical closes, not assertions of active mandates.</div>
-<nav class="tabs"><button class="tab active" data-tab="gp">GP Pipeline</button><button class="tab" data-tab="lp">LP Pipeline</button><button class="tab" data-tab="pa">PA Plan</button></nav>
-<div class="kpis"><div class="kpi"><strong id="gpCount">0</strong><span>Global GP records</span></div><div class="kpi"><strong id="lpCount">0</strong><span>Korean LP records</span></div><div class="kpi"><strong>7</strong><span>APAC fundraising comparables</span></div><div class="kpi"><strong>5</strong><span>LP diligence dimensions</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="gp">GP Pipeline</button><button class="tab" data-tab="lp">LP Pipeline</button><button class="tab" data-tab="pa">PA Plan</button><button class="tab" data-tab="crm">PA CRM</button><button class="tab" data-tab="match">GP–LP Match</button></nav>
+<div class="kpis"><div class="kpi"><strong id="gpCount">0</strong><span>Global GP records</span></div><div class="kpi"><strong id="lpCount">0</strong><span>Korean LP records</span></div><div class="kpi"><strong id="paCount">7</strong><span>APAC fundraising comparables</span></div><div class="kpi"><strong>5</strong><span>LP diligence dimensions</span></div></div>
 <section id="gpView" class="view panel"><h2>Global GP Pipeline</h2><p class="sub">Search and filter the GP universe. Use Edit Data to edit visible table cells in this browser session.</p>
 <div class="filters" id="gpFilters"></div><div class="toolbar"><span class="count" id="gpResultCount"></span><span class="edit-hint" id="editHint"></span><button class="btn" onclick="clearFilters('gp')">Clear filters</button></div><div class="table-wrap"><table><thead><tr id="gpHead"></tr></thead><tbody id="gpBody"></tbody></table></div></section>
 <section id="lpView" class="view panel" hidden><h2>Korean Institutional LP Pipeline</h2><p class="sub">Search investor type, geography, headquarters, AUM and private-markets appetite. Blank fields mean not verified or not captured in the source set.</p>
 <div class="filters" id="lpFilters"></div><div class="toolbar"><span class="count" id="lpResultCount"></span><span class="edit-hint"></span><button class="btn" onclick="clearFilters('lp')">Clear filters</button></div><div class="table-wrap"><table><thead><tr id="lpHead"></tr></thead><tbody id="lpBody"></tbody></table></div></section>
 <section id="paView" class="view" hidden><div class="panel"><h2>Placement Agent Plan</h2><p class="sub">Three-stage workflow: qualify GP mandate → screen LP mandate → match and track only where evidence and next step are documented.</p><div class="cards"><div class="card"><h3>1. Qualify GP</h3><p>Fund, target, timing, track record, mandate and placement-agent authority.</p></div><div class="card"><h3>2. Screen LP</h3><p>Strategy, geography, ticket, pacing, unfunded commitments and decision process.</p></div><div class="card"><h3>3. Match and track</h3><p>Only pursue fit with documented source, relationship owner and next step.</p></div></div></div>
 <div class="panel" id="outlookNewsPanel"><h2 id="outlookNewsTitle">PA Market Outlook & News</h2><p class="sub" id="outlookNewsIntro">Daily placement-agent and private-markets intelligence: outlook reports, fundraising news and market updates.</p><div class="news-grid" id="outlookNewsGrid"></div><p class="news-note" id="outlookNewsNote">Other outlook titles referenced in the pipeline data include Deloitte 2027 Private Capital Outlook and BlackRock 2027 Private Markets Outlook; a direct report URL was not captured for those titles in the current dashboard dataset.</p></div>
-<div class="panel"><h2>Recent APAC Fund Closes for Market Mapping</h2><p class="sub">Closed funds are comparables and successor-fund research leads, not active mandates.</p><div class="table-wrap"><table><thead><tr><th>GP</th><th>Fund</th><th>Reported Size</th><th>Status / Timing</th><th>PA Implication</th><th>Source</th><th>Owner</th><th>Next Research Step</th></tr></thead><tbody id="paBody"></tbody></table></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Recent APAC Fund Closes for Market Mapping</h2><p class="sub">최근 10개 펀드 클로징을 표시합니다. 전체 누적 데이터베이스는 Excel 내보내기 및 JSON 백업에 포함됩니다. Closed funds are comparables and successor-fund research leads, not active mandates.</p></div><div class="toolbar"><button class="btn" id="paImportBtn">Import Fund Archive</button><button class="btn" id="paBackupBtn">Backup Fund Archive</button><input id="paImportFile" type="file" accept=".json,application/json" hidden></div></div><div class="table-wrap"><table><thead><tr><th>GP</th><th>Fund</th><th>Reported Size</th><th>Status / Timing</th><th>PA Implication</th><th>Source</th><th>Owner</th><th>Next Research Step</th></tr></thead><tbody id="paBody"></tbody></table></div><p class="sub" id="paArchiveCount" aria-live="polite"></p></div>
 <div class="panel"><h2>LP Diligence Fields Required Before a Match</h2><div class="diligence"><div><b>Mandate</b>PE / credit / infrastructure / real estate; primary, secondary, co-invest.</div><div><b>Geography & Strategy</b>Country, region, sector, buyout / growth / venture / special situations.</div><div><b>Capacity & Pace</b>Ticket range, annual pacing, unfunded commitments, re-up preference.</div><div><b>Process & Access</b>Decision maker, consultant gatekeeper, IC cadence, diligence lead.</div><div><b>Relationship & Next Step</b>Uncontacted / introduced / meeting / diligence / declined / committed; owner and due date.</div></div></div></section>
+
+<section id="crmView" class="view" hidden>
+ <div class="panel"><h2>PA Mandate & Relationship CRM</h2><p class="sub">Track prospective and signed PA mandates. Records are saved in this browser using local storage; export a backup before changing devices or clearing browser data.</p>
+ <form id="crmForm" class="crm-form">
+  <div class="field"><label>GP / Manager</label><select id="crmGP" required></select></div>
+  <div class="field"><label>Pipeline stage</label><select id="crmStage"><option>Target identified</option><option>Initial research</option><option>Contact identified</option><option>Initial outreach</option><option>Meeting</option><option>Due diligence</option><option>PA proposal</option><option>Mandate negotiation</option><option>Mandate signed</option><option>LP fundraising</option><option>On hold</option><option>Closed - not proceeding</option></select></div>
+  <div class="field"><label>Primary contact / role</label><input id="crmContact" placeholder="Name, title (public / verified information only)"></div>
+  <div class="field"><label id="crmLastLabel">Last interaction</label><div class="date-picker-wrap"><input id="crmLastDisplay" type="text" readonly placeholder="Select date" aria-haspopup="dialog" aria-expanded="false"><input id="crmLast" type="date" hidden><div id="crmCalendar" class="calendar-popover" role="dialog" aria-label="Date picker" hidden></div></div></div>
+  <div class="field"><label>Next action / due date</label><input id="crmNext" placeholder="e.g. Confirm Korea mandate scope · 2027-01-15"></div>
+  <div class="field"><label>Owner</label><input id="crmOwner" placeholder="Internal owner"></div>
+  <div class="field wide"><label>Evidence / notes</label><textarea id="crmNotes" rows="3" placeholder="Record source, date, mandate evidence and follow-up context. Separate confirmed facts from hypotheses."></textarea></div>
+  <div class="field wide"><button class="btn primary" type="submit" id="crmSubmit">Add CRM record</button> <button class="btn" type="button" id="crmCancel" hidden>Cancel edit</button></div>
+ </form></div>
+ <div class="panel"><div class="toolbar"><b id="crmCount">0 records</b><div><button class="btn" id="crmExport">Export CRM CSV</button> <button class="btn" id="crmBackup">Download CRM backup</button><label class="btn" for="crmImport" style="display:inline-block">Import backup</label><input id="crmImport" type="file" accept="application/json" hidden></div></div>
+ <div class="table-wrap"><table style="min-width:1200px"><thead><tr><th>GP / Manager</th><th>Stage</th><th>Contact</th><th>Last interaction</th><th>Next action</th><th>Owner</th><th>Evidence / notes</th><th>Actions</th></tr></thead><tbody id="crmBody"></tbody></table></div></div>
+</section>
+<section id="matchView" class="view" hidden>
+ <div class="panel"><h2>Preliminary GP–LP Matching</h2><p class="sub">Screening aid only. Scores use recorded strategy and geography text; they do not establish LP capacity, current mandate, eligibility, investment appetite or willingness to invest. Verify each item directly before outreach.</p>
+ <div class="filters"><div class="field"><label>GP</label><select id="matchGP"></select></div><div class="field"><label>Korean institutional LP</label><select id="matchLP"></select></div></div>
+ <div class="toolbar"><button class="btn primary" id="runMatch">Assess recorded fit</button></div><div id="matchResult" class="match-result"><p class="sub">Select a GP and LP, then run the preliminary assessment.</p></div></div>
+ <div class="panel"><h2>Matching methodology</h2><div class="cards"><div class="card"><h3>Strategy overlap · 70%</h3><p>Compares GP primary strategies with the LP's recorded private-markets appetite. Broad text overlap is indicative, not a mandate confirmation.</p></div><div class="card"><h3>Geographic indication · 30%</h3><p>Checks whether the LP's recorded appetite includes global, Asia or Asia-Pacific exposure. Missing information receives no positive assumption.</p></div><div class="card"><h3>Excluded from score</h3><p>Ticket size, pacing, unfunded commitments, manager eligibility, existing relationships and live decision authority require verification.</p></div></div></div>
+</section>
 <footer>Data lineage: GP / LP directory fields are carried forward from the working database and the attached reference dashboards. The attached GP and LP PDFs define the requested table structure and include selected office/contact details. Verify official address, live mandate and investment authority before outreach. Browser edits are local to this browser; use Download Excel to retain a working copy.</footer>
 </main>
 <script>
@@ -74,6 +100,19 @@ const GP_COLS=[
 const LP_COLS=[
  ['LP name','LP Name'],['LP type','LP Type'],['Country/region','Country / Region'],['HQ/key office','HQ / Key Office'],['Office address','Office Address'],['Public contact','Public Contact'],['Total AUM/FUM','Total AUM / FUM'],['AUM (USD)','AUM (USD)'],['Private capital allocation','Private capital allocation'],['Commitment/co-invest focus','Commitment / co-invest focus'],['Latest reported date','Latest reported date'],['Latest LP report','Latest LP Report'],['LP report date','Latest LP Report Date'],['LP report link','Latest LP Report URL'],['Source','Source'],['Relationship status','Relationship status'],['Last reviewed','Last reviewed'],['Owner/next action','Owner / next action']
 ];
+
+// APAC fund-close archive: seed from the source dataset, then persist additions/edits locally.
+const PA_ARCHIVE_KEY='daishin_apac_fund_close_archive_v1';
+const PA_FIELDS=['GP / Manager','Fund / Strategy','Reported Size','Close Status / Timing','PA Implication','Source','Owner','Next Research Step'];
+function paArrayToObject(r){return {'GP / Manager':r[0]||'','Fund / Strategy':r[1]||'','Reported Size':r[2]||'','Close Status / Timing':r[3]||'','PA Implication':r[4]||'','Source':r[5]||'','Owner':'','Next Research Step':r[6]||''}}
+function loadPAArchive(){
+ const seed=DATA.pa.map(paArrayToObject);
+ try{const saved=JSON.parse(localStorage.getItem(PA_ARCHIVE_KEY)||'null');if(Array.isArray(saved))return saved.filter(x=>x&&typeof x==='object');}catch(e){}
+ return seed;
+}
+let paArchive=loadPAArchive();
+function savePAArchive(){localStorage.setItem(PA_ARCHIVE_KEY,JSON.stringify(paArchive));renderPA();}
+
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function val(o,k){return o[k]??''}
 function getList(w){return DATA[w==='gp'?'gps':'lps']}
@@ -189,14 +228,18 @@ function render(w){const cols=getCols(w),all=getList(w),root=$(w+'Filters');let 
 let head=$(w+'Head');head.innerHTML=cols.map(([label,key])=>`<th><button class="sorthead" data-sort="${esc(key)}">${esc(lang==='kr'?(KR[label]||label):label)} ${st.key===key?(st.dir===1?'▲':'▼'):'↕'}</button></th>`).join('');head.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{let k=b.dataset.sort;if(st.key===k)st.dir*=-1;else{st.key=k;st.dir=1}render(w)});
 let body=$(w+'Body');body.innerHTML=items.map(o=>`<tr>${cols.map(([label,key])=>{let v=val(o,key);if(w==='gp'&&key==='AUM'){const cur=val(o,'AUM Currency');if(v&&!/^(not verified|not separately verified|not recorded)$/i.test(String(v))&&cur&&!String(v).toLowerCase().includes(String(cur).toLowerCase()))v=String(v)+' '+String(cur);else if(v&&!/^(not verified|not separately verified|not recorded)$/i.test(String(v))&&!cur)v=String(v)+' (currency not verified)';}let link=(/URL$/.test(key)||key==='Source'||key==='Website')&&/^https?:\/\//i.test(String(v));const shown=translateCell(key,v,o);return `<td ${editing?'contenteditable="true"':''} data-row="${all.indexOf(o)}" data-key="${esc(key)}">${link?`<a href="${esc(v)}" target="_blank" rel="noopener">${lang==='kr'?'보고서 열기':'Open report'}</a>`:esc(shown|| (lang==='kr'?'기록 없음':'Not recorded'))}</td>`}).join('')}</tr>`).join('');body.querySelectorAll('[contenteditable=true]').forEach(td=>td.addEventListener('blur',()=>{let o=all[+td.dataset.row];o[td.dataset.key]=td.innerText.trim();td.style.color='#1769aa'}));}
 function clearFilters(w){$(w+'Filters').querySelectorAll('input,select').forEach(x=>x.value='');render(w)}
-function switchTab(t){active=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['gp','lp','pa'].forEach(x=>$(x+'View').hidden=x!==t)}
+function switchTab(t){active=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['gp','lp','pa','crm','match'].forEach(x=>$(x+'View').hidden=x!==t)}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('editBtn').onclick=()=>{editing=!editing;$('editBtn').textContent=editing?'✓ Finish Editing':'✎ Edit Data';$('editHint').textContent=editing?'Editable cells are local to this browser. Export to retain edits.':'';render('gp');render('lp');renderPA()};
 const KR={'GP name':'GP명','GP type/strategy':'GP 유형 / 투자전략','Primary markets (geographic focus)':'주요 투자시장 (투자 대상 지역)','APAC HQ/key office':'APAC 본사 / 주요 사무소','Office address':'사무실 주소','Public contact':'공개 연락처','AUM':'운용자산','AUM (in USD)':'운용자산 (USD)','Capital managed/fund size':'운용자산 / 펀드 규모','AUM scope & as-of':'AUM 범위 및 기준일','Coverage/note':'커버리지 / 비고','Source':'출처','Record status':'데이터 상태','LP name':'LP명','LP type':'LP 유형','Country/region':'국가 / 지역','HQ/key office':'본사 / 주요 사무소','Total AUM/FUM':'총 운용자산 / FUM','AUM (USD)':'운용자산 (USD)','Private capital allocation':'사모투자 배정액','Commitment/co-invest focus':'출자 / 공동투자 중점 분야','Latest reported date':'최근 공시일','Relationship status':'관계 진행 상태','Last reviewed':'최근 검토일','Owner/next action':'담당자 / 다음 조치','Latest GP report':'최신 GP 보고서','Report date':'보고서 날짜','GP report link':'GP 보고서 링크','Latest LP report':'최신 LP 보고서','LP report date':'LP 보고서 날짜','LP report link':'LP 보고서 링크'};
 function applyLanguage(){
  const kr=lang==='kr';
+ document.documentElement.lang=kr?'ko':'en';
+ const lastLabel=$('crmLastLabel'); if(lastLabel)lastLabel.textContent=kr?'최근 접촉일':'Last interaction';
+ const lastDisplay=$('crmLastDisplay'); if(lastDisplay)lastDisplay.placeholder=kr?'날짜 선택':'Select date';
+ if(typeof renderCalendar==='function')renderCalendar();
  $('langBtn').textContent=kr?'English':'한국어';
- document.querySelectorAll('.tab').forEach((b,i)=>b.textContent=kr?['GP 파이프라인','LP 파이프라인','PA 계획'][i]:['GP Pipeline','LP Pipeline','PA Plan'][i]);
+ document.querySelectorAll('.tab').forEach((b,i)=>b.textContent=(kr?['GP 파이프라인','LP 파이프라인','PA 계획','PA CRM','GP-LP 매칭']:['GP Pipeline','LP Pipeline','PA Plan','PA CRM','GP–LP Match'])[i]);
  document.querySelector('#gpView h2').textContent=kr?'글로벌 GP 파이프라인':'Global GP Pipeline';
  document.querySelector('#lpView h2').textContent=kr?'한국 기관 LP 파이프라인':'Korean Institutional LP Pipeline';
  document.querySelector('#gpView .sub').textContent=kr?'GP 목록을 검색하고 필터링할 수 있습니다. 데이터 편집을 눌러 현재 브라우저에서 표시된 항목을 수정하세요.':'Search and filter the GP universe. Use Edit Data to edit visible table cells in this browser session.';
@@ -204,6 +247,7 @@ function applyLanguage(){
  document.querySelectorAll('.toolbar .btn').forEach(b=>{if(b.textContent.includes('Clear')||b.textContent.includes('필터'))b.textContent=kr?'필터 초기화':'Clear filters'});
  $('editBtn').textContent=editing?(kr?'✓ 편집 완료':'✓ Finish Editing'):(kr?'✎ 데이터 편집':'✎ Edit Data');
  $('excelBtn').textContent=kr?'↓ 엑셀 다운로드':'↓ Download Excel';
+ $('paImportBtn').textContent=kr?'펀드 DB 가져오기':'Import Fund Archive';$('paBackupBtn').textContent=kr?'펀드 DB 백업':'Backup Fund Archive';
  $('editHint').textContent=editing?(kr?'편집 내용은 현재 브라우저 세션에만 저장됩니다. 내보내기를 통해 보관하세요.':'Editable cells are local to this browser. Export to retain edits.'):'';
  setupFilters('gp');setupFilters('lp');render('gp');render('lp');renderPA();refreshOutlookNews();
 }
@@ -255,7 +299,7 @@ $('excelBtn').onclick=()=>{
  };
  const makeSheet=(name,rows,subtitle)=>{
   const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
-  const sheetNames={'GP Pipeline':'GP 파이프라인','LP Pipeline':'LP 파이프라인','PA Plan':'PA 업무 계획'};
+  const sheetNames={'GP Pipeline':'GP 파이프라인','LP Pipeline':'LP 파이프라인','PA Plan':'PA 업무 계획','APAC Fund Closes Database':'아시아태평양 펀드 클로징 누적 DB'};
   const sheetName=kr?(sheetNames[name]||name):name;
   const colCount=Math.max(keys.length,1), lastRow=4+rows.length;
   const widths=keys.map(k=>Math.min(260,Math.max(90,String(kr?(HEADER_KR[k]||k):k).length*8+26)));
@@ -283,6 +327,7 @@ $('excelBtn').onclick=()=>{
  makeSheet('GP Pipeline',DATA.gps,'')+
  makeSheet('LP Pipeline',DATA.lps,'')+
  makeSheet('PA Plan',DATA.pa.map(r=>({'GP / Manager':r[0],'Fund / Strategy':r[1],'Reported Size':r[2],'Close Status / Timing':r[3],'PA Implication':r[4],'Source':r[5],'Owner':'','Next Research Step':r[6]})),'')+
+ makeSheet('APAC Fund Closes Database',paArchive,'')+
  '</Workbook>';
  const blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -298,6 +343,7 @@ const FALLBACK_NEWS = [
  {kind:'news',title_en:'Q3 2026 Global Private Market Fundraising Report - PitchBook',title_ko:'Q3 2026 Global Private Market Fundraising Report - PitchBook',desc_en:'Capital is concentrating among established managers, while LPs continue to favor existing GP relationships and liquidity solutions.',desc_ko:'자금이 기존 대형 운용사에 집중되고 있으며 LP는 기존 GP 관계와 유동성 확보 수단을 중시하고 있습니다.',date:'30 Nov 2026',url:'https://pitchbook.com/news/reports/q3-2026-global-private-market-fundraising-report'},
  {kind:'news',title_en:'NPS Singapore Office Becomes Asia-Pacific Alternative Investment Hub - Seoul Economic Daily',title_ko:'NPS Singapore Office Becomes Asia-Pacific Alternative Investment Hub - Seoul Economic Daily',desc_en:'The expansion of regional investment offices highlights Asia-Pacific’s role in cross-border alternative investment activity.',desc_ko:'역내 투자 거점 확대는 아시아태평양 지역의 국경 간 대체투자 활동이 커지고 있음을 보여줍니다.',date:'15 Dec 2026',url:'https://en.sedaily.com/market/2026/12/15/nps-singapore-office-becomes-asia-pacific-alternative'}
 ];
+let outlookFeedUpdatedAt=null;
 function renderOutlookNews(newsItems){
  const kr=lang==='kr';
  const raw=(newsItems&&newsItems.length?newsItems:[]);
@@ -317,18 +363,72 @@ function renderOutlookNews(newsItems){
   const kind=c.kind==='research';
   return `<article class="news-item"><div class="news-item-head"><span class="news-number">${kind?(kr?'리서치':'REPORT'):(kr?'뉴스':'NEWS')}</span><span class="news-kicker">${kind?(kr?'최신 리서치 보고서':'LATEST RESEARCH REPORT'):(kr?'시장 뉴스':'MARKET NEWS')}</span><span class="news-date">${esc(date)}</span></div><h3>${esc(title)}</h3><p class="news-summary">${esc(desc)}</p><div class="news-link-label"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a></div></article>`;
  }).join('');
- $('outlookNewsNote').textContent=kr?'주요 한국 언론의 한국어 뉴스 1~2건과 해외 시장 뉴스를 함께 표시합니다.':'Includes 1–2 Korean-language stories from major Korean media, alongside international market coverage.';
+ $('outlookNewsNote').textContent=kr?'주요 한국 언론의 한국어 뉴스 1~2건과 해외 시장 뉴스를 함께 표시합니다. 자동 업데이트는 GitHub Actions가 data/news.json을 갱신하고 웹사이트가 이를 읽는 방식입니다.':'Includes 1–2 Korean-language stories from major Korean media, alongside international market coverage. GitHub Actions refreshes data/news.json; this page reads that feed.';
+ if(outlookFeedUpdatedAt){const stamp=new Date(outlookFeedUpdatedAt);const label=kr?'피드 업데이트: ':'Feed updated: ';$('outlookNewsNote').textContent=label+(isNaN(stamp)?outlookFeedUpdatedAt:stamp.toLocaleString(kr?'ko-KR':'en-US'))+' · '+$('outlookNewsNote').textContent;}
 }
 async function refreshOutlookNews(){
  try{
   const response=await fetch('./data/news.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok) throw new Error('News feed unavailable');
   const payload=await response.json();
+  outlookFeedUpdatedAt=payload.updated_at||null;
   renderOutlookNews(payload.items||[]);
- }catch(e){renderOutlookNews(FALLBACK_NEWS);}
+ }catch(e){outlookFeedUpdatedAt=null;renderOutlookNews(FALLBACK_NEWS);}
 }
 
-function renderPA(){ $('paBody').innerHTML=DATA.pa.map(r=>`<tr>${[...r,'',''].map(x=>`<td contenteditable="${editing}">${esc(x)}</td>`).join('')}</tr>`).join('')}
+function paDateScore(r){const t=String(r['Close Status / Timing']||'');const y=Number((t.match(/20\d{2}/)||[])[0]||0);let m=0;const q=t.match(/Q([1-4])/i);if(q)m=Number(q[1])*3;else if(/H1/i.test(t))m=6;else if(/H2/i.test(t))m=12;else{const mm=t.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/i);if(mm)m=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(mm[1].slice(0,3).toLowerCase())+1;}return y*100+m}
+function renderPA(){
+ const recent=[...paArchive].sort((a,b)=>paDateScore(b)-paDateScore(a)).slice(0,10);
+ $('paBody').innerHTML=recent.map((r,i)=>`<tr>${PA_FIELDS.map(k=>`<td contenteditable="${editing}" data-pa-index="${i}" data-pa-key="${esc(k)}">${esc(r[k]||'')}</td>`).join('')}</tr>`).join('');
+ $('paArchiveCount').textContent=lang==='kr'?`화면 표시: 최근 ${recent.length}건 / 누적 데이터베이스: ${paArchive.length}건. 전체 누적 기록은 Excel의 “아시아태평양 펀드 클로징 누적 DB” 시트에 포함됩니다.`:`Showing ${recent.length} most recent records / ${paArchive.length} records in the accumulated archive. The complete archive is included in the “APAC Fund Closes Database” Excel sheet.`;
+ $('paCount').textContent=paArchive.length;
+ $('paBody').querySelectorAll('[contenteditable="true"]').forEach(td=>td.addEventListener('blur',()=>{const r=paArchive[Number(td.dataset.paIndex)];if(r){r[td.dataset.paKey]=td.innerText.trim();localStorage.setItem(PA_ARCHIVE_KEY,JSON.stringify(paArchive));}}));
+}
+$('paImportBtn').addEventListener('click',()=>$('paImportFile').click());
+$('paImportFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const incoming=Array.isArray(parsed)?parsed:(Array.isArray(parsed.records)?parsed.records:(Array.isArray(parsed.items)?parsed.items:null));
+  if(!incoming)throw new Error('JSON must be an array, or contain a records/items array.');
+  const normalized=incoming.map(x=>Array.isArray(x)?paArrayToObject(x):Object.fromEntries(PA_FIELDS.map(k=>[k,String(x?.[k]??'')]))).filter(x=>x['GP / Manager']||x['Fund / Strategy']);
+  const keyOf=x=>(x['GP / Manager']+'|'+x['Fund / Strategy']).toLowerCase().trim();
+  const seen=new Set(paArchive.map(keyOf));let added=0;
+  normalized.forEach(x=>{const k=keyOf(x);if(!seen.has(k)){paArchive.push(x);seen.add(k);added++}});
+  localStorage.setItem(PA_ARCHIVE_KEY,JSON.stringify(paArchive));renderPA();alert((lang==='kr'?`가져오기 완료: ${added}건 추가, 누적 ${paArchive.length}건`:`Import complete: ${added} added; archive total ${paArchive.length}.`));
+ }catch(err){alert((lang==='kr'?'JSON 가져오기 실패: ':'Import failed: ')+err.message)}finally{e.target.value=''}
+});
+$('paBackupBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),records:paArchive},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Daishin_APAC_Fund_Closes_Archive.json';a.click();URL.revokeObjectURL(url)});
 setupFilters('gp');setupFilters('lp');$('gpCount').textContent=DATA.gps.length;$('lpCount').textContent=DATA.lps.length;render('gp');render('lp');renderPA();refreshOutlookNews();
+
+
+// Locale-aware calendar for CRM last-interaction date. Stored value remains ISO (YYYY-MM-DD).
+let calendarMonth=new Date();
+const MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_KO=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+function dateISO(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function formatCRMDate(v){if(!v)return '';const [y,m,d]=v.split('-').map(Number);return lang==='kr'?`${y}년 ${m}월 ${d}일`:`${MONTHS_EN[m-1]} ${d}, ${y}`}
+function renderCalendar(){const pop=$('crmCalendar');if(!pop)return;const kr=lang==='kr',y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+(kr?0:0))%7,days=new Date(y,m+1,0).getDate(),chosen=$('crmLast').value,today=dateISO(new Date());const weekdays=kr?['일','월','화','수','목','금','토']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const title=kr?`${y}년 ${MONTHS_KO[m]}`:`${MONTHS_EN[m]} ${y}`;let cells=weekdays.map(x=>`<div class="calendar-weekday">${x}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const iso=dateISO(new Date(y,m,d));cells+=`<button type="button" class="calendar-day${iso===chosen?' selected':''}${iso===today?' today':''}" data-date="${iso}">${d}</button>`}pop.innerHTML=`<div class="calendar-head"><button type="button" id="calPrev" aria-label="Previous month">‹</button><span class="calendar-title">${title}</span><button type="button" id="calNext" aria-label="Next month">›</button></div><div class="calendar-grid">${cells}</div>`;$('calPrev').onclick=()=>{calendarMonth=new Date(y,m-1,1);renderCalendar()};$('calNext').onclick=()=>{calendarMonth=new Date(y,m+1,1);renderCalendar()};pop.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{$('crmLast').value=b.dataset.date;$('crmLastDisplay').value=formatCRMDate(b.dataset.date);pop.hidden=true;$('crmLastDisplay').setAttribute('aria-expanded','false')})}
+$('crmLastDisplay').addEventListener('click',()=>{const pop=$('crmCalendar');if($('crmLast').value){const [y,m]= $('crmLast').value.split('-').map(Number);calendarMonth=new Date(y,m-1,1)}else calendarMonth=new Date();renderCalendar();pop.hidden=!pop.hidden;$('crmLastDisplay').setAttribute('aria-expanded',String(!pop.hidden))});
+document.addEventListener('click',e=>{const wrap=document.querySelector('.date-picker-wrap');if(wrap&&!wrap.contains(e.target)){$('crmCalendar').hidden=true;$('crmLastDisplay').setAttribute('aria-expanded','false')}});
+
+// ---- Daishin PA Dashboard 2.0: browser-persisted CRM + transparent screening ----
+const CRM_KEY='daishin_pa_crm_v1'; let crmRows=loadCRM(),crmEditingId=null;
+function loadCRM(){try{return JSON.parse(localStorage.getItem(CRM_KEY)||'[]')}catch(e){return []}}
+function saveCRM(){localStorage.setItem(CRM_KEY,JSON.stringify(crmRows));renderCRM()}
+function fillEntitySelect(id,rows,labelKey){const el=$(id);el.innerHTML=rows.map((r,i)=>`<option value="${i}">${esc(r[labelKey]||'')}</option>`).join('')}
+function initCRM(){fillEntitySelect('crmGP',DATA.gps,'GP Name');fillEntitySelect('matchGP',DATA.gps,'GP Name');fillEntitySelect('matchLP',DATA.lps,'LP Name');renderCRM()}
+function resetCRMForm(){crmEditingId=null;$('crmForm').reset();$('crmLastDisplay').value='';$('crmCalendar').hidden=true;$('crmSubmit').textContent='Add CRM record';$('crmCancel').hidden=true}
+$('crmForm').addEventListener('submit',e=>{e.preventDefault();const i=Number($('crmGP').value),g=DATA.gps[i];const row={id:crmEditingId||('crm_'+Date.now()),gp:g?.['GP Name']||'',stage:$('crmStage').value,contact:$('crmContact').value.trim(),last:$('crmLast').value,next:$('crmNext').value.trim(),owner:$('crmOwner').value.trim(),notes:$('crmNotes').value.trim(),updated:new Date().toISOString()};if(crmEditingId){const n=crmRows.findIndex(x=>x.id===crmEditingId);if(n>=0)crmRows[n]=row}else crmRows.unshift(row);saveCRM();resetCRMForm()});
+$('crmCancel').onclick=resetCRMForm;
+function renderCRM(){const body=$('crmBody');if(!body)return;$('crmCount').textContent=crmRows.length+' records';body.innerHTML=crmRows.map(r=>`<tr><td>${esc(r.gp)}</td><td>${esc(r.stage)}</td><td>${esc(r.contact)}</td><td>${esc(r.last)}</td><td>${esc(r.next)}</td><td>${esc(r.owner)}</td><td>${esc(r.notes)}</td><td><button class="btn" data-edit="${esc(r.id)}">Edit</button> <button class="btn danger" data-del="${esc(r.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="8">No CRM records yet. Add a GP above to start tracking a mandate.</td></tr>';body.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=crmRows.find(x=>x.id===b.dataset.edit);if(!r)return;crmEditingId=r.id;$('crmGP').value=Math.max(0,DATA.gps.findIndex(g=>g['GP Name']===r.gp));$('crmStage').value=r.stage;$('crmContact').value=r.contact;$('crmLast').value=r.last;$('crmLastDisplay').value=formatCRMDate(r.last);$('crmNext').value=r.next;$('crmOwner').value=r.owner;$('crmNotes').value=r.notes;$('crmSubmit').textContent='Save CRM changes';$('crmCancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'})});body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this CRM record?')){crmRows=crmRows.filter(x=>x.id!==b.dataset.del);saveCRM()}})}
+function downloadText(name,text,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$('crmBackup').onclick=()=>downloadText('daishin_pa_crm_backup.json',JSON.stringify({version:1,exported_at:new Date().toISOString(),records:crmRows},null,2),'application/json');
+$('crmExport').onclick=()=>{const keys=['gp','stage','contact','last','next','owner','notes','updated'];const csv=[keys.join(','),...crmRows.map(r=>keys.map(k=>'"'+String(r[k]||'').replace(/"/g,'""')+'"').join(','))].join('\n');downloadText('daishin_pa_crm.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('crmImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.records;if(!Array.isArray(arr))throw Error('Invalid backup');if(!confirm('Import '+arr.length+' records? Existing records with the same ID will be replaced.'))return;const map=new Map(crmRows.map(x=>[x.id,x]));arr.forEach((r,i)=>map.set(r.id||('import_'+Date.now()+'_'+i),r));crmRows=[...map.values()];saveCRM();alert('Import complete.')}catch(err){alert('Could not import backup: '+err.message)}e.target.value=''};
+function words(s){return String(s||'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2)}
+function assessMatch(){const gp=DATA.gps[Number($('matchGP').value)],lp=DATA.lps[Number($('matchLP').value)];if(!gp||!lp)return;const gs=gp['Primary Strategies']||gp['GP Type / Strategy']||'',ls=lp['Known / Potential Private Markets Appetite']||lp['Mandate / Private Markets Appetite']||'';const a=new Set(words(gs)),b=new Set(words(ls));const stop=new Set(['private','markets','market','equity','fund','global','investment','investments']);const overlap=[...a].filter(x=>b.has(x)&&!stop.has(x));const strat=overlap.length?Math.min(1,overlap.length/2):0;const geoText=(lp['Country / Region']||'')+' '+ls;const geo=/global|asia|asia-pacific|apac|korea/i.test(geoText)?1:0;const score=Math.round((strat*.7+geo*.3)*100);const rationale=[];rationale.push(overlap.length?'Recorded strategy terms overlap: '+overlap.join(', '):'No clear strategy keyword overlap in the recorded fields.');rationale.push(geo?'LP record indicates global / Asia exposure.':'No clear global / Asia exposure recorded.');$('matchResult').innerHTML=`<div class="match-score">${score}/100 <span style="font-size:13px;color:#64748b">preliminary text-fit indicator</span></div><h3>${esc(gp['GP Name'])} × ${esc(lp['LP Name'])}</h3><p>${rationale.map(x=>'<span class="tag">'+esc(x)+'</span>').join(' ')}</p><p><b>GP strategy:</b> ${esc(gs||'Not recorded')}<br><b>LP appetite:</b> ${esc(ls||'Not recorded')}</p><p><b>Mandatory verification before treating as a prospect:</b> current investment mandate; target ticket; annual pacing and unfunded commitments; eligible fund vintage/structure; geography and currency restrictions; existing GP relationship; decision-maker and timing; source/date of each confirmation.</p><p class="sub">This indicator is a prioritization aid, not an investment recommendation or evidence of LP interest. Missing data is not inferred as positive.</p>`}
+$('runMatch').onclick=assessMatch;
+initCRM();
 
 </script></body></html>
