@@ -1,1103 +1,227 @@
 #!/usr/bin/env python3
-"""
-Daishin PA Dashboard 2.0
-Daily Private Markets News & Research Collector
-
-Features:
-- Google News RSS collection
-- Global PE / VC / APAC fundraising news
-- Korean major-media news
-- Research report collection
-- Original publisher URL resolution
-- Article URL validation
-- Duplicate removal
-- Publisher headline extraction
-- JSON output for PA Dashboard
-"""
-
+"""Daishin PA Dashboard 2.0.1 - resilient RSS collector."""
 import json
 import re
+import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.error
 import xml.etree.ElementTree as ET
-
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from html import unescape
-from html.parser import HTMLParser
 from pathlib import Path
 
-
-# ============================================================
-# 1. NEWS SEARCH QUERIES
-# ============================================================
-
 REPORT_QUERIES = [
-    "private equity private markets outlook report 2027 fundraising",
-    "Asia private equity fundraising report 2027 placement agent",
+    "private equity private markets outlook report fundraising",
+    "Asia private equity fundraising report placement agent",
 ]
-
-NEWS_QUERIES = [
+INTL_QUERIES = [
     "Asia private equity fundraising GP LP placement agent",
     "private markets LP fundraising secondaries continuation funds",
     "Asia Pacific private equity fund close fundraising",
     "institutional investors private markets allocation Asia",
 ]
-
-KOREAN_NEWS_QUERIES = [
+KOREAN_QUERIES = [
     "국내 기관투자자 해외 사모펀드 출자 대체투자",
     "한국 사모펀드 펀드레이징 기관투자자 연기금",
     "아시아 사모펀드 세컨더리 대체투자 시장",
     "국민연금 해외투자 사모펀드 대체투자",
 ]
-
-
-# ============================================================
-# 2. APPROVED KOREAN MEDIA SOURCES
-# ============================================================
-
-KOREAN_MAJOR_PUBLISHERS = (
-    "연합뉴스",
-    "뉴시스",
-    "뉴스1",
-    "한국경제",
-    "매일경제",
-    "서울경제",
-    "조선일보",
-    "중앙일보",
-    "동아일보",
-    "한겨레",
-    "한국일보",
-    "서울신문",
-    "머니투데이",
-    "이데일리",
-    "파이낸셜뉴스",
-    "아시아경제",
-    "전자신문",
-    "Korea Economic Daily",
-    "Maeil Business",
-    "Seoul Economic Daily",
-    "Yonhap",
-    "Newsis",
-    "News1",
-    "Chosun",
-    "JoongAng",
-    "Dong-A",
-    "Hankyoreh",
-    "Korea Times",
-    "Edaily",
-    "MoneyToday",
-    "Financial News",
-    "Asia Business Daily",
-    "ETNews",
+KOREAN_PUBLISHERS = (
+    "연합뉴스", "뉴시스", "뉴스1", "한국경제", "매일경제", "서울경제",
+    "조선일보", "중앙일보", "동아일보", "한겨레", "한국일보", "서울신문",
+    "머니투데이", "이데일리", "파이낸셜뉴스", "아시아경제", "전자신문",
+    "Korea Economic Daily", "Maeil Business", "Seoul Economic Daily",
+    "Yonhap", "Newsis", "News1", "Chosun", "JoongAng", "Dong-A",
+    "Hankyoreh", "Korea Times", "Edaily", "MoneyToday", "Financial News",
+    "Asia Business Daily", "ETNews",
 )
-
-
-# ============================================================
-# 3. HTTP CONFIGURATION
-# ============================================================
-
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36 "
-        "DaishinDashboard/2.0"
-    ),
-    "Accept": (
-        "text/html,application/xhtml+xml,"
-        "application/xml;q=0.9,*/*;q=0.8"
-    ),
+    "User-Agent": "Mozilla/5.0 (compatible; DaishinPAResearchBot/2.0.1)",
+    "Accept": "application/rss+xml, application/xml, text/xml, */*",
 }
+OUT = Path("data/news.json")
+TIMEOUT = 25
+RETRIES = 3
+FEED_PAUSE = 3
+MAX_ITEMS = 50
 
 
-REQUEST_TIMEOUT = 20
-
-MAX_HTML_SIZE = 500000
-
-MAX_REPORTS = 1
-
-MAX_NEWS = 4
-
-MAX_KOREAN_NEWS = 2
+def clean(value):
+    value = re.sub(r"<[^>]*>", " ", value or "")
+    value = re.sub(r"&nbsp;|&#160;", " ", value, flags=re.I)
+    value = re.sub(r"&amp;", "&", value, flags=re.I)
+    value = re.sub(r"&quot;", '"', value, flags=re.I)
+    value = re.sub(r"&#39;|&apos;", "'", value, flags=re.I)
+    return re.sub(r"\s+", " ", value).strip()
 
 
-# ============================================================
-# 4. KNOWN CANONICAL ARTICLE URLS
-# ============================================================
-
-CANONICAL_ARTICLE_URLS = {
-
-    "nps singapore office becomes asia-pacific alternative investment hub":
-        "https://en.sedaily.com/market/2026/12/15/nps-singapore-office-becomes-asia-pacific-alternative",
-
-}
-
-
-# ============================================================
-# 5. HTML TEXT CLEANER
-# ============================================================
-
-class TextOnly(HTMLParser):
-
-    def __init__(self):
-        super().__init__()
-        self.parts = []
-
-    def handle_data(self, data):
-        self.parts.append(data)
-
-
-def clean_text(value):
-
-    parser = TextOnly()
-
+def valid_url(url):
     try:
-        parser.feed(value or "")
-        text = " ".join(parser.parts)
-
-    except Exception:
-        text = re.sub(r"<[^>]+>", " ", value or "")
-
-    text = unescape(text)
-
-    text = re.sub(r"https?://\S+", "", text)
-
-    text = re.sub(r"\s+", " ", text)
-
-    return text.strip(" \t\r\n|–—-:")
-
-
-# ============================================================
-# 6. URL UTILITIES
-# ============================================================
-
-def is_google_news_url(url):
-
-    try:
-
-        host = (
-            urllib.parse.urlparse(url).hostname or ""
-        ).lower()
-
-        return (
-            host == "news.google.com"
-            or host.endswith(".news.google.com")
-        )
-
-    except Exception:
-        return True
-
-
-def is_valid_http_url(url):
-
-    try:
-
-        parsed = urllib.parse.urlparse(url)
-
-        return (
-            parsed.scheme == "https"
-            and bool(parsed.hostname)
-        )
-
+        p = urllib.parse.urlparse(url or "")
+        return p.scheme in ("http", "https") and bool(p.hostname)
     except Exception:
         return False
 
 
-def canonical_article_url(title, url):
-
-    normalized = re.sub(
-        r"\s+",
-        " ",
-        (title or "").lower()
-    ).strip()
-
-    for headline, article_url in CANONICAL_ARTICLE_URLS.items():
-
-        if headline in normalized:
-            return article_url
-
-    return url
-
-
-def is_article_path(url):
-
-    try:
-
-        parsed = urllib.parse.urlparse(url)
-
-        path = parsed.path.strip("/")
-
-        if not path:
-            return False
-
-        # Avoid storing a publisher homepage as an article.
-        return True
-
-    except Exception:
-        return False
-
-
-# ============================================================
-# 7. ORIGINAL ARTICLE URL RESOLUTION
-# ============================================================
-
-def resolve_article_url(url):
-    """
-    Resolve Google News redirects.
-
-    Return:
-        Verified publisher article URL
-        None if URL cannot be resolved or validated
-    """
-
-    if not is_valid_http_url(url):
-        return None
-
-    if is_google_news_url(url):
-        original_url = url
-
-    else:
-        original_url = url
-
-    try:
-
-        req = urllib.request.Request(
-            original_url,
-            headers=HEADERS
-        )
-
-        with urllib.request.urlopen(
-            req,
-            timeout=REQUEST_TIMEOUT
-        ) as response:
-
-            final_url = response.geturl()
-
-            status = getattr(
-                response,
-                "status",
-                200
-            )
-
-            content_type = (
-                response.headers.get(
-                    "Content-Type",
-                    ""
-                ).lower()
-            )
-
-            if status < 200 or status >= 400:
-                return None
-
-            if is_google_news_url(final_url):
-                return None
-
-            if not is_valid_http_url(final_url):
-                return None
-
-            if not is_article_path(final_url):
-                return None
-
-            if content_type and not (
-                "text/html" in content_type
-                or "application/xhtml+xml" in content_type
-            ):
-                return None
-
-            html = response.read(
-                MAX_HTML_SIZE
-            ).decode(
-                "utf-8",
-                errors="replace"
-            )
-
-        # Extract canonical URL from publisher HTML.
-        canonical_patterns = [
-
-            r'<link[^>]+rel=["\']canonical["\']'
-            r'[^>]+href=["\']([^"\']+)',
-
-            r'<meta[^>]+property=["\']og:url["\']'
-            r'[^>]+content=["\']([^"\']+)',
-
-            r'<meta[^>]+content=["\']([^"\']+)'
-            r'[^>]+property=["\']og:url["\']',
-
-        ]
-
-        for pattern in canonical_patterns:
-
-            match = re.search(
-                pattern,
-                html,
-                re.I
-            )
-
-            if match:
-
-                candidate = urllib.parse.urljoin(
-                    final_url,
-                    unescape(match.group(1))
-                )
-
-                if (
-                    is_valid_http_url(candidate)
-                    and not is_google_news_url(candidate)
-                    and is_article_path(candidate)
-                ):
-
-                    return candidate
-
-        return final_url
-
-    except Exception as exc:
-
-        print(
-            f"URL validation failed: {url} | {exc}"
-        )
-
-        return None
-
-
-# ============================================================
-# 8. ARTICLE PAGE TITLE EXTRACTION
-# ============================================================
-
-def article_page_title(url, fallback):
-    """
-    Extract the original publisher article title.
-    """
-
-    if not is_valid_http_url(url):
-        return fallback
-
-    try:
-
-        req = urllib.request.Request(
-            url,
-            headers=HEADERS
-        )
-
-        with urllib.request.urlopen(
-            req,
-            timeout=REQUEST_TIMEOUT
-        ) as response:
-
-            final_url = response.geturl()
-
-            if is_google_news_url(final_url):
-                return fallback
-
-            raw = response.read(
-                MAX_HTML_SIZE
-            ).decode(
-                "utf-8",
-                errors="replace"
-            )
-
-        patterns = [
-
-            r'<meta[^>]+property=["\']og:title["\']'
-            r'[^>]+content=["\']([^"\']+)',
-
-            r'<meta[^>]+content=["\']([^"\']+)'
-            r'[^>]+property=["\']og:title["\']',
-
-            r'<title[^>]*>(.*?)</title>',
-
-        ]
-
-        for pattern in patterns:
-
-            match = re.search(
-                pattern,
-                raw,
-                re.I | re.S
-            )
-
-            if match:
-
-                value = clean_text(
-                    match.group(1)
-                )
-
-                if value:
-                    return value
-
-    except Exception as exc:
-
-        print(
-            f"Article title fetch failed: {url} | {exc}"
-        )
-
-    return fallback
-
-
-# ============================================================
-# 9. NEWS SUMMARY
-# ============================================================
-
-def summary(value, title):
-
-    text = clean_text(value)
-
-    if (
-        not text
-        or text.lower() == title.lower()
-    ):
-
-        text = (
-            "Read the original publisher article "
-            "for the latest developments and "
-            "private-markets implications."
-        )
-
-    if len(text) > 230:
-
-        text = text[:230].rsplit(
-            " ",
-            1
-        )[0]
-
-    return text
-
-
-# ============================================================
-# 10. DISPLAY HEADLINE
-# ============================================================
-
-def display_headline(article_title, publisher):
-
-    title = clean_text(article_title)
-
-    publisher = clean_text(publisher)
-
-    if not publisher:
-        return title
-
-    suffix = re.compile(
-        r"\s+[–—-]\s+"
-        + re.escape(publisher)
-        + r"\s*$",
-        re.I
-    )
-
-    title = suffix.sub(
-        "",
-        title
-    ).strip()
-
-    return f"{title} - {publisher}"
-
-
-# ============================================================
-# 11. GOOGLE NEWS RSS FETCH
-# ============================================================
-
-def fetch(
-    query,
-    hl="en-US",
-    gl="US",
-    ceid="US:en"
-):
-
-    params = urllib.parse.urlencode({
-
-        "q": query,
-        "hl": hl,
-        "gl": gl,
-        "ceid": ceid,
-
-    })
-
-    rss_url = (
-        "https://news.google.com/rss/search?"
-        + params
-    )
-
-    req = urllib.request.Request(
-        rss_url,
-        headers=HEADERS
-    )
-
-    rows = []
-
-    try:
-
-        with urllib.request.urlopen(
-            req,
-            timeout=REQUEST_TIMEOUT
-        ) as response:
-
-            root = ET.fromstring(
-                response.read()
-            )
-
-    except Exception as exc:
-
-        print(
-            f"RSS request failed: {query} | {exc}"
-        )
-
-        return rows
-
-    for item in root.findall(
-        "./channel/item"
-    ):
-
-        title = clean_text(
-            item.findtext("title") or ""
-        )
-
-        url = (
-            item.findtext("link") or ""
-        ).strip()
-
-        desc = (
-            item.findtext("description") or ""
-        )
-
-        pub = (
-            item.findtext("pubDate") or ""
-        )
-
+def korean_publisher(source):
+    source = (source or "").casefold()
+    return any(x.casefold() in source for x in KOREAN_PUBLISHERS)
+
+
+def fetch_feed(query, locale):
+    hl, gl, ceid = locale
+    params = urllib.parse.urlencode({"q": query, "hl": hl, "gl": gl, "ceid": ceid})
+    url = "https://news.google.com/rss/search?" + params
+    for attempt in range(RETRIES):
         try:
-
-            dt = parsedate_to_datetime(pub)
-
-            stamp = dt.timestamp()
-
-            date = dt.strftime(
-                "%d %b %Y"
-            )
-
-        except Exception:
-
-            stamp = 0
-
-            date = pub
-
-        source = item.find("source")
-
-        source_name = clean_text(
-            source.text
-            if source is not None
-            else ""
-        )
-
-        if not title or not url.startswith("http"):
-            continue
-
-        # Apply known canonical URL mapping.
-        url = canonical_article_url(
-            title,
-            url
-        )
-
-        # Resolve Google News redirect.
-        resolved_url = resolve_article_url(
-            url
-        )
-
-        if not resolved_url:
-
-            print(
-                "Skipping unresolved article: "
-                + title
-            )
-
-            continue
-
-        rows.append({
-
-            "title": title,
-
-            "desc": summary(
-                desc,
-                title
-            ),
-
-            "url": resolved_url,
-
-            "date": date,
-
-            "published_ts": stamp,
-
-            "source": source_name,
-
-        })
-
-    return rows
-
-
-# ============================================================
-# 12. KOREAN MEDIA VALIDATION
-# ============================================================
-
-def is_major_korean_publisher(name):
-
-    normalized = (
-        name or ""
-    ).casefold()
-
-    return any(
-
-        candidate.casefold() in normalized
-
-        for candidate in KOREAN_MAJOR_PUBLISHERS
-
-    )
-
-
-# ============================================================
-# 13. MULTI-LANGUAGE NEWS COLLECTION
-# ============================================================
-
-def collect(queries, locales):
-
-    merged = {}
-
-    for query in queries:
-
-        for lang, gl, ceid, suffix in locales:
-
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
+                root = ET.fromstring(response.read(2_500_000))
+            rows = []
+            for node in root.findall("./channel/item"):
+                title = clean(node.findtext("title"))
+                link = (node.findtext("link") or "").strip()
+                pub = node.findtext("pubDate") or ""
+                source_node = node.find("source")
+                source = clean(source_node.text if source_node is not None else "")
+                try:
+                    dt = parsedate_to_datetime(pub)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    stamp, date = dt.timestamp(), dt.strftime("%d %b %Y")
+                except Exception:
+                    stamp, date = 0, pub
+                if title and valid_url(link):
+                    rows.append({
+                        "url": link, "date": date, "published_ts": stamp,
+                        "source": source, "title": title, "desc": clean(node.findtext("description")) or title,
+                    })
+            return rows, True
+        except urllib.error.HTTPError as exc:
+            print(f"RSS HTTP {exc.code}: {query} (attempt {attempt + 1}/{RETRIES})")
+            if attempt == RETRIES - 1 or exc.code not in (429, 500, 502, 503, 504):
+                return [], False
+            retry = exc.headers.get("Retry-After") if exc.headers else None
             try:
-
-                for row in fetch(
-                    query,
-                    lang,
-                    gl,
-                    ceid
-                ):
-
-                    url = row["url"]
-
-                    rec = merged.setdefault(
-
-                        url,
-
-                        {
-
-                            "url": url,
-
-                            "date": row["date"],
-
-                            "published_ts":
-                                row["published_ts"],
-
-                            "source": row["source"],
-
-                        }
-
-                    )
-
-                    rec["title_" + suffix] = (
-                        row["title"]
-                    )
-
-                    rec["desc_" + suffix] = (
-                        row["desc"]
-                    )
-
-                    if (
-                        row["published_ts"]
-                        > rec.get("published_ts", 0)
-                    ):
-
-                        rec["published_ts"] = (
-                            row["published_ts"]
-                        )
-
-                        rec["date"] = row["date"]
-
-                    if (
-                        row.get("source")
-                        and not rec.get("source")
-                    ):
-
-                        rec["source"] = row["source"]
-
-            except Exception as exc:
-
-                print(
-                    f"Collection failed: "
-                    f"{suffix}, {query} | {exc}"
-                )
-
-    result = []
-
-    for rec in merged.values():
-
-        rec.setdefault(
-            "title_en",
-            rec.get("title_ko", "")
-        )
-
-        rec.setdefault(
-            "title_ko",
-            rec.get("title_en", "")
-        )
-
-        original_title = (
-            rec.get("title_en")
-            or rec.get("title_ko")
-            or ""
-        )
-
-        # Extract actual publisher headline.
-        exact_title = article_page_title(
-            rec["url"],
-            original_title
-        )
-
-        headline = display_headline(
-            exact_title,
-            rec.get("source", "")
-        )
-
-        rec["title_en"] = headline
-
-        rec["title_ko"] = headline
-
-        rec.setdefault(
-            "desc_en",
-            rec.get("desc_ko", "")
-        )
-
-        rec.setdefault(
-            "desc_ko",
-            rec.get("desc_en", "")
-        )
-
-        result.append(rec)
-
-    return sorted(
-
-        result,
-
-        key=lambda x: x.get(
-            "published_ts",
-            0
-        ),
-
-        reverse=True
-
-    )
+                wait = min(60, int(retry)) if retry else 8 * (2 ** attempt)
+            except ValueError:
+                wait = 8 * (2 ** attempt)
+            time.sleep(wait)
+        except (urllib.error.URLError, TimeoutError, ET.ParseError) as exc:
+            print(f"RSS error: {query}: {exc}")
+            if attempt == RETRIES - 1:
+                return [], False
+            time.sleep(8 * (2 ** attempt))
+        except Exception as exc:
+            print(f"Unexpected RSS error: {query}: {exc}")
+            return [], False
+    return [], False
 
 
-# ============================================================
-# 14. MAIN NEWS COLLECTION PROCESS
-# ============================================================
+def collect(queries, locale, kind):
+    by_url = {}
+    for i, query in enumerate(queries):
+        if i:
+            time.sleep(FEED_PAUSE)
+        rows, ok = fetch_feed(query, locale)
+        print(f"{kind}: feed {i + 1}/{len(queries)}: {len(rows)} items; {'OK' if ok else 'FAILED'}")
+        for row in rows:
+            item = by_url.setdefault(row["url"], {
+                "url": row["url"], "date": row["date"],
+                "published_ts": row["published_ts"], "source": row["source"], "kind": kind,
+            })
+            suffix = "ko" if kind == "korean" else "en"
+            item[f"title_{suffix}"] = row["title"]
+            item[f"desc_{suffix}"] = row["desc"]
+            if row["published_ts"] > item.get("published_ts", 0):
+                item["published_ts"], item["date"] = row["published_ts"], row["date"]
+    result = list(by_url.values())
+    for item in result:
+        item.setdefault("title_en", item.get("title_ko", ""))
+        item.setdefault("title_ko", item.get("title_en", ""))
+        item.setdefault("desc_en", item.get("desc_ko", ""))
+        item.setdefault("desc_ko", item.get("desc_en", ""))
+    return sorted(result, key=lambda x: x.get("published_ts", 0), reverse=True)
+
+
+def load_existing():
+    if not OUT.exists():
+        return {"updated_at": None, "items": []}
+    try:
+        data = json.loads(OUT.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+            raise ValueError("Unexpected JSON structure")
+        return data
+    except Exception as exc:
+        raise RuntimeError(f"Cannot safely read existing {OUT}: {exc}") from exc
+
+
+def merge(fresh, old):
+    merged = {}
+    for item in fresh + old:
+        if not isinstance(item, dict) or not valid_url(item.get("url")):
+            continue
+        if item["url"] not in merged:
+            merged[item["url"]] = item
+        else:
+            for key, value in item.items():
+                if not merged[item["url"]].get(key) and value:
+                    merged[item["url"]][key] = value
+    return sorted(merged.values(), key=lambda x: x.get("published_ts", 0), reverse=True)[:MAX_ITEMS]
+
 
 def main():
-
-    print("=" * 60)
-
-    print(
-        "DAISHIN PA DASHBOARD 2.0 NEWS UPDATE"
-    )
-
-    print("=" * 60)
-
-    locales_en = [
-
-        (
-            "en-US",
-            "US",
-            "US:en",
-            "en"
-        )
-
-    ]
-
-    locales_ko = [
-
-        (
-            "ko",
-            "KR",
-            "KR:ko",
-            "ko"
-        )
-
-    ]
-
-    # --------------------------------------------------------
-    # Research Report
-    # --------------------------------------------------------
-
-    print("\n[1] Collecting research reports...")
-
-    reports = collect(
-        REPORT_QUERIES,
-        locales_en + locales_ko
-    )
-
-    report = None
-
-    for item in reports:
-
-        title = (
-
-            item.get("title_en", "")
-            + " "
-            + item.get("title_ko", "")
-
-        ).lower()
-
-        if any(
-
-            keyword in title
-
-            for keyword in (
-
-                "report",
-                "outlook",
-                "research",
-                "preview",
-                "전망",
-                "보고서",
-
-            )
-
-        ):
-
-            report = {
-                **item,
-                "kind": "research"
-            }
-
-            break
-
-    if report is None and reports:
-
-        report = {
-
-            **reports[0],
-
-            "kind": "research"
-
-        }
-
-    # --------------------------------------------------------
-    # Korean News
-    # --------------------------------------------------------
-
-    print("\n[2] Collecting Korean major-media news...")
-
-    korean_candidates = collect(
-        KOREAN_NEWS_QUERIES,
-        locales_ko
-    )
-
-    korean_candidates = [
-
-        item
-
-        for item in korean_candidates
-
-        if is_major_korean_publisher(
-            item.get("source")
-        )
-
-    ]
-
-    # --------------------------------------------------------
-    # International News
-    # --------------------------------------------------------
-
-    print("\n[3] Collecting international news...")
-
-    international_candidates = collect(
-        NEWS_QUERIES,
-        locales_en
-    )
-
-    international_candidates = [
-
-        item
-
-        for item in international_candidates
-
-        if not is_major_korean_publisher(
-            item.get("source")
-        )
-
-    ]
-
-    # --------------------------------------------------------
-    # Remove Report Duplicates
-    # --------------------------------------------------------
-
-    report_url = (
-        report.get("url")
-        if report
-        else None
-    )
-
-    korean_candidates = [
-
-        item
-
-        for item in korean_candidates
-
-        if item.get("url") != report_url
-
-    ]
-
-    international_candidates = [
-
-        item
-
-        for item in international_candidates
-
-        if item.get("url") != report_url
-
-    ]
-
-    # --------------------------------------------------------
-    # Select News
-    # --------------------------------------------------------
-
-    selected_korean = korean_candidates[
-        :MAX_KOREAN_NEWS
-    ]
-
-    selected = []
-
-    seen = set()
-
-    for item in (
-        selected_korean
-        + international_candidates
-    ):
-
-        url = item.get("url")
-
-        if not url or url in seen:
+    print("Daishin PA Dashboard 2.0.1 - News Engine Stabilization")
+    existing = load_existing()
+    old = existing["items"]
+    print(f"Existing records: {len(old)}")
+
+    reports = collect(REPORT_QUERIES, ("en-US", "US", "US:en"), "research")
+    intl = collect(INTL_QUERIES, ("en-US", "US", "US:en"), "news")
+    korean = collect(KOREAN_QUERIES, ("ko", "KR", "KR:ko"), "korean")
+
+    report = next((x for x in reports if any(
+        word in (x.get("title_en", "") + x.get("title_ko", "")).casefold()
+        for word in ("report", "outlook", "research", "preview", "전망", "보고서")
+    )), reports[0] if reports else None)
+    if report:
+        report["kind"] = "research"
+
+    korean = [x for x in korean if korean_publisher(x.get("source"))][:3]
+    intl = [x for x in intl if not korean_publisher(x.get("source"))]
+    fresh_news, seen = [], set()
+    for item in korean + intl:
+        if item["url"] in seen:
             continue
-
-        selected.append({
-
-            **item,
-
-            "kind": "news"
-
-        })
-
-        seen.add(url)
-
-        if len(selected) == MAX_NEWS:
+        seen.add(item["url"])
+        item["kind"] = "news"
+        fresh_news.append(item)
+        if len(fresh_news) >= 8:
             break
 
-    # --------------------------------------------------------
-    # Final Dataset
-    # --------------------------------------------------------
+    fresh = ([report] if report else []) + fresh_news
+    print(f"New items: {len(fresh)} (research={1 if report else 0}, news={len(fresh_news)})")
 
-    items = (
-        [report]
-        if report
-        else []
-    ) + selected
+    # Critical safeguard: zero results must never erase the current database.
+    if not fresh:
+        if old:
+            print("No fresh results. Existing news.json preserved byte-for-byte.")
+            return 0
+        print("ERROR: no fresh results and no backup records; refusing empty-feed write.")
+        return 1
 
-    output = {
+    final_items = merge(fresh, old)
+    output = {"updated_at": datetime.now(timezone.utc).isoformat(), "items": final_items}
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    json.loads(tmp.read_text(encoding="utf-8"))  # validate before replacement
+    tmp.replace(OUT)
+    print(f"Saved {len(final_items)} records; retained prior records where not duplicated.")
+    return 0
 
-        "updated_at":
-            datetime.now(
-                timezone.utc
-            ).isoformat(),
-
-        "items": items
-
-    }
-
-    Path("data").mkdir(
-        exist_ok=True
-    )
-
-    output_path = Path(
-        "data/news.json"
-    )
-
-    output_path.write_text(
-
-        json.dumps(
-
-            output,
-
-            ensure_ascii=False,
-
-            indent=2
-
-        ),
-
-        encoding="utf-8"
-
-    )
-
-    # --------------------------------------------------------
-    # Summary
-    # --------------------------------------------------------
-
-    korean_count = sum(
-
-        1
-
-        for item in selected
-
-        if is_major_korean_publisher(
-            item.get("source")
-        )
-
-    )
-
-    international_count = (
-        len(selected) - korean_count
-    )
-
-    print("\n" + "=" * 60)
-
-    print("NEWS UPDATE COMPLETED")
-
-    print("=" * 60)
-
-    print(
-        f"Research Reports: "
-        f"{1 if report else 0}"
-    )
-
-    print(
-        f"Total News: {len(selected)}"
-    )
-
-    print(
-        f"Korean Major Media: {korean_count}"
-    )
-
-    print(
-        f"International News: "
-        f"{international_count}"
-    )
-
-    print(
-        f"Total Items: {len(items)}"
-    )
-
-    print(
-        f"Updated At: {output['updated_at']}"
-    )
-
-    print(
-        f"Output: {output_path}"
-    )
-
-    print("=" * 60)
-
-
-# ============================================================
-# 15. EXECUTION
-# ============================================================
 
 if __name__ == "__main__":
-
-    main()
+    sys.exit(main())
