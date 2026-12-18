@@ -1,284 +1,269 @@
-/* Daishin PA Dashboard 2.0.3 — GP Fundraising Pipeline & PA Appointment Tracker
- * Standalone enhancement module. Preserves existing GP/LP/PA/CRM data.
- * Data is stored locally in this browser; use JSON backup to move it.
+/* Daishin GP Fundraising Intelligence Dashboard 3.0
+ * Replaces 2.0.3. Keeps the same Local Storage key and JSON backup format.
+ * Adds stage/PA analytics, data-quality coverage, and an action calendar.
  */
 (() => {
   'use strict';
   const STORE_KEY = 'daishin_gp_fundraising_pipeline_v203';
-  const $id = id => document.getElementById(id);
-  const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
-  const local = () => (typeof lang !== 'undefined' && lang === 'kr');
-  const t = (en, ko) => local() ? ko : en;
-  const fields = [
-    'GP / Manager','Fund Name / Strategy','Target Fund Size','Current Raised',
-    'Fundraising Stage','Expected Final Close','PA Appointment Status',
-    'Placement Agent','Target LPs / Investor Segment','Relationship Owner',
-    'Next Action','Next Action Due Date','Source URL','Last Verified',
-    'Evidence / Notes'
-  ];
+  const today = () => new Date().toISOString().slice(0,10);
   const stages = ['Pre-marketing','Marketing','First Close','Fundraising Ongoing','Final Close','Fundraising Completed','On Hold','Unknown / Not Verified'];
   const paStatuses = ['Not Verified','Not Appointed','Under Discussion','Appointed','Exclusive Mandate','Non-exclusive Mandate','Not Applicable'];
-  let rows = load();
-  let editingId = null;
-  let searchText = '';
+  const columns = [
+    ['GP / Manager','gp'],['Fund / Strategy','fund'],['Target Size','target'],
+    ['Current Raised','raised'],['Stage','stage'],['Expected Close','close'],
+    ['PA Status','paStatus'],['Placement Agent','agent'],['Target LPs','lp'],
+    ['Owner','owner'],['Next Action','next'],['Due','due'],['Source','source'],
+    ['Verified','verified'],['Evidence / Notes','notes']
+  ];
+  let rows = readStore(), editing = null, query = '';
 
-  function load() {
+  function readStore() {
     try {
-      const v = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
-      return Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
+      const data = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      return Array.isArray(data) ? data.filter(x => x && typeof x === 'object') : [];
     } catch (_) { return []; }
   }
-  function save() {
+  function persist() {
     localStorage.setItem(STORE_KEY, JSON.stringify(rows));
     render();
   }
-  function gpNames() {
-    try {
-      return [...new Set((DATA.gps || []).map(x => x['GP Name']).filter(Boolean))].sort();
-    } catch (_) { return []; }
-  }
-  function options(list, selected, placeholder) {
-    return `<option value="">${safe(placeholder)}</option>` + list.map(v =>
-      `<option value="${safe(v)}" ${v === selected ? 'selected' : ''}>${safe(v)}</option>`
-    ).join('');
+  function download(name, content, type) {
+    const url = URL.createObjectURL(new Blob([content], {type}));
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
   function injectStyles() {
-    if ($id('gp203Styles')) return;
-    const style = document.createElement('style');
-    style.id = 'gp203Styles';
-    style.textContent = `
-      #gp203View .g203-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px}
-      #gp203View .g203-field{display:flex;flex-direction:column;gap:5px}
-      #gp203View .g203-field.wide{grid-column:1/-1}
-      #gp203View input,#gp203View select,#gp203View textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff;color:#1c2d3d}
-      #gp203View textarea{min-height:72px;resize:vertical}
-      #gp203View label{font-size:12px;font-weight:700;color:#475569}
-      #gp203View .g203-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-      #gp203View .g203-kpi{background:#f4f7fa;border:1px solid #dce4eb;border-radius:9px;padding:12px}
-      #gp203View .g203-kpi strong{display:block;font-size:22px;color:#17334d}
-      #gp203View .g203-kpi span{font-size:12px;color:#64748b}
-      #gp203View .g203-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
-      #gp203View .g203-toolbar input{max-width:340px}
-      #gp203View table{min-width:1650px}
-      #gp203View .g203-muted{color:#64748b;font-size:12px}
-      #gp203View .g203-actions{white-space:nowrap}
-      #gp203View .g203-pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#e8eef5;font-size:11px}
-      @media(max-width:850px){#gp203View .g203-grid{grid-template-columns:1fr 1fr}#gp203View .g203-kpis{grid-template-columns:1fr 1fr}}
-      @media(max-width:560px){#gp203View .g203-grid{grid-template-columns:1fr}}
+    if ($('gpi30Styles')) return;
+    const s = document.createElement('style');
+    s.id = 'gpi30Styles';
+    s.textContent = `
+      #gp203View .g30-analytics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+      #gp203View .g30-card{background:#fff;border:1px solid #dce4eb;border-radius:11px;padding:14px;min-width:0}
+      #gp203View .g30-card h3{margin:0 0 12px;color:#17334d;font-size:15px}
+      #gp203View .g30-barrow{display:grid;grid-template-columns:minmax(105px,1fr) 3fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:12px}
+      #gp203View .g30-track{height:10px;background:#edf2f6;border-radius:20px;overflow:hidden}
+      #gp203View .g30-fill{height:100%;background:#137b78;border-radius:20px}
+      #gp203View .g30-quality{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      #gp203View .g30-quality div{background:#f4f7fa;border:1px solid #dce4eb;border-radius:8px;padding:10px}
+      #gp203View .g30-quality strong{display:block;font-size:20px;color:#17334d}
+      #gp203View .g30-quality span{font-size:11px;color:#64748b}
+      #gp203View .g30-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+      #gp203View .g30-table{width:100%;min-width:900px;border-collapse:collapse}
+      #gp203View .g30-table th{background:#17334d;color:white;text-align:left;padding:9px;font-size:12px}
+      #gp203View .g30-table td{padding:9px;border-bottom:1px solid #e5ebf0;font-size:12px;vertical-align:top}
+      #gp203View .g30-muted{font-size:12px;color:#64748b}
+      #gp203View .g30-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      #gp203View .g30-form label{display:block;font-size:11px;font-weight:700;color:#526579;margin-bottom:4px}
+      #gp203View .g30-form input,#gp203View .g30-form select,#gp203View .g30-form textarea{width:100%;padding:9px;border:1px solid #cbd5df;border-radius:7px;font:inherit}
+      #gp203View .g30-wide{grid-column:1/-1}
+      #gp203View .g30-form textarea{min-height:65px}
+      #gp203View .g30-pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#e8eef5;font-size:11px}
+      #gp203View .g30-btn{border:1px solid #cbd5df;background:white;border-radius:7px;padding:7px 10px;cursor:pointer;font-weight:700;color:#17334d}
+      #gp203View .g30-primary{background:#17334d;color:white}
+      @media(max-width:800px){#gp203View .g30-analytics{grid-template-columns:1fr}#gp203View .g30-quality{grid-template-columns:1fr 1fr}#gp203View .g30-form{grid-template-columns:1fr 1fr}}
+      @media(max-width:540px){#gp203View .g30-form{grid-template-columns:1fr}}
     `;
-    document.head.appendChild(style);
+    document.head.appendChild(s);
   }
-  function injectUI() {
+  function addTabAndView() {
     const nav = document.querySelector('nav.tabs');
-    const crm = $id('crmView');
-    if (!nav || !crm || $id('gp203Tab')) return;
-    const tab = document.createElement('button');
-    tab.className = 'tab';
-    tab.id = 'gp203Tab';
-    tab.dataset.tab = 'gp203';
-    tab.textContent = t('GP Fundraising','GP 펀드레이징');
-    nav.insertBefore(tab, nav.querySelector('[data-tab="match"]') || null);
-
-    const section = document.createElement('section');
-    section.id = 'gp203View';
-    section.className = 'view';
-    section.hidden = true;
-    section.innerHTML = `
-      <div class="panel">
-        <h2>${t('GP Fundraising Pipeline & PA Appointment Tracking','GP 펀드레이징 파이프라인 및 PA 선임 관리')}</h2>
-        <p class="sub">${t(
-          'Track sourced fundraising opportunities and placement-agent appointment evidence. Unknown information must remain unverified; closed funds are not automatically active mandates.',
-          '공개 출처로 확인한 펀드레이징 기회와 Placement Agent 선임 근거를 관리합니다. 확인되지 않은 정보는 미확인으로 유지하며, 클로징된 펀드를 현재 위임으로 간주하지 않습니다.'
-        )}</p>
-        <div class="g203-kpis">
-          <div class="g203-kpi"><strong id="g203Total">0</strong><span>${t('Pipeline records','파이프라인 기록')}</span></div>
-          <div class="g203-kpi"><strong id="g203Active">0</strong><span>${t('Pre-marketing / Marketing','모집 준비 / 마케팅')}</span></div>
-          <div class="g203-kpi"><strong id="g203Unappointed">0</strong><span>${t('PA not appointed / unverified','PA 미선임 / 미확인')}</span></div>
-          <div class="g203-kpi"><strong id="g203Overdue">0</strong><span>${t('Overdue next actions','기한 경과 후속 조치')}</span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 id="g203FormTitle">${t('Add fundraising opportunity','펀드레이징 기회 추가')}</h3>
-        <form id="g203Form">
-          <div class="g203-grid">
-            <div class="g203-field"><label>${t('GP / Manager','GP / 운용사')}</label><input id="g203GP" list="g203GPList" required placeholder="${t('Select or enter GP','GP 선택 또는 입력')}"><datalist id="g203GPList"></datalist></div>
-            <div class="g203-field"><label>${t('Fund Name / Strategy','펀드명 / 전략')}</label><input id="g203Fund" required></div>
-            <div class="g203-field"><label>${t('Target Fund Size','목표 펀드 규모')}</label><input id="g203Target" placeholder="e.g. US$1.5bn"></div>
-            <div class="g203-field"><label>${t('Current Raised','현재 모집액')}</label><input id="g203Raised" placeholder="${t('Not disclosed / not verified','미공개 / 미확인')}"></div>
-            <div class="g203-field"><label>${t('Fundraising Stage','모집 단계')}</label><select id="g203Stage">${options(stages,'',t('Select stage','단계 선택'))}</select></div>
-            <div class="g203-field"><label>${t('Expected Final Close','예상 최종 클로징')}</label><input id="g203Close" placeholder="e.g. H2 2027 / Not disclosed"></div>
-            <div class="g203-field"><label>${t('PA Appointment Status','PA 선임 상태')}</label><select id="g203PA">${options(paStatuses,'Not Verified',t('Select status','상태 선택'))}</select></div>
-            <div class="g203-field"><label>${t('Placement Agent','Placement Agent')}</label><input id="g203Agent" placeholder="${t('Name only if publicly confirmed','공개 확인된 경우에만 기재')}"></div>
-            <div class="g203-field"><label>${t('Target LPs / Investor Segment','목표 LP / 투자자 유형')}</label><input id="g203LP" placeholder="${t('e.g. Korean pensions / insurers','예: 한국 연기금 / 보험사')}"></div>
-            <div class="g203-field"><label>${t('Relationship Owner','담당자')}</label><input id="g203Owner"></div>
-            <div class="g203-field"><label>${t('Next Action','다음 조치')}</label><input id="g203Next"></div>
-            <div class="g203-field"><label>${t('Next Action Due Date','후속 조치 기한')}</label><input id="g203Due" type="date"></div>
-            <div class="g203-field"><label>${t('Source URL','출처 URL')}</label><input id="g203Source" type="url" placeholder="https://"></div>
-            <div class="g203-field"><label>${t('Last Verified','최종 확인일')}</label><input id="g203Verified" type="date"></div>
-            <div class="g203-field wide"><label>${t('Evidence / Notes','근거 / 메모')}</label><textarea id="g203Notes" placeholder="${t('Record source, publication date, whether the mandate is confirmed, and what remains to verify.','출처, 게시일, 위임 확인 여부 및 추가 확인 사항을 기록하세요.')}"></textarea></div>
-            <div class="g203-field wide"><div class="g203-toolbar"><button class="btn primary" type="submit" id="g203Submit">${t('Save opportunity','기회 저장')}</button><button class="btn" type="button" id="g203Cancel" hidden>${t('Cancel edit','수정 취소')}</button></div></div>
+    const crm = $('crmView');
+    if (!nav || !crm) return;
+    let tab = $('gp203Tab');
+    if (!tab) {
+      tab = document.createElement('button');
+      tab.className = 'tab'; tab.id = 'gp203Tab'; tab.dataset.tab = 'gp203';
+      tab.textContent = 'GP Fundraising';
+      nav.insertBefore(tab, nav.querySelector('[data-tab="match"]') || null);
+    }
+    let view = $('gp203View');
+    if (!view) {
+      view = document.createElement('section');
+      view.id = 'gp203View'; view.className = 'view'; view.hidden = true;
+      view.innerHTML = `
+        <div class="panel">
+          <h2>GP Fundraising Intelligence Dashboard 3.0</h2>
+          <p class="sub">Pipeline analytics, PA appointment evidence, data quality and follow-up control. All records remain browser-local.</p>
+          <div class="g30-quality">
+            <div><strong id="g30Total">0</strong><span>Total opportunities</span></div>
+            <div><strong id="g30Active">0</strong><span>Active fundraising stages</span></div>
+            <div><strong id="g30PA">0</strong><span>PA appointed / mandated</span></div>
+            <div><strong id="g30Overdue">0</strong><span>Overdue actions</span></div>
           </div>
-        </form>
-      </div>
-      <div class="panel">
-        <div class="g203-toolbar">
-          <input id="g203Search" type="search" placeholder="${t('Search GP, fund, PA or next action','GP, 펀드, PA 또는 후속 조치 검색')}">
-          <select id="g203StageFilter">${options(['All stages',...stages],'All stages',t('Filter by stage','모집 단계 필터'))}</select>
-          <select id="g203PAFilter">${options(['All PA statuses',...paStatuses],'All PA statuses',t('Filter by PA status','PA 상태 필터'))}</select>
-          <button class="btn" id="g203CSV">${t('Export CSV','CSV 내보내기')}</button>
-          <button class="btn" id="g203Excel">${t('Export Excel','Excel 내보내기')}</button>
-          <button class="btn" id="g203Backup">${t('Backup JSON','JSON 백업')}</button>
-          <label class="btn" for="g203Import" style="display:inline-block">${t('Import JSON','JSON 가져오기')}</label><input id="g203Import" type="file" accept="application/json,.json" hidden>
+          <div class="g30-analytics">
+            <div class="g30-card"><h3>Fundraising stage distribution</h3><div id="g30StageBars"></div></div>
+            <div class="g30-card"><h3>PA appointment status</h3><div id="g30PABars"></div></div>
+            <div class="g30-card"><h3>Data quality coverage</h3><div id="g30QualityBars"></div><p class="g30-muted">Completeness measures whether a field is populated; it does not verify that the information is true.</p></div>
+            <div class="g30-card"><h3>Next actions — due soon</h3><div class="table-wrap"><table class="g30-table"><thead><tr><th>Due</th><th>GP / Fund</th><th>Next action</th><th>Owner</th></tr></thead><tbody id="g30DueRows"></tbody></table></div></div>
+          </div>
         </div>
-        <p class="g203-muted">${t('Browser-local records. Export JSON regularly; records do not sync to GitHub or other devices.','브라우저 로컬 저장 데이터입니다. 정기적으로 JSON 백업을 하세요. GitHub 또는 다른 기기와 자동 동기화되지 않습니다.')}</p>
-        <div class="table-wrap"><table><thead><tr>
-          <th>GP / Manager</th><th>Fund / Strategy</th><th>Target Size</th><th>Current Raised</th><th>Stage</th><th>Expected Close</th><th>PA Status</th><th>Placement Agent</th><th>Target LPs</th><th>Owner</th><th>Next Action</th><th>Due</th><th>Source</th><th>Verified</th><th>Evidence / Notes</th><th>Actions</th>
-        </tr></thead><tbody id="g203Body"></tbody></table></div>
-        <p class="g203-muted" id="g203Count"></p>
-      </div>`;
-    crm.parentNode.insertBefore(section, crm.nextSibling);
-    populateGPList();
+        <div class="panel">
+          <h3 id="g30FormHeading">Add fundraising opportunity</h3>
+          <form id="g30Form" class="g30-form">
+            <div><label>GP / Manager *</label><input id="g30GP" required list="g30GPList"><datalist id="g30GPList"></datalist></div>
+            <div><label>Fund / Strategy *</label><input id="g30Fund" required></div>
+            <div><label>Target Fund Size</label><input id="g30Target" placeholder="e.g. US$1.5bn"></div>
+            <div><label>Current Raised</label><input id="g30Raised" placeholder="Not disclosed / not verified"></div>
+            <div><label>Fundraising Stage</label><select id="g30Stage"></select></div>
+            <div><label>Expected Final Close</label><input id="g30Close" placeholder="e.g. H2 2027"></div>
+            <div><label>PA Appointment Status</label><select id="g30PA"></select></div>
+            <div><label>Placement Agent</label><input id="g30Agent" placeholder="Only if publicly confirmed"></div>
+            <div><label>Target LPs / Segment</label><input id="g30LP"></div>
+            <div><label>Relationship Owner</label><input id="g30Owner"></div>
+            <div><label>Next Action</label><input id="g30Next"></div>
+            <div><label>Next Action Due Date</label><input id="g30Due" type="date"></div>
+            <div><label>Source URL</label><input id="g30Source" type="url" placeholder="https://"></div>
+            <div><label>Last Verified</label><input id="g30Verified" type="date"></div>
+            <div class="g30-wide"><label>Evidence / Notes</label><textarea id="g30Notes" placeholder="Source, publication date, mandate evidence and open verification points"></textarea></div>
+            <div class="g30-wide g30-actions"><button class="g30-btn g30-primary" type="submit" id="g30Save">Save opportunity</button><button class="g30-btn" type="button" id="g30Cancel" hidden>Cancel edit</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="g30-actions">
+            <input id="g30Search" type="search" placeholder="Search GP, fund, PA, LP or next action">
+            <select id="g30StageFilter"></select><select id="g30PAFilter"></select>
+            <button class="g30-btn" id="g30CSV">Export CSV</button>
+            <button class="g30-btn" id="g30XLS">Export Excel</button>
+            <button class="g30-btn" id="g30Backup">Backup JSON</button>
+            <label class="g30-btn" for="g30Import">Import JSON</label><input id="g30Import" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="g30-muted">Import merges matching record IDs and retains other records. Export JSON regularly; records do not sync to GitHub or other devices.</p>
+          <div class="table-wrap"><table class="g30-table"><thead><tr>${columns.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>Actions</th></tr></thead><tbody id="g30Rows"></tbody></table></div>
+          <p class="g30-muted" id="g30Count"></p>
+        </div>`;
+      crm.parentNode.insertBefore(view, crm.nextSibling);
+    }
+    const addOptions = (id, values, allLabel) => {
+      const el = $(id); if (el) el.innerHTML = values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    };
+    addOptions('g30Stage', stages, '');
+    addOptions('g30PA', paStatuses, '');
+    $('g30StageFilter').innerHTML = `<option value="">All stages</option>` + stages.map(v=>`<option>${esc(v)}</option>`).join('');
+    $('g30PAFilter').innerHTML = `<option value="">All PA statuses</option>` + paStatuses.map(v=>`<option>${esc(v)}</option>`).join('');
+    try {
+      $('g30GPList').innerHTML = [...new Set((DATA.gps||[]).map(x=>x['GP Name']).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}"></option>`).join('');
+    } catch (_) {}
   }
-  function populateGPList() {
-    const list = $id('g203GPList');
-    if (list) list.innerHTML = gpNames().map(n => `<option value="${safe(n)}"></option>`).join('');
-  }
-  function readForm() {
+  function recordFromForm() {
     return {
-      id: editingId || ('gp203_' + Date.now() + '_' + Math.random().toString(36).slice(2,8)),
-      gp: $id('g203GP').value.trim(), fund: $id('g203Fund').value.trim(),
-      target: $id('g203Target').value.trim(), raised: $id('g203Raised').value.trim(),
-      stage: $id('g203Stage').value, close: $id('g203Close').value.trim(),
-      paStatus: $id('g203PA').value, agent: $id('g203Agent').value.trim(),
-      lp: $id('g203LP').value.trim(), owner: $id('g203Owner').value.trim(),
-      next: $id('g203Next').value.trim(), due: $id('g203Due').value,
-      source: $id('g203Source').value.trim(), verified: $id('g203Verified').value,
-      notes: $id('g203Notes').value.trim(), updated: new Date().toISOString()
+      id: editing || `gp203_${Date.now()}_${Math.random().toString(36).slice(2,8)}`,
+      gp:$('g30GP').value.trim(), fund:$('g30Fund').value.trim(),
+      target:$('g30Target').value.trim(), raised:$('g30Raised').value.trim(),
+      stage:$('g30Stage').value, close:$('g30Close').value.trim(),
+      paStatus:$('g30PA').value, agent:$('g30Agent').value.trim(),
+      lp:$('g30LP').value.trim(), owner:$('g30Owner').value.trim(),
+      next:$('g30Next').value.trim(), due:$('g30Due').value,
+      source:$('g30Source').value.trim(), verified:$('g30Verified').value,
+      notes:$('g30Notes').value.trim(), updated:new Date().toISOString()
     };
   }
   function resetForm() {
-    editingId = null;
-    $id('g203Form').reset();
-    $id('g203PA').value = 'Not Verified';
-    $id('g203FormTitle').textContent = t('Add fundraising opportunity','펀드레이징 기회 추가');
-    $id('g203Submit').textContent = t('Save opportunity','기회 저장');
-    $id('g203Cancel').hidden = true;
+    editing = null; $('g30Form').reset();
+    $('g30FormHeading').textContent='Add fundraising opportunity';
+    $('g30Save').textContent='Save opportunity'; $('g30Cancel').hidden=true;
   }
-  function csvExport() {
-    const cols = ['gp','fund','target','raised','stage','close','paStatus','agent','lp','owner','next','due','source','verified','notes','updated'];
-    const csv = [cols.join(','), ...rows.map(r => cols.map(k => '"' + String(r[k] ?? '').replace(/"/g,'""') + '"').join(','))].join('\r\n');
-    const blob = new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
-    download('Daishin_GP_Fundraising_Pipeline.csv',blob);
-  }
-  function excelExport() {
-    const cols = [
-      ['GP / Manager','GP / 운용사','gp'],['Fund Name / Strategy','펀드명 / 전략','fund'],
-      ['Target Fund Size','목표 펀드 규모','target'],['Current Raised','현재 모집액','raised'],
-      ['Fundraising Stage','모집 단계','stage'],['Expected Final Close','예상 최종 클로징','close'],
-      ['PA Appointment Status','PA 선임 상태','paStatus'],['Placement Agent','Placement Agent','agent'],
-      ['Target LPs / Investor Segment','목표 LP / 투자자 유형','lp'],['Relationship Owner','담당자','owner'],
-      ['Next Action','다음 조치','next'],['Next Action Due Date','후속 조치 기한','due'],
-      ['Source URL','출처 URL','source'],['Last Verified','최종 확인일','verified'],
-      ['Evidence / Notes','근거 / 메모','notes'],['Last Updated','최종 수정','updated']
-    ];
-    const escXML = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
-    const ko = local(), title = ko ? 'GP 펀드레이징 파이프라인' : 'GP Fundraising Pipeline';
-    const headers = cols.map(c=>`<Cell ss:StyleID="Header"><Data ss:Type="String">${escXML(ko?c[1]:c[0])}</Data></Cell>`).join('');
-    const body = rows.map((r,i)=>'<Row>'+cols.map(c=>`<Cell ss:StyleID="${i%2?'Alt':'Body'}"><Data ss:Type="String">${escXML(r[c[2]]||'')}</Data></Cell>`).join('')+'</Row>').join('');
-    const styles = '<Styles><Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Top" ss:WrapText="1"/><Font ss:FontName="Aptos" ss:Size="10"/></Style><Style ss:ID="Title"><Font ss:Bold="1" ss:Size="16" ss:Color="#FFFFFF"/><Interior ss:Color="#17365D" ss:Pattern="Solid"/></Style><Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#137B78" ss:Pattern="Solid"/><Alignment ss:WrapText="1"/></Style><Style ss:ID="Body"><Alignment ss:Vertical="Top" ss:WrapText="1"/></Style><Style ss:ID="Alt"><Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/><Alignment ss:Vertical="Top" ss:WrapText="1"/></Style></Styles>';
-    const xml='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+styles+'<Worksheet ss:Name="'+escXML(title)+'"><Table><Row><Cell ss:MergeAcross="'+(cols.length-1)+'" ss:StyleID="Title"><Data ss:Type="String">'+escXML(title)+'</Data></Cell></Row><Row>'+headers+'</Row>'+body+'</Table></Worksheet></Workbook>';
-    download(ko?'Daishin_GP_Fundraising_Pipeline_KR.xls':'Daishin_GP_Fundraising_Pipeline_EN.xls',new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'}));
-  }
-  function download(name, blob) {
-    const u = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = u; a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+  function distribution(containerId, values, key) {
+    const el=$(containerId), total=rows.length || 1;
+    el.innerHTML=values.map(v=>{
+      const n=rows.filter(r=>(r[key]||'Unknown / Not Verified')===v).length;
+      return `<div class="g30-barrow"><span>${esc(v)}</span><div class="g30-track"><div class="g30-fill" style="width:${n/total*100}%"></div></div><b>${n}</b></div>`;
+    }).join('');
   }
   function render() {
-    if (!$id('g203Body')) return;
-    const q = searchText.toLowerCase();
-    const sf = $id('g203StageFilter').value, pf = $id('g203PAFilter').value;
-    const visible = rows.filter(r => {
-      const text = [r.gp,r.fund,r.agent,r.lp,r.owner,r.next,r.notes].join(' ').toLowerCase();
-      return (!q || text.includes(q)) && (sf==='All stages'||r.stage===sf) && (pf==='All PA statuses'||r.paStatus===pf);
+    if (!$('g30Rows')) return;
+    const active=rows.filter(r=>['Pre-marketing','Marketing','First Close','Fundraising Ongoing'].includes(r.stage)).length;
+    const appointed=rows.filter(r=>['Appointed','Exclusive Mandate','Non-exclusive Mandate'].includes(r.paStatus)).length;
+    const overdue=rows.filter(r=>r.due&&r.due<today()&&r.stage!=='Fundraising Completed').length;
+    $('g30Total').textContent=rows.length; $('g30Active').textContent=active;
+    $('g30PA').textContent=appointed; $('g30Overdue').textContent=overdue;
+    distribution('g30StageBars',stages,'stage');
+    distribution('g30PABars',paStatuses,'paStatus');
+    const quality=[['Source URL',r=>r.source],['Last verified date',r=>r.verified],['Next action',r=>r.next],['Relationship owner',r=>r.owner],['Evidence / notes',r=>r.notes]];
+    $('g30QualityBars').innerHTML=quality.map(([label,fn])=>{
+      const n=rows.filter(fn).length, pct=rows.length?Math.round(n/rows.length*100):0;
+      return `<div class="g30-barrow"><span>${label}</span><div class="g30-track"><div class="g30-fill" style="width:${pct}%"></div></div><b>${pct}%</b></div>`;
+    }).join('') || '<p class="g30-muted">No records yet.</p>';
+    const due=rows.filter(r=>r.due&&r.stage!=='Fundraising Completed').sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
+    $('g30DueRows').innerHTML=due.map(r=>`<tr><td>${esc(r.due)}</td><td>${esc(r.gp)}<br>${esc(r.fund)}</td><td>${esc(r.next)}</td><td>${esc(r.owner)}</td></tr>`).join('') || '<tr><td colspan="4">No dated actions recorded.</td></tr>';
+    const sf=$('g30StageFilter').value,pf=$('g30PAFilter').value,q=query.toLowerCase();
+    const filtered=rows.filter(r=>{
+      const hay=[r.gp,r.fund,r.agent,r.lp,r.owner,r.next,r.notes].join(' ').toLowerCase();
+      return (!q||hay.includes(q))&&(!sf||r.stage===sf)&&(!pf||r.paStatus===pf);
     }).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
-    const today = new Date().toISOString().slice(0,10);
-    $id('g203Total').textContent = rows.length;
-    $id('g203Active').textContent = rows.filter(r=>['Pre-marketing','Marketing','Fundraising Ongoing','First Close'].includes(r.stage)).length;
-    $id('g203Unappointed').textContent = rows.filter(r=>['Not Verified','Not Appointed','Under Discussion'].includes(r.paStatus)).length;
-    $id('g203Overdue').textContent = rows.filter(r=>r.due && r.due<today && r.stage!=='Fundraising Completed').length;
-    $id('g203Body').innerHTML = visible.map(r=>`<tr>
-      <td>${safe(r.gp)}</td><td>${safe(r.fund)}</td><td>${safe(r.target)}</td><td>${safe(r.raised)}</td>
-      <td><span class="g203-pill">${safe(r.stage||'Unknown')}</span></td><td>${safe(r.close)}</td>
-      <td>${safe(r.paStatus)}</td><td>${safe(r.agent)}</td><td>${safe(r.lp)}</td><td>${safe(r.owner)}</td>
-      <td>${safe(r.next)}</td><td>${safe(r.due)}</td>
-      <td>${r.source?`<a href="${safe(r.source)}" target="_blank" rel="noopener noreferrer">${t('Open source','출처 열기')}</a>`:''}</td>
-      <td>${safe(r.verified)}</td><td>${safe(r.notes)}</td>
-      <td class="g203-actions"><button class="btn" data-g203-edit="${safe(r.id)}">${t('Edit','수정')}</button> <button class="btn danger" data-g203-del="${safe(r.id)}">${t('Delete','삭제')}</button></td>
-    </tr>`).join('') || `<tr><td colspan="16">${t('No fundraising opportunities recorded yet. Add only sourced or explicitly verified opportunities.','아직 등록된 펀드레이징 기회가 없습니다. 출처가 있거나 명시적으로 확인된 기회만 추가하세요.')}</td></tr>`;
-    $id('g203Count').textContent = t(`Showing ${visible.length} of ${rows.length} records`,`전체 ${rows.length}건 중 ${visible.length}건 표시`);
-    $id('gp203Tab').textContent = t('GP Fundraising','GP 펀드레이징');
+    $('g30Rows').innerHTML=filtered.map(r=>`<tr>${columns.map(([label,key])=>{
+      const val=key==='source'&&r[key]?`<a href="${esc(r[key])}" target="_blank" rel="noopener noreferrer">Open</a>`:esc(r[key]);
+      return `<td>${key==='stage'?`<span class="g30-pill">${val||'Unknown'}</span>`:val}</td>`;
+    }).join('')}<td><button class="g30-btn" data-edit="${esc(r.id)}">Edit</button> <button class="g30-btn" data-delete="${esc(r.id)}">Delete</button></td></tr>`).join('')||`<tr><td colspan="16">No matching records.</td></tr>`;
+    $('g30Count').textContent=`Showing ${filtered.length} of ${rows.length} records`;
   }
-  function editRecord(id) {
-    const r = rows.find(x=>x.id===id); if(!r) return;
-    editingId=id;
+  function edit(id) {
+    const r=rows.find(x=>x.id===id); if(!r)return;
+    editing=id;
     const map={GP:'gp',Fund:'fund',Target:'target',Raised:'raised',Stage:'stage',Close:'close',PA:'paStatus',Agent:'agent',LP:'lp',Owner:'owner',Next:'next',Due:'due',Source:'source',Verified:'verified',Notes:'notes'};
-    Object.entries(map).forEach(([suffix,key])=>{ const el=$id('g203'+suffix); if(el) el.value=r[key]||''; });
-    $id('g203FormTitle').textContent=t('Edit fundraising opportunity','펀드레이징 기회 수정');
-    $id('g203Submit').textContent=t('Save changes','변경사항 저장');
-    $id('g203Cancel').hidden=false;
-    $id('g203View').scrollIntoView({behavior:'smooth',block:'start'});
+    Object.entries(map).forEach(([suffix,key])=>{ $('g30'+suffix).value=r[key]||''; });
+    $('g30FormHeading').textContent='Edit fundraising opportunity';
+    $('g30Save').textContent='Save changes'; $('g30Cancel').hidden=false;
+    $('g30View').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function exportCSV() {
+    const keys=columns.map(c=>c[1]).concat('updated');
+    const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');
+    download('Daishin_GP_Fundraising_Pipeline_3_0.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+  }
+  function exportExcel() {
+    const keys=columns.map(c=>c[1]).concat('updated');
+    const headers=columns.map(c=>c[0]).concat('Last Updated');
+    const x=v=>esc(v).replace(/&amp;/g,'&amp;');
+    const row=(r)=>'<Row>'+keys.map(k=>`<Cell><Data ss:Type="String">${x(r[k]||'')}</Data></Cell>`).join('')+'</Row>';
+    const xml='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Fundraising"><Table><Row>'+headers.map(h=>`<Cell><Data ss:Type="String">${x(h)}</Data></Cell>`).join('')+'</Row>'+rows.map(row).join('')+'</Table></Worksheet></Workbook>';
+    download('Daishin_GP_Fundraising_Pipeline_3_0.xls',xml,'application/vnd.ms-excel;charset=utf-8');
   }
   function bind() {
-    $id('g203Form').addEventListener('submit',e=>{
-      e.preventDefault();
-      const r=readForm();
-      if(!r.gp||!r.fund){alert(t('GP and Fund are required.','GP와 펀드명은 필수입니다.'));return;}
-      if(editingId){const i=rows.findIndex(x=>x.id===editingId);if(i>=0)rows[i]=r;} else rows.unshift(r);
-      save();resetForm();
+    $('g30Form').addEventListener('submit',e=>{
+      e.preventDefault(); const r=recordFromForm();
+      if(!r.gp||!r.fund){alert('GP and Fund are required.');return;}
+      if(editing){const i=rows.findIndex(x=>x.id===editing);if(i>=0)rows[i]=r;}else rows.unshift(r);
+      persist();resetForm();
     });
-    $id('g203Cancel').onclick=resetForm;
-    $id('g203Search').oninput=e=>{searchText=e.target.value;render()};
-    $id('g203StageFilter').onchange=render;
-    $id('g203PAFilter').onchange=render;
-    $id('g203CSV').onclick=csvExport;
-    $id('g203Excel').onclick=excelExport;
-    $id('g203Backup').onclick=()=>download('Daishin_GP_Fundraising_Pipeline_Backup.json',new Blob([JSON.stringify({version:1,exported_at:new Date().toISOString(),records:rows},null,2)],{type:'application/json'}));
-    $id('g203Import').onchange=async e=>{
-      const f=e.target.files?.[0]; if(!f)return;
+    $('g30Cancel').onclick=resetForm;
+    $('g30Search').oninput=e=>{query=e.target.value;render();};
+    $('g30StageFilter').onchange=render; $('g30PAFilter').onchange=render;
+    $('g30CSV').onclick=exportCSV; $('g30XLS').onclick=exportExcel;
+    $('g30Backup').onclick=()=>download('Daishin_GP_Fundraising_Pipeline_Backup.json',JSON.stringify({version:1,exported_at:new Date().toISOString(),records:rows},null,2),'application/json');
+    $('g30Import').onchange=async e=>{
+      const f=e.target.files&&e.target.files[0];if(!f)return;
       try{
         const obj=JSON.parse(await f.text()), incoming=Array.isArray(obj)?obj:obj.records;
         if(!Array.isArray(incoming))throw new Error('JSON must contain a records array.');
-        if(!confirm(t(`Import ${incoming.length} records? Matching IDs will be updated; other records will be retained.`,`기록 ${incoming.length}건을 가져올까요? 동일 ID는 갱신하고 나머지 기록은 유지합니다.`)))return;
+        if(!confirm(`Import ${incoming.length} records? Matching IDs will be updated; other records will be retained.`))return;
         const map=new Map(rows.map(r=>[r.id,r]));
-        incoming.forEach((r,i)=>{if(r&&typeof r==='object'){const id=r.id||('import_'+Date.now()+'_'+i);map.set(id,{...r,id});}});
-        rows=[...map.values()];save();alert(t('Import completed.','가져오기가 완료되었습니다.'));
-      }catch(err){alert(t('Import failed: ','가져오기 실패: ')+err.message);}
+        incoming.forEach((r,i)=>{if(r&&typeof r==='object'){const id=r.id||`import_${Date.now()}_${i}`;map.set(id,{...r,id});}});
+        rows=[...map.values()];persist();alert('Import completed.');
+      }catch(err){alert('Import failed: '+err.message);}
       finally{e.target.value='';}
     };
-    $id('g203Body').addEventListener('click',e=>{
-      const edit=e.target.closest('[data-g203-edit]'), del=e.target.closest('[data-g203-del]');
-      if(edit)editRecord(edit.dataset.g203Edit);
-      if(del&&confirm(t('Delete this record?','이 기록을 삭제할까요?'))){rows=rows.filter(r=>r.id!==del.dataset.g203Del);save();}
+    $('g30Rows').addEventListener('click',e=>{
+      const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+      if(ed)edit(ed.dataset.edit);
+      if(del&&confirm('Delete this record?')){rows=rows.filter(r=>r.id!==del.dataset.delete);persist();}
     });
-    // Existing app language toggle runs first; refresh the injected labels after it completes.
-    $id('langBtn')?.addEventListener('click',()=>setTimeout(()=>{injectUI();render()},0));
-    // Hook into the existing tab navigation without replacing its handler.
     document.querySelectorAll('nav.tabs .tab').forEach(btn=>btn.addEventListener('click',()=>{
       if(btn.dataset.tab==='gp203'){
         document.querySelectorAll('nav.tabs .tab').forEach(x=>x.classList.toggle('active',x===btn));
         document.querySelectorAll('main .view').forEach(x=>x.hidden=x.id!=='gp203View');
         render();
-      } else {
-        const extra=$id('gp203View'); if(extra)extra.hidden=true;
-        const extraTab=$id('gp203Tab'); if(extraTab)extraTab.classList.remove('active');
+      }else{
+        if($('gp203View'))$('gp203View').hidden=true;
+        if($('gp203Tab'))$('gp203Tab').classList.remove('active');
       }
     }));
+    $('langBtn')?.addEventListener('click',()=>setTimeout(()=>render(),0));
   }
-  function init() {
-    injectStyles(); injectUI(); bind(); render();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
-  else init();
+  function init(){injectStyles();addTabAndView();bind();render();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
