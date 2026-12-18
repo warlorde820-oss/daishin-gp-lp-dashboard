@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-18T00:45:37.877904+00:00",
+  "updated_at": "2026-12-18T01:58:06.125290+00:00",
   "items": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUlM5SkIxU0VVdElFcnhVYTJHdWhIS01QaXNNWjNCdWs5OEtab0pZYnBhYTJuUXVpV0RJQ3UtN0hHTTh1OWQzd0JaRmYtalJaN0IwRGMwUm1rWHBrY1NPSmRKdFRSS0wyWXN2U24xRm5RZTRxZU04bnRnQUZyU3lDSFdqQ1pib3p2SmhZZHpDX0g?oc=5",
+      "date": "17 Dec 2026",
+      "published_ts": 1797510567.0,
+      "source": "PEI Private Equity",
+      "kind": "news",
+      "title_en": "FirstPoint hires new private credit partner - PEI Private Equity",
+      "desc_en": "FirstPoint hires new private credit partner PEI Private Equity",
+      "title_ko": "FirstPoint hires new private credit partner - PEI Private Equity",
+      "desc_ko": "FirstPoint hires new private credit partner PEI Private Equity"
+    },
     {
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVG5FdklUdDdKSmpLWDhyZ1huT2lTUUwzRm0yNUp0Zno1VUowQ3RycC13bmdmbFBYb3FRWldVdG9mZVllYTFvUmFuUlBIMl9YejdNYllhSkFQclRpeDhEWTZITmNRQndOWFlHWlFmZC1BdU15bTVZNXR1X2FXY1ZQS3hVeTNrTG90RXRiWkY2TlZQcGRLRjVRb2p5RTI1REhoU0dwbDdzOVFlOWlscHJHWDhrV1Rnd0V0WVRkR1JoWEc5YmgzWW56SWxNMVN5djJCT0UycQ?oc=5",
       "date": "17 Dec 2026",
@@ -13,48 +24,92 @@
       "kind": "research"
     },
     {
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0tSUR2SXdwRjdiS0hSOUdaRldtRnEzbmNIYVp2NUhIRE4xY3NKUWtIc0pfRmNXcEJEb1FOTGJBOVM2c0xIRmN0Vklqa1VPbXpTblQyZjFCdVIzdDd4ZENjYktaM3FMR2RySjNyYTFWaHJGTU5vZEE?oc=5",
+      "date": "16 Dec 2026",
+      "published_ts": 1797426300.0,
+      "source": "KED Global",
+      "kind": "news",
+      "title_en": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
+      "desc_en": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global",
+      "title_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
+      "desc_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnBCR3lPNmV4SlE4b1Q1ZWFZVTIzNndnaV9YSVpVdU9aaDVBQWEwbjM1aldHNEZ6cHRZNjVwSnJRZkdMX0hPeFlpaWlVZFZGcjdoT2treW5tOWV6QjM2UjlQQlo4T1pvcUF0aXB5VV9WY3dCeGNKREh3UzdoY2dKVWxfNWY4ME9FNzY1ajVSNmRJc095TC1keHBid1M3a3BSZU8xclFYdDFOTy1HMHlTLVRDQTZhQkxtY05rMEMwSWMtRTFrTy1HVDB6eDh1Q29WV2dYR1dCdldYSHhVeGpz?oc=5",
+      "date": "13 Dec 2026",
+      "published_ts": 1797202800.0,
+      "source": "The Business Times",
+      "kind": "news",
+      "title_en": "Go for gold in 2027? Yellow metal eyes comeback as Asian institutional investors look beyond price rout - The Business Times",
+      "desc_en": "Go for gold in 2027? Yellow metal eyes comeback as Asian institutional investors look beyond price rout The Business Times",
+      "title_ko": "Go for gold in 2027? Yellow metal eyes comeback as Asian institutional investors look beyond price rout - The Business Times",
+      "desc_ko": "Go for gold in 2027? Yellow metal eyes comeback as Asian institutional investors look beyond price rout The Business Times"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdXdLZ2Roc2gzVDB2X1czclFuSG5iTkI2RkxscEVWT3U5aHN0NDFkWUFtWWRhZHFKWjNsaTdwNUxhNWpsT0VWak0xNHdKVWVHZkFPdGRhc1BsUlVSZ2xLdHgzemd6Yk8xNVRYS0RCU0hQRURSRlc5WV9aVk4tLXpWakZRN1MxSUdsUmhRTzQzR25MaTdGdEJwaUl0MzVGbG5yblJIbE56N1FXdF8wMzl2TTUwV21Qem9udncxSzJ1eGFxUm5NYy1PbW5pdHBrLS1xTEZSazNXVmRSZGs?oc=5",
+      "date": "03 Dec 2026",
+      "published_ts": 1796284800.0,
+      "source": "PAG Private Equity",
+      "kind": "news",
+      "title_en": "PAG Completes Final Close of Over USD2.5 Billion Fundraising for Latest Asia-Pacific Real Estate-Backed Lending Strategy - PAG Private Equity",
+      "desc_en": "PAG Completes Final Close of Over USD2.5 Billion Fundraising for Latest Asia-Pacific Real Estate-Backed Lending Strategy PAG Private Equity",
+      "title_ko": "PAG Completes Final Close of Over USD2.5 Billion Fundraising for Latest Asia-Pacific Real Estate-Backed Lending Strategy - PAG Private Equity",
+      "desc_ko": "PAG Completes Final Close of Over USD2.5 Billion Fundraising for Latest Asia-Pacific Real Estate-Backed Lending Strategy PAG Private Equity"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMjVvQm54S2NaYUJkLWFaSG5TOWt3VklRQ0s1MDN6Wkx5TExiRFhNRmJjRmhld05WSktWbC1DYkoyY0VlTWtuV2FDd0E2T0FOM25OdjZ5dktZQ3BKb3Bqd21XS0NRSVlwRFEyYlJVc2Q5WGk3NnRMb0p1MDlWWUNUOUdEclBIdS1iTFg4eDRPX3cxcjNfR0JMaFBNbjNhZ1E4aUl4VnV6VW1ZZE1FaUhMNQ?oc=5",
+      "date": "01 Dec 2026",
+      "published_ts": 1796112000.0,
+      "source": "Private Equity Hub",
+      "kind": "news",
+      "title_en": "Sitara Capital holds first close on fund targeting Southeast Asia - Private Equity Hub",
+      "desc_en": "Sitara Capital holds first close on fund targeting Southeast Asia Private Equity Hub",
+      "title_ko": "Sitara Capital holds first close on fund targeting Southeast Asia - Private Equity Hub",
+      "desc_ko": "Sitara Capital holds first close on fund targeting Southeast Asia Private Equity Hub"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bVBUNFA2SUFzNlJvczhMb0lxNHJSMnVHbndfV0ZJT0VpNGsxX1ZwaFQwMEt6REpHbFY3RHRyYUxmUGdBa2puMm1yanNqMk5hSGZ2SHpFSTFMd2FUYUE3aG42UU5mTU5pU29pMUpHVnRUYXpHelE0?oc=5",
+      "date": "23 Nov 2026",
+      "published_ts": 1795420800.0,
+      "source": "Fortune Business Insights",
+      "kind": "research",
+      "title_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
+      "desc_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights",
+      "title_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
+      "desc_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights"
+    },
+    {
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBkSktJMmpta1g0LWJoakg0SkZROXJmOFI5SC1BUGtOUmloS19KbkhMYV82c1FxNkNRY3dLUXRXcW9XZXk4OFVuV19tMW4xNW5fdXc?oc=5",
       "date": "12 Nov 2026",
       "published_ts": 1794470400.0,
       "source": "매일경제",
+      "kind": "news",
       "title_ko": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" - 매일경제",
       "desc_ko": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" 매일경제",
       "title_en": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" - 매일경제",
-      "desc_en": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" 매일경제",
-      "kind": "news"
+      "desc_en": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" 매일경제"
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBWMi1XMlZERUp2MlU2UkY2Z2E4ak1aX1lYT0Q5VlJ4UXVJNk43QUdTd25wM3ZhQWl6cXVpaFhFMkNKdjFPbXFCWkJVQ1BNa2l6REhoeE9aWQ?oc=5",
       "date": "18 Oct 2026",
       "published_ts": 1792306800.0,
       "source": "서울경제",
+      "kind": "news",
       "title_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
       "desc_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
-      "title_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널]",
-      "desc_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
-      "kind": "news"
+      "title_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
+      "desc_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUlM5SkIxU0VVdElFcnhVYTJHdWhIS01QaXNNWjNCdWs5OEtab0pZYnBhYTJuUXVpV0RJQ3UtN0hHTTh1OWQzd0JaRmYtalJaN0IwRGMwUm1rWHBrY1NPSmRKdFRSS0wyWXN2U24xRm5RZTRxZU04bnRnQUZyU3lDSFdqQ1pib3p2SmhZZHpDX0g?oc=5",
-      "date": "17 Dec 2026",
-      "published_ts": 1797510567.0,
-      "source": "PEI Private Equity",
-      "title_en": "FirstPoint hires new private credit partner - PEI Private Equity",
-      "desc_en": "FirstPoint hires new private credit partner PEI Private Equity",
-      "title_ko": "FirstPoint hires new private credit partner - PEI Private Equity",
-      "desc_ko": "FirstPoint hires new private credit partner PEI Private Equity",
-      "kind": "news"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0tSUR2SXdwRjdiS0hSOUdaRldtRnEzbmNIYVp2NUhIRE4xY3NKUWtIc0pfRmNXcEJEb1FOTGJBOVM2c0xIRmN0Vklqa1VPbXpTblQyZjFCdVIzdDd4ZENjYktaM3FMR2RySjNyYTFWaHJGTU5vZEE?oc=5",
-      "date": "16 Dec 2026",
-      "published_ts": 1797426300.0,
-      "source": "KED Global",
-      "title_en": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
-      "desc_en": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global",
-      "title_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
-      "desc_ko": "Principal eyes Korean expansion with infrastructure debt, fixed income KED Global",
-      "kind": "news"
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1zZGxNT1g0SkJpb000OTJUV0lneUNDR3E2Z3VSTTlWZWhOSlhjblM5QnZGbkJmMWZHQVREV1hXLWtZNE9hcmx1dE1DZWl4U1NyblHSAVNBVV95cUxNVWhPaUdKaVJKbG9FM1RleV9wZmsxbHpQTmxzY0REQjFNQ1N2MUh5MUVIR0ZYSzA0YTdWVW9oRzVOOVFoSmdLZmplWXYxdmttZlU2WQ?oc=5",
+      "date": "18 Oct 2026",
+      "published_ts": 1792306800.0,
+      "source": "서울경제",
+      "kind": "news",
+      "title_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
+      "desc_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
+      "title_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
+      "desc_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제"
     }
   ]
 }
