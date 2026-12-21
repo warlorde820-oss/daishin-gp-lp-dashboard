@@ -727,14 +727,14 @@ def main():
             checksums
         )
 
-    if new_candidates:
+    # Always write the review queue, including when it is empty.
+    # The workflow tracks this file on every run.
+    queue["updated_at"] = now
 
-        queue["updated_at"] = now
-
-        write_json(
-            QUEUE_FILE,
-            queue
-        )
+    write_json(
+        QUEUE_FILE,
+        queue
+    )
 
     # ----------------------------------------------
     # SUMMARY
