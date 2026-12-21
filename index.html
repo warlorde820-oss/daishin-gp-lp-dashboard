@@ -239,7 +239,30 @@ function applyLanguage(){
  const lastDisplay=$('crmLastDisplay'); if(lastDisplay)lastDisplay.placeholder=kr?'날짜 선택':'Select date';
  if(typeof renderCalendar==='function')renderCalendar();
  $('langBtn').textContent=kr?'English':'한국어';
- document.querySelectorAll('.tab').forEach((b,i)=>b.textContent=(kr?['GP 파이프라인','LP 파이프라인','PA 계획','PA CRM','GP-LP 매칭']:['GP Pipeline','LP Pipeline','PA Plan','PA CRM','GP–LP Match'])[i]);
+ 
+const tabNames = kr ? {
+  gp: 'GP 파이프라인',
+  lp: 'LP 파이프라인',
+  pa: 'PA 계획',
+  crm: 'PA CRM',
+  gp203: 'GP 펀드레이징',
+  match: 'GP-LP 매칭'
+} : {
+  gp: 'GP Pipeline',
+  lp: 'LP Pipeline',
+  pa: 'PA Plan',
+  crm: 'PA CRM',
+  gp203: 'GP Fundraising',
+  match: 'GP-LP Match'
+};
+
+document.querySelectorAll('.tab').forEach(b => {
+  const key = b.dataset.tab;
+  if (tabNames[key]) {
+    b.textContent = tabNames[key];
+  }
+});
+
  document.querySelector('#gpView h2').textContent=kr?'글로벌 GP 파이프라인':'Global GP Pipeline';
  document.querySelector('#lpView h2').textContent=kr?'한국 기관 LP 파이프라인':'Korean Institutional LP Pipeline';
  document.querySelector('#gpView .sub').textContent=kr?'GP 목록을 검색하고 필터링할 수 있습니다. 데이터 편집을 눌러 현재 브라우저에서 표시된 항목을 수정하세요.':'Search and filter the GP universe. Use Edit Data to edit visible table cells in this browser session.';
