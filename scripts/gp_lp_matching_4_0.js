@@ -1,4 +1,3 @@
-
 /* ============================================================
    DAISHIN GP-LP MATCHING INTELLIGENCE 4.1.1
    Independent module.
@@ -9,7 +8,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '4.1.1';
+  const VERSION = '4.1.2';
   const PIPELINE_KEY = 'daishin_gp_fundraising_pipeline_v203';
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -48,6 +47,69 @@
 
   const gpName = gp => get(gp, ['GP Name', 'Manager', 'Name']);
   const lpName = lp => get(lp, ['LP Name (EN)', 'LP Name', 'Institution Name']);
+
+  // Display names follow the selected UI language. Original DATA values remain untouched.
+  const GP_NAME_KO = {
+    'KKR': 'KKR',
+    'EQT': 'EQT',
+    'Blackstone': '블랙스톤',
+    'Thoma Bravo': '토마 브라보',
+    'TPG': 'TPG',
+    'CVC Capital Partners': 'CVC 캐피털 파트너스',
+    'Hg': 'Hg',
+    'Hellman & Friedman': '헬먼 앤 프리드먼',
+    'Clayton Dubilier & Rice': '클레이턴 듀빌리어 앤 라이스',
+    'Insight Partners': '인사이트 파트너스',
+    'Advent International': '어드벤트 인터내셔널',
+    'Apollo Global Management': '아폴로 글로벌 매니지먼트',
+    'Ares Management': '아레스 매니지먼트',
+    'Brookfield Asset Management': '브룩필드 자산운용',
+    'The Carlyle Group': '칼라일 그룹',
+    'Bain Capital': '베인캐피탈',
+    'Warburg Pincus': '워버그 핀커스',
+    'General Atlantic': '제너럴 애틀랜틱',
+    'Silver Lake': '실버레이크',
+    'Vista Equity Partners': '비스타 에쿼티 파트너스',
+    'Partners Group': '파트너스 그룹',
+    'Ardian': '아디안',
+    'PAG': 'PAG',
+    'MBK Partners': 'MBK파트너스',
+    'Hillhouse Investment': '힐하우스 인베스트먼트',
+    'Macquarie Asset Management': '맥쿼리자산운용',
+    'IFM Investors': 'IFM 인베스터스',
+    'HarbourVest Partners': '하버베스트 파트너스',
+    'Goldman Sachs Asset Management': '골드만삭스 자산운용',
+    'BlackRock Private Markets': '블랙록 프라이빗 마켓츠',
+    'Oaktree Capital Management': '오크트리 캐피털 매니지먼트',
+    'Permira': '퍼미라',
+    'Cinven': '신벤',
+    'Apax Partners': '아팍스 파트너스',
+    'Bridgepoint': '브리지포인트',
+    'Eurazeo': '유라제오',
+    'PAI Partners': 'PAI 파트너스',
+    'Stonepeak': '스톤피크',
+    'DigitalBridge': '디지털브리지',
+    'AustralianSuper': '오스트레일리안슈퍼',
+    'Affinity Equity Partners': '어피니티 에쿼티 파트너스',
+    'CITIC Capital': 'CITIC 캐피털',
+    'FountainVest Partners': '파운틴베스트 파트너스',
+    'Boyu Capital': '보위 캐피털',
+    'Gaw Capital Partners': 'Gaw 캐피털 파트너스',
+    'CapitaLand Investment': '캐피타랜드 인베스트먼트'
+  };
+
+  const isKorean = () => document.documentElement.lang === 'ko';
+  const gpDisplayName = gp => {
+    const name = gpName(gp);
+    if (!isKorean() || !name) return name;
+    return get(gp, ['GP Name (KR)', 'Manager (KR)', 'Name (KR)']) || GP_NAME_KO[name] || name;
+  };
+  const lpDisplayName = lp => {
+    const name = lpName(lp);
+    if (!isKorean() || !name) return name;
+    return get(lp, ['LP Name (KR)', 'Institution Name (KR)']) || name;
+  };
+  const displayEntityName = (row, type) => type === 'gp' ? gpDisplayName(row) : lpDisplayName(row);
 
   const gpStrategy = gp => get(gp, [
     'Primary Strategies', 'GP Type / Strategy', 'Primary Strategy', 'Strategy'
@@ -274,9 +336,7 @@
 
   let results = [];
   let primaryRecord = null;
-  let direction = 'gp';
-
-  function styles() {
+  let direction = 'gp';  function styles() {
     if ($('matching41Styles')) return;
 
     const style = document.createElement('style');
@@ -385,7 +445,7 @@
     direction = $('m41Direction').value;
 
     const records = direction === 'gp' ? DATA.gps : DATA.lps;
-    const label = direction === 'gp' ? gpName : lpName;
+    const label = direction === 'gp' ? gpDisplayName : lpDisplayName;
     const prior = $('m41Primary').value;
 
     $('m41Primary').innerHTML = records.map((row, i) =>
@@ -457,12 +517,14 @@
       const text = direction === 'gp'
         ? [
             lpName(record),
+            lpDisplayName(record),
             get(record, ['LP Name (KR)', 'Institution Type']),
             lpStrategy(record),
             lpGeo(record)
           ].join(' ')
         : [
             gpName(record),
+            gpDisplayName(record),
             gpStrategy(record),
             gpGeo(record)
           ].join(' ');
@@ -474,7 +536,7 @@
     );
 
     const kr = document.documentElement.lang === 'ko';
-    const mainName = direction === 'gp' ? gpName(primaryRecord) : lpName(primaryRecord);
+    const mainName = direction === 'gp' ? gpDisplayName(primaryRecord) : lpDisplayName(primaryRecord);
     const candidateType = direction === 'gp' ? 'LP' : 'GP';
 
     $('m41TopTitle').textContent = kr
@@ -492,8 +554,8 @@
     $('m41Top').innerHTML = results.length
       ? results.slice(0, 5).map((item, i) => {
           const name = direction === 'gp'
-            ? lpName(item.candidate)
-            : gpName(item.candidate);
+            ? lpDisplayName(item.candidate)
+            : gpDisplayName(item.candidate);
 
           return `<div class="m41-row">
             <span>${i + 1}. ${esc(name)}</span>
@@ -509,8 +571,8 @@
     $('m41Rows').innerHTML = results.map((item, i) => {
       const a = item.assessment;
       const name = direction === 'gp'
-        ? lpName(item.candidate)
-        : gpName(item.candidate);
+        ? lpDisplayName(item.candidate)
+        : gpDisplayName(item.candidate);
 
       const strategy = a.parts[0].result;
       const geo = a.parts[1].result;
@@ -554,8 +616,8 @@
     const a = item.assessment;
 
     const name = direction === 'gp'
-      ? lpName(item.candidate)
-      : gpName(item.candidate);
+      ? lpDisplayName(item.candidate)
+      : gpDisplayName(item.candidate);
 
     const breakdown = a.parts.map(part => {
       const label = kr ? part.label : ({
@@ -607,13 +669,12 @@
     }
 
     const mainName = direction === 'gp'
-      ? gpName(primaryRecord)
-      : lpName(primaryRecord);
+      ? gpDisplayName(primaryRecord)
+      : lpDisplayName(primaryRecord);
 
     const headers = [
       'Rank','Primary Entity','Candidate','Total Score',
-      'Strategy Score','Geography Score','Institution Profile Score',
-      'Data Quality Score','Fundraising Readiness Score',
+      'Strategy Score','Geography Score','Institution Profile Score',      'Data Quality Score','Fundraising Readiness Score',
       'Data Coverage','Known Weight %','Assessment Notes'
     ];
 
@@ -622,8 +683,8 @@
     results.forEach((item, i) => {
       const a = item.assessment;
       const candidate = direction === 'gp'
-        ? lpName(item.candidate)
-        : gpName(item.candidate);
+        ? lpDisplayName(item.candidate)
+        : gpDisplayName(item.candidate);
 
       rows.push([
         i + 1,
@@ -655,6 +716,17 @@
 
   function applyModuleLanguage() {
     const kr = document.documentElement.lang === 'ko';
+    const selector = $('m41Primary');
+    if (selector) {
+      const selectedIndex = selector.value;
+      const records = direction === 'gp' ? DATA.gps : DATA.lps;
+      const label = direction === 'gp' ? gpDisplayName : lpDisplayName;
+      selector.innerHTML = records.map((row, i) =>
+        `<option value="${i}">${esc(label(row) || `Unnamed ${i + 1}`)}</option>`
+      ).join('');
+      if (selectedIndex !== '') selector.value = selectedIndex;
+    }
+
     const box = $('matching40Panel');
 
     if (box) {
