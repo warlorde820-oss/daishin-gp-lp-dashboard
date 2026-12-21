@@ -8,8 +8,9 @@ Weekly GP-LP source monitor.
 Purpose:
 - Read GP and LP records from index.html.
 - Check existing source URLs.
-- Detect source-page changes using SHA-256.
-- Create human-review candidates.
+- Extract and fingerprint source content safely.
+- Distinguish valid content from extraction failures.
+- Create human-review candidates only for verified content changes.
 - Never overwrite the dashboard's master GP/LP data.
 
 Schedule:
@@ -23,6 +24,7 @@ import sys
 import time
 
 from datetime import datetime, timezone
+from email.message import Message
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -38,19 +40,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 INDEX_FILE = ROOT / "index.html"
 
-CHECKSUM_FILE = (
-    ROOT / "data" / "gp_lp_source_checksums.json"
-)
+CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 
-QUEUE_FILE = (
-    ROOT / "data" / "gp_lp_review_queue.json"
-)
+QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 
 MAX_BYTES = 8 * 1024 * 1024
 REQUEST_TIMEOUT = 25
 REQUEST_DELAY = 0.5
 
-USER_AGENT = "Daishin-GP-LP-SourceMonitor/1.0"
+USER_AGENT = "Daishin-GP-LP-SourceMonitor/2.0"
+
+# SHA-256 of an empty byte string.
+# This value must never be treated as a valid source baseline.
+EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 
 
 # --------------------------------------------------
@@ -88,47 +90,124 @@ LP_NAME_FIELDS = [
 # --------------------------------------------------
 
 class TextExtractor(HTMLParser):
+    """
+    Extract visible text from HTML.
+
+    Script, style, noscript and SVG contents are excluded.
+    A stack is used so nested tags do not incorrectly
+    change the skip state.
+    """
+
+    SKIP_TAGS = {
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "template",
+    }
+
+    BLOCK_TAGS = {
+        "address",
+        "article",
+        "aside",
+        "blockquote",
+        "br",
+        "dd",
+        "div",
+        "dl",
+        "dt",
+        "fieldset",
+        "figcaption",
+        "figure",
+        "footer",
+        "form",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "header",
+        "hr",
+        "li",
+        "main",
+        "nav",
+        "ol",
+        "p",
+        "section",
+        "table",
+        "td",
+        "th",
+        "tr",
+        "ul",
+    }
+
+    VOID_TAGS = {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
+    }
 
     def __init__(self):
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.parts = []
-        self.skip_depth = 0
+        self.skip_stack = []
 
     def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
 
-        if tag in (
-            "script",
-            "style",
-            "noscript",
-            "svg"
-        ):
-            self.skip_depth += 1
+        if tag in self.SKIP_TAGS:
+            self.skip_stack.append(tag)
+            return
+
+        if self.skip_stack:
+            return
+
+        if tag in self.BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_startendtag(self, tag, attrs):
+        tag = tag.lower()
+
+        if not self.skip_stack and tag in self.BLOCK_TAGS:
+            self.parts.append(" ")
 
     def handle_endtag(self, tag):
+        tag = tag.lower()
 
-        if tag in (
-            "script",
-            "style",
-            "noscript",
-            "svg"
-        ):
-            self.skip_depth = max(
-                0,
-                self.skip_depth - 1
-            )
+        if tag in self.SKIP_TAGS:
+            # Close the most recent matching skipped tag.
+            for index in range(len(self.skip_stack) - 1, -1, -1):
+                if self.skip_stack[index] == tag:
+                    del self.skip_stack[index:]
+                    break
+            return
+
+        if not self.skip_stack and tag in self.BLOCK_TAGS:
+            self.parts.append(" ")
 
     def handle_data(self, data):
+        if self.skip_stack:
+            return
 
-        if not self.skip_depth:
+        value = " ".join(data.split())
 
-            value = " ".join(data.split())
-
-            if value:
-                self.parts.append(value)
+        if value:
+            self.parts.append(value)
 
     def text(self):
-
-        return " ".join(self.parts)
+        return " ".join(" ".join(self.parts).split())
 
 
 # --------------------------------------------------
@@ -136,40 +215,33 @@ class TextExtractor(HTMLParser):
 # --------------------------------------------------
 
 def utc_now():
-
-    return datetime.now(
-        timezone.utc
-    ).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def read_json(path, default):
-
     if not path.exists():
         return default
 
     try:
-
-        return json.loads(
-            path.read_text(
-                encoding="utf-8"
-            )
-        )
+        return json.loads(path.read_text(encoding="utf-8"))
 
     except Exception as exc:
-
         raise RuntimeError(
             f"Cannot read {path}: {exc}"
-        )
+        ) from exc
 
 
 def write_json(path, payload):
-
     path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    path.write_text(
+    temporary_path = path.with_suffix(
+        path.suffix + ".tmp"
+    )
+
+    temporary_path.write_text(
         json.dumps(
             payload,
             ensure_ascii=False,
@@ -178,15 +250,44 @@ def write_json(path, payload):
         encoding="utf-8"
     )
 
+    temporary_path.replace(path)
+
+
+def empty_checksums():
+    return {
+        "schema_version": 2,
+        "updated_at": None,
+        "sources": {},
+    }
+
+
+def empty_queue():
+    return {
+        "schema_version": 1,
+        "updated_at": None,
+        "items": [],
+    }
+
+
+def is_valid_digest(value):
+    if not isinstance(value, str):
+        return False
+
+    if not re.fullmatch(r"[0-9a-f]{64}", value):
+        return False
+
+    if value == EMPTY_SHA256:
+        return False
+
+    return True
+
 
 # --------------------------------------------------
 # 5. LOAD DASHBOARD DATA
 # --------------------------------------------------
 
 def load_dashboard_data():
-
     if not INDEX_FILE.exists():
-
         raise RuntimeError(
             "index.html was not found"
         )
@@ -202,22 +303,34 @@ def load_dashboard_data():
     )
 
     if not match:
-
         raise RuntimeError(
             "Could not locate const DATA in index.html"
         )
 
     try:
-
-        return json.loads(
-            match.group(1)
-        )
+        data = json.loads(match.group(1))
 
     except json.JSONDecodeError as exc:
-
         raise RuntimeError(
             f"Dashboard DATA JSON error: {exc}"
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            "Dashboard DATA must be a JSON object"
         )
+
+    if not isinstance(data.get("gps", []), list):
+        raise RuntimeError(
+            "Dashboard DATA gps must be a list"
+        )
+
+    if not isinstance(data.get("lps", []), list):
+        raise RuntimeError(
+            "Dashboard DATA lps must be a list"
+        )
+
+    return data
 
 
 # --------------------------------------------------
@@ -225,23 +338,18 @@ def load_dashboard_data():
 # --------------------------------------------------
 
 def valid_http_url(value):
-
     if not isinstance(value, str):
         return False
 
     try:
-
-        parsed = urlparse(
-            value.strip()
-        )
+        parsed = urlparse(value.strip())
 
         return (
-            parsed.scheme in ("http", "https")
+            parsed.scheme.lower() in ("http", "https")
             and bool(parsed.netloc)
         )
 
     except Exception:
-
         return False
 
 
@@ -250,58 +358,42 @@ def valid_http_url(value):
 # --------------------------------------------------
 
 def collect_sources(data):
-
     sources = []
 
     groups = [
-
         (
             "GP",
             data.get("gps", []),
             GP_NAME_FIELDS,
             GP_URL_FIELDS
         ),
-
         (
             "LP",
             data.get("lps", []),
             LP_NAME_FIELDS,
             LP_URL_FIELDS
         ),
-
     ]
 
-    for (
-        category,
-        records,
-        name_fields,
-        url_fields
-    ) in groups:
+    seen_global_urls = set()
 
+    for category, records, name_fields, url_fields in groups:
         for record in records:
-
             if not isinstance(record, dict):
                 continue
 
             name = next(
-
                 (
                     str(record.get(field)).strip()
-
                     for field in name_fields
-
                     if record.get(field)
                 ),
-
                 "Unnamed institution"
-
             )
 
             selected = []
-            seen = set()
 
             for field in url_fields:
-
                 url = record.get(field)
 
                 if not valid_http_url(url):
@@ -309,63 +401,166 @@ def collect_sources(data):
 
                 url = url.strip()
 
-                if url in seen:
+                if url in seen_global_urls:
                     continue
 
-                seen.add(url)
+                seen_global_urls.add(url)
 
                 selected.append({
-
                     "field": field,
-
-                    "url": url
-
+                    "url": url,
                 })
 
-                # Primary source + one report/source URL
+                # Keep the existing limit:
+                # primary source plus one additional source.
                 if len(selected) >= 2:
                     break
 
             for source in selected:
-
                 sources.append({
-
                     "category": category,
-
                     "institution": name,
-
                     "source_field": source["field"],
-
                     "url": source["url"],
-
                 })
 
     return sources
 
 
 # --------------------------------------------------
-# 8. FETCH SOURCE AND GENERATE FINGERPRINT
+# 8. DETECT CONTENT TYPE AND CHARACTER ENCODING
+# --------------------------------------------------
+
+def is_html_response(content_type, body):
+    value = (content_type or "").lower()
+
+    if "text/html" in value:
+        return True
+
+    if "application/xhtml+xml" in value:
+        return True
+
+    sample = body[:2048].lstrip().lower()
+
+    return (
+        sample.startswith(b"<!doctype html")
+        or sample.startswith(b"<html")
+        or b"<html" in sample
+    )
+
+
+def detect_charset(content_type, body):
+    """
+    Determine the best available character encoding.
+
+    Priority:
+    1. HTTP Content-Type charset
+    2. HTML meta charset
+    3. UTF-8 fallback
+    """
+
+    message = Message()
+    message["content-type"] = content_type or ""
+
+    header_charset = message.get_param(
+        "charset",
+        header="content-type"
+    )
+
+    if header_charset:
+        return header_charset.strip().strip("\"'")
+
+    sample = body[:8192].decode(
+        "ascii",
+        errors="ignore"
+    )
+
+    meta_patterns = [
+        r'<meta[^>]+charset\s*=\s*["\']?\s*([a-zA-Z0-9._-]+)',
+        r'<meta[^>]+content\s*=\s*["\'][^"\']*charset=([a-zA-Z0-9._-]+)',
+    ]
+
+    for pattern in meta_patterns:
+        match = re.search(
+            pattern,
+            sample,
+            flags=re.IGNORECASE
+        )
+
+        if match:
+            return match.group(1)
+
+    return "utf-8"
+
+
+def decode_html(body, content_type):
+    charset = detect_charset(
+        content_type,
+        body
+    )
+
+    try:
+        return body.decode(
+            charset,
+            errors="replace"
+        ), charset
+
+    except LookupError:
+        # Unknown charset name: use UTF-8 safely.
+        return body.decode(
+            "utf-8",
+            errors="replace"
+        ), "utf-8-fallback"
+
+
+# --------------------------------------------------
+# 9. EXTRACT AND NORMALIZE HTML TEXT
+# --------------------------------------------------
+
+def extract_html_text(body, content_type):
+    decoded, charset = decode_html(
+        body,
+        content_type
+    )
+
+    parser = TextExtractor()
+
+    try:
+        parser.feed(decoded)
+        parser.close()
+
+    except Exception as exc:
+        raise RuntimeError(
+            f"HTML parsing failed: {exc}"
+        ) from exc
+
+    normalized_text = parser.text()
+
+    if not normalized_text.strip():
+        raise RuntimeError(
+            "HTML extraction returned no visible text. "
+            "The page may be JavaScript-rendered, blocked, "
+            "or structurally unsupported."
+        )
+
+    return normalized_text.encode("utf-8"), charset
+
+
+# --------------------------------------------------
+# 10. FETCH SOURCE AND GENERATE FINGERPRINT
 # --------------------------------------------------
 
 def fetch_fingerprint(url):
-
     request = Request(
-
         url,
-
         headers={
-
             "User-Agent": USER_AGENT,
-
             "Accept": (
                 "text/html,application/xhtml+xml,"
                 "application/pdf,*/*;q=0.8"
             ),
-
         },
-
         method="GET",
-
     )
 
     with urlopen(
@@ -387,51 +582,64 @@ def fetch_fingerprint(url):
         )
 
     if len(body) > MAX_BYTES:
-
         raise RuntimeError(
             "Source response exceeds size limit"
         )
 
-    if "html" in content_type.lower():
-
-        decoded = body.decode(
-            "utf-8",
-            errors="replace"
+    if not body:
+        raise RuntimeError(
+            "Source response body is empty"
         )
 
-        parser = TextExtractor()
+    charset = None
 
-        parser.feed(decoded)
-
-        normalized = parser.text().encode(
-            "utf-8"
+    if is_html_response(content_type, body):
+        normalized, charset = extract_html_text(
+            body,
+            content_type
         )
+
+        extraction_status = "success"
+        fingerprint_basis = "normalized_html_text"
 
     else:
-
+        # Non-HTML files, including PDFs, are fingerprinted
+        # using their raw response bytes.
         normalized = body
+
+        extraction_status = "raw_binary"
+        fingerprint_basis = "raw_response_body"
+
+    if not normalized:
+        raise RuntimeError(
+            "Fingerprint input is empty"
+        )
 
     digest = hashlib.sha256(
         normalized
     ).hexdigest()
 
+    if digest == EMPTY_SHA256:
+        raise RuntimeError(
+            "Empty-content SHA-256 is not a valid baseline"
+        )
+
     return {
-
         "sha256": digest,
-
         "status": status,
-
         "content_type": content_type,
-
         "final_url": final_url,
-
         "bytes": len(body),
-
+        "extraction_status": extraction_status,
+        "fingerprint_basis": fingerprint_basis,
+        "charset": charset,
+        "last_checked_at": utc_now(),
+        "last_error": None,
     }
 
 
 # --------------------------------------------------
-# 9. GENERATE UNIQUE REVIEW CANDIDATE ID
+# 11. GENERATE UNIQUE REVIEW CANDIDATE ID
 # --------------------------------------------------
 
 def make_candidate_id(
@@ -440,17 +648,11 @@ def make_candidate_id(
     url,
     digest
 ):
-
     raw = "|".join([
-
         category,
-
         institution,
-
         url,
-
         digest
-
     ])
 
     return hashlib.sha256(
@@ -459,11 +661,62 @@ def make_candidate_id(
 
 
 # --------------------------------------------------
-# 10. MAIN MONITORING PROCESS
+# 12. VALIDATE STORED JSON STRUCTURES
+# --------------------------------------------------
+
+def validate_manifest(checksums):
+    if not isinstance(checksums, dict):
+        raise RuntimeError(
+            "Checksum manifest must be a JSON object"
+        )
+
+    if not isinstance(checksums.get("sources"), dict):
+        raise RuntimeError(
+            "Checksum manifest 'sources' must be an object"
+        )
+
+    checksums.setdefault(
+        "schema_version",
+        1
+    )
+
+    checksums.setdefault(
+        "updated_at",
+        None
+    )
+
+    return checksums
+
+
+def validate_queue(queue):
+    if not isinstance(queue, dict):
+        raise RuntimeError(
+            "Review queue must be a JSON object"
+        )
+
+    if not isinstance(queue.get("items"), list):
+        raise RuntimeError(
+            "Review queue 'items' must be a list"
+        )
+
+    queue.setdefault(
+        "schema_version",
+        1
+    )
+
+    queue.setdefault(
+        "updated_at",
+        None
+    )
+
+    return queue
+
+
+# --------------------------------------------------
+# 13. MAIN MONITORING PROCESS
 # --------------------------------------------------
 
 def main():
-
     now = utc_now()
 
     print(
@@ -475,74 +728,43 @@ def main():
     sources = collect_sources(data)
 
     print(
-
         f"GP: {len(data.get('gps', []))}, "
-
         f"LP: {len(data.get('lps', []))}, "
-
         f"source URLs: {len(sources)}"
-
     )
 
-    checksums = read_json(
-
-        CHECKSUM_FILE,
-
-        {
-
-            "schema_version": 1,
-
-            "updated_at": None,
-
-            "sources": {}
-
-        }
-
+    checksums = validate_manifest(
+        read_json(
+            CHECKSUM_FILE,
+            empty_checksums()
+        )
     )
 
-    queue = read_json(
-
-        QUEUE_FILE,
-
-        {
-
-            "schema_version": 1,
-
-            "updated_at": None,
-
-            "items": []
-
-        }
-
+    queue = validate_queue(
+        read_json(
+            QUEUE_FILE,
+            empty_queue()
+        )
     )
 
-    checksum_map = checksums.setdefault(
-        "sources",
-        {}
-    )
-
-    queue_items = queue.setdefault(
-        "items",
-        []
-    )
+    checksum_map = checksums["sources"]
+    queue_items = queue["items"]
 
     known_ids = {
-
         item.get("candidate_id")
-
         for item in queue_items
-
         if isinstance(item, dict)
-
     }
 
-    changed_state = False
+    manifest_changed = False
+    queue_changed = False
 
     new_candidates = 0
-
     success_count = 0
-
     error_count = 0
+    extraction_error_count = 0
+    baseline_count = 0
+    unchanged_count = 0
 
     # ----------------------------------------------
     # CHECK EVERY SOURCE
@@ -552,29 +774,26 @@ def main():
         sources,
         start=1
     ):
-
         url = source["url"]
 
         print(
-
             f"[{index}/{len(sources)}] "
-
             f"{source['category']}: "
-
             f"{source['institution']}"
-
         )
 
-        try:
+        previous = checksum_map.get(
+            url,
+            {}
+        )
 
+        if not isinstance(previous, dict):
+            previous = {}
+
+        try:
             result = fetch_fingerprint(url)
 
             success_count += 1
-
-            previous = checksum_map.get(
-                url,
-                {}
-            )
 
             old_hash = previous.get(
                 "sha256"
@@ -582,109 +801,124 @@ def main():
 
             new_hash = result["sha256"]
 
-            # Only update when content actually changes.
-            if old_hash != new_hash:
+            old_hash_is_valid = is_valid_digest(
+                old_hash
+            )
 
-                changed_state = True
+            # --------------------------------------
+            # FIRST BASELINE OR INVALID OLD BASELINE
+            # --------------------------------------
 
+            if not old_hash_is_valid:
                 checksum_map[url] = {
-
                     **result,
-
                     "category": source["category"],
-
                     "institution": source["institution"],
-
                     "source_field": source["source_field"],
-
                 }
 
-                # First observation establishes baseline.
-                if old_hash:
+                manifest_changed = True
+                baseline_count += 1
 
-                    cid = make_candidate_id(
-
-                        source["category"],
-
-                        source["institution"],
-
-                        url,
-
-                        new_hash
-
+                if old_hash == EMPTY_SHA256:
+                    print(
+                        "  INVALID EMPTY HASH REPLACED "
+                        "WITH A VALID BASELINE"
                     )
 
-                    if cid not in known_ids:
-
-                        queue_items.append({
-
-                            "candidate_id": cid,
-
-                            "status": "pending_review",
-
-                            "detected_at": now,
-
-                            "category": source["category"],
-
-                            "institution": source["institution"],
-
-                            "source_field": source["source_field"],
-
-                            "source_url": url,
-
-                            "final_url": result["final_url"],
-
-                            "previous_sha256": old_hash,
-
-                            "current_sha256": new_hash,
-
-                            "content_type": result["content_type"],
-
-                            "http_status": result["status"],
-
-                            "review_instructions": [
-
-                                "Open the official source URL.",
-
-                                "Confirm the publication date.",
-
-                                "Identify the actual changed facts.",
-
-                                "Verify the new value and its unit.",
-
-                                "Update the master record only after approval."
-
-                            ],
-
-                            "approved_changes": [],
-
-                            "reviewed_by": None,
-
-                            "reviewed_at": None
-
-                        })
-
-                        known_ids.add(cid)
-
-                        new_candidates += 1
-
-                        print(
-                            "  CHANGE DETECTED: review candidate added"
-                        )
-
-                    else:
-
-                        print(
-                            "  Change already exists in review queue"
-                        )
+                elif old_hash:
+                    print(
+                        "  INVALID PREVIOUS HASH REPLACED "
+                        "WITH A VALID BASELINE"
+                    )
 
                 else:
-
                     print(
                         "  Initial baseline recorded"
                     )
 
+            # --------------------------------------
+            # CONTENT CHANGE
+            # --------------------------------------
+
+            elif old_hash != new_hash:
+                checksum_map[url] = {
+                    **result,
+                    "category": source["category"],
+                    "institution": source["institution"],
+                    "source_field": source["source_field"],
+                }
+
+                manifest_changed = True
+
+                cid = make_candidate_id(
+                    source["category"],
+                    source["institution"],
+                    url,
+                    new_hash
+                )
+
+                if cid not in known_ids:
+                    queue_items.append({
+                        "candidate_id": cid,
+                        "status": "pending_review",
+                        "detected_at": now,
+                        "category": source["category"],
+                        "institution": source["institution"],
+                        "source_field": source["source_field"],
+                        "source_url": url,
+                        "final_url": result["final_url"],
+                        "previous_sha256": old_hash,
+                        "current_sha256": new_hash,
+                        "content_type": result["content_type"],
+                        "http_status": result["status"],
+                        "extraction_status": result["extraction_status"],
+                        "review_instructions": [
+                            "Open the official source URL.",
+                            "Confirm the publication date.",
+                            "Identify the actual changed facts.",
+                            "Verify the new value and its unit.",
+                            "Update the master record only after approval."
+                        ],
+                        "approved_changes": [],
+                        "reviewed_by": None,
+                        "reviewed_at": None
+                    })
+
+                    known_ids.add(cid)
+                    new_candidates += 1
+                    queue_changed = True
+
+                    print(
+                        "  VERIFIED CONTENT CHANGE: "
+                        "review candidate added"
+                    )
+
+                else:
+                    print(
+                        "  Change already exists in review queue"
+                    )
+
+            # --------------------------------------
+            # NO CONTENT CHANGE
+            # --------------------------------------
+
             else:
+                unchanged_count += 1
+
+                # Refresh metadata without changing the hash.
+                # This also removes any stale extraction error.
+                updated_record = {
+                    **previous,
+                    **result,
+                    "category": source["category"],
+                    "institution": source["institution"],
+                    "source_field": source["source_field"],
+                }
+
+                if updated_record != previous:
+                    checksum_map[url] = updated_record
+                    manifest_changed = True
 
                 print(
                     "  No content change"
@@ -702,24 +936,67 @@ def main():
                 f"  SOURCE ERROR: {exc}"
             )
 
+            # Preserve the last valid SHA-256.
+            # Only record the latest check failure.
+            updated_record = {
+                **previous,
+                "category": source["category"],
+                "institution": source["institution"],
+                "source_field": source["source_field"],
+                "last_checked_at": utc_now(),
+                "last_error": str(exc),
+            }
+
+            if updated_record != previous:
+                checksum_map[url] = updated_record
+                manifest_changed = True
+
         except Exception as exc:
 
             error_count += 1
 
+            if (
+                "extraction returned no visible text" in str(exc)
+                or "HTML parsing failed" in str(exc)
+            ):
+                extraction_error_count += 1
+
             print(
-                f"  CHECK ERROR: {exc}"
+                f"  CHECK / EXTRACTION ERROR: {exc}"
             )
+
+            # Do not overwrite a valid previous hash.
+            # If the previous hash was the SHA of empty
+            # content, mark it as invalid.
+            updated_record = {
+                **previous,
+                "category": source["category"],
+                "institution": source["institution"],
+                "source_field": source["source_field"],
+                "last_checked_at": utc_now(),
+                "last_error": str(exc),
+            }
+
+            if previous.get("sha256") == EMPTY_SHA256:
+                updated_record["sha256"] = None
+                updated_record["extraction_status"] = (
+                    "invalid_empty_hash"
+                )
+
+            if updated_record != previous:
+                checksum_map[url] = updated_record
+                manifest_changed = True
 
         time.sleep(
             REQUEST_DELAY
         )
 
     # ----------------------------------------------
-    # SAVE ONLY WHEN DATA CHANGES
+    # SAVE CHECKSUM MANIFEST
     # ----------------------------------------------
 
-    if changed_state:
-
+    if manifest_changed:
+        checksums["schema_version"] = 2
         checksums["updated_at"] = now
 
         write_json(
@@ -727,27 +1004,29 @@ def main():
             checksums
         )
 
-    # Always write the review queue, including when it is empty.
-    # The workflow tracks this file on every run.
-    queue["updated_at"] = now
+    # ----------------------------------------------
+    # SAVE REVIEW QUEUE
+    # ----------------------------------------------
 
-    write_json(
-        QUEUE_FILE,
-        queue
-    )
+    if queue_changed or not QUEUE_FILE.exists():
+        queue["updated_at"] = now
+
+        write_json(
+            QUEUE_FILE,
+            queue
+        )
 
     # ----------------------------------------------
     # SUMMARY
     # ----------------------------------------------
 
     pending = sum(
-
         1
-
         for item in queue_items
-
-        if item.get("status") == "pending_review"
-
+        if (
+            isinstance(item, dict)
+            and item.get("status") == "pending_review"
+        )
     )
 
     print("")
@@ -756,11 +1035,27 @@ def main():
     )
 
     print(
+        f"Total sources: {len(sources)}"
+    )
+
+    print(
         f"Successful checks: {success_count}"
     )
 
     print(
+        f"Unchanged sources: {unchanged_count}"
+    )
+
+    print(
+        f"New baselines: {baseline_count}"
+    )
+
+    print(
         f"Errors: {error_count}"
+    )
+
+    print(
+        f"HTML extraction errors: {extraction_error_count}"
     )
 
     print(
@@ -772,24 +1067,27 @@ def main():
     )
 
     if sources and success_count == 0:
-
         raise RuntimeError(
             "All source checks failed"
         )
 
+    if extraction_error_count:
+        print(
+            "WARNING: Some HTML pages could not be "
+            "extracted. Their previous valid hashes "
+            "were preserved."
+        )
+
 
 # --------------------------------------------------
-# 11. ENTRY POINT
+# 14. ENTRY POINT
 # --------------------------------------------------
 
 if __name__ == "__main__":
-
     try:
-
         main()
 
     except Exception as exc:
-
         print(
             f"FATAL: {exc}",
             file=sys.stderr
