@@ -761,6 +761,9 @@ def main():
     unchanged = 0
     candidates = 0
     retry_success = 0
+    fallback_attempts = 0
+    fallback_successes = 0
+    fallback_failures = 0
 
     http_errors = 0
     network_errors = 0
@@ -924,6 +927,7 @@ def main():
                 alt_previous = checksum_map.get(alt_url, {})
                 if not isinstance(alt_previous, dict):
                     alt_previous = {}
+                fallback_attempts += 1
                 try:
                     alt_result = fetch_fingerprint(alt_url)
                     checksum_map[alt_url] = {
@@ -939,6 +943,7 @@ def main():
                     }
                     manifest_changed = True
                     fallback_ok = True
+                    fallback_successes += 1
                     success += 1
                     if alt_result["attempts"] > 1:
                         retry_success += 1
@@ -979,6 +984,8 @@ def main():
                 manifest_changed = True
 
             if not fallback_ok:
+                if alternatives:
+                    fallback_failures += 1
                 errors += 1
                 error_counts[error_type] = error_counts.get(error_type, 0) + 1
                 if error_type.startswith("http_"):
@@ -1031,6 +1038,9 @@ def main():
     print(f"Total sources: {len(sources)}")
     print(f"Successful checks: {success}")
     print(f"Successful after retry: {retry_success}")
+    print(f"Fallback attempts: {fallback_attempts}")
+    print(f"Fallback successes: {fallback_successes}")
+    print(f"Fallback unresolved: {fallback_failures}")
     print(f"Unchanged sources: {unchanged}")
     print(f"New baselines: {baselines}")
     print(f"Errors: {errors}")
