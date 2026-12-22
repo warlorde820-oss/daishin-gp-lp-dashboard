@@ -777,6 +777,10 @@ def main():
     network_errors = 0
     extraction_errors = 0
     error_counts = {}
+    # Shared fallback URLs must be requested only once per run. Several
+    # monitored rows for one institution can point to the same homepage/IR
+    # fallback; repeating a blocked or rate-limited URL only amplifies errors.
+    attempted_alternative_urls = set()
 
     for index, source in enumerate(sources, 1):
         url = source["url"]
@@ -941,8 +945,13 @@ def main():
             ]
             for alternative in alternatives:
                 alt_url = alternative.get("url")
-                if not valid_http_url(alt_url) or alt_url == url:
+                if (
+                    not valid_http_url(alt_url)
+                    or alt_url == url
+                    or alt_url in attempted_alternative_urls
+                ):
                     continue
+                attempted_alternative_urls.add(alt_url)
                 alt_previous = checksum_map.get(alt_url, {})
                 if not isinstance(alt_previous, dict):
                     alt_previous = {}
