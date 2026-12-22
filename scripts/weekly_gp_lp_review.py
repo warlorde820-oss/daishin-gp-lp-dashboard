@@ -3,28 +3,30 @@
 # -*- coding: utf-8 -*-
 
 """
-Weekly GP-LP source monitor.
+Weekly GP-LP Source Monitor
+Version: 2.1
 
-Purpose:
-- Read GP and LP records from index.html.
-- Check existing source URLs.
-- Extract and fingerprint source content safely.
-- Distinguish valid content from extraction failures.
-- Create human-review candidates only for verified content changes.
-- Never overwrite the dashboard's master GP/LP data.
-
-Schedule:
-- Every Monday at 07:00 KST via GitHub Actions.
+Features:
+- GP/LP source URL collection
+- HTML text extraction and SHA-256 fingerprinting
+- Retry for temporary HTTP and network failures
+- Exponential backoff and Retry-After support
+- Preserve previous valid checksums on failure
+- Create human-review candidates only for verified changes
+- Never modify master GP/LP records automatically
 """
 
 import hashlib
 import json
 import re
+import socket
+import ssl
 import sys
 import time
 
 from datetime import datetime, timezone
 from email.message import Message
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -32,32 +34,64 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 
-# --------------------------------------------------
-# 1. FILE PATHS AND SETTINGS
-# --------------------------------------------------
+# ==================================================
+# 1. SETTINGS
+# ==================================================
 
 ROOT = Path(__file__).resolve().parents[1]
 
 INDEX_FILE = ROOT / "index.html"
 
-CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
+CHECKSUM_FILE = (
+    ROOT / "data" / "gp_lp_source_checksums.json"
+)
 
-QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
+QUEUE_FILE = (
+    ROOT / "data" / "gp_lp_review_queue.json"
+)
 
 MAX_BYTES = 8 * 1024 * 1024
-REQUEST_TIMEOUT = 25
-REQUEST_DELAY = 0.5
 
-USER_AGENT = "Daishin-GP-LP-SourceMonitor/2.0"
+REQUEST_TIMEOUT = 30
 
-# SHA-256 of an empty byte string.
-# This value must never be treated as a valid source baseline.
+# Delay between different source URLs.
+REQUEST_DELAY = 0.8
+
+# Maximum number of retries after the first attempt.
+MAX_RETRIES = 3
+
+# Exponential backoff:
+# retry 1: 2 seconds
+# retry 2: 4 seconds
+# retry 3: 8 seconds
+RETRY_BASE_SECONDS = 2
+
+# Never wait longer than this for Retry-After.
+MAX_RETRY_AFTER_SECONDS = 120
+
+USER_AGENT = (
+    "Mozilla/5.0 "
+    "(compatible; Daishin-GP-LP-SourceMonitor/2.1; "
+    "+https://github.com/warlorde820-oss/"
+    "daishin-gp-lp-dashboard)"
+)
+
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 
+RETRYABLE_HTTP_CODES = {
+    408,
+    425,
+    429,
+    500,
+    502,
+    503,
+    504,
+}
 
-# --------------------------------------------------
+
+# ==================================================
 # 2. SOURCE FIELD DEFINITIONS
-# --------------------------------------------------
+# ==================================================
 
 GP_URL_FIELDS = [
     "Latest GP Report URL",
@@ -85,18 +119,11 @@ LP_NAME_FIELDS = [
 ]
 
 
-# --------------------------------------------------
+# ==================================================
 # 3. HTML TEXT EXTRACTOR
-# --------------------------------------------------
+# ==================================================
 
 class TextExtractor(HTMLParser):
-    """
-    Extract visible text from HTML.
-
-    Script, style, noscript and SVG contents are excluded.
-    A stack is used so nested tags do not incorrectly
-    change the skip state.
-    """
 
     SKIP_TAGS = {
         "script",
@@ -142,23 +169,6 @@ class TextExtractor(HTMLParser):
         "ul",
     }
 
-    VOID_TAGS = {
-        "area",
-        "base",
-        "br",
-        "col",
-        "embed",
-        "hr",
-        "img",
-        "input",
-        "link",
-        "meta",
-        "param",
-        "source",
-        "track",
-        "wbr",
-    }
-
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
@@ -187,11 +197,15 @@ class TextExtractor(HTMLParser):
         tag = tag.lower()
 
         if tag in self.SKIP_TAGS:
-            # Close the most recent matching skipped tag.
-            for index in range(len(self.skip_stack) - 1, -1, -1):
+            for index in range(
+                len(self.skip_stack) - 1,
+                -1,
+                -1
+            ):
                 if self.skip_stack[index] == tag:
                     del self.skip_stack[index:]
                     break
+
             return
 
         if not self.skip_stack and tag in self.BLOCK_TAGS:
@@ -207,12 +221,14 @@ class TextExtractor(HTMLParser):
             self.parts.append(value)
 
     def text(self):
-        return " ".join(" ".join(self.parts).split())
+        return " ".join(
+            " ".join(self.parts).split()
+        )
 
 
-# --------------------------------------------------
-# 4. BASIC UTILITIES
-# --------------------------------------------------
+# ==================================================
+# 4. GENERAL UTILITIES
+# ==================================================
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
@@ -223,7 +239,9 @@ def read_json(path, default):
         return default
 
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(
+            path.read_text(encoding="utf-8")
+        )
 
     except Exception as exc:
         raise RuntimeError(
@@ -273,7 +291,10 @@ def is_valid_digest(value):
     if not isinstance(value, str):
         return False
 
-    if not re.fullmatch(r"[0-9a-f]{64}", value):
+    if not re.fullmatch(
+        r"[0-9a-f]{64}",
+        value
+    ):
         return False
 
     if value == EMPTY_SHA256:
@@ -282,11 +303,12 @@ def is_valid_digest(value):
     return True
 
 
-# --------------------------------------------------
+# ==================================================
 # 5. LOAD DASHBOARD DATA
-# --------------------------------------------------
+# ==================================================
 
 def load_dashboard_data():
+
     if not INDEX_FILE.exists():
         raise RuntimeError(
             "index.html was not found"
@@ -333,11 +355,12 @@ def load_dashboard_data():
     return data
 
 
-# --------------------------------------------------
-# 6. VALIDATE SOURCE URL
-# --------------------------------------------------
+# ==================================================
+# 6. VALIDATE URL
+# ==================================================
 
 def valid_http_url(value):
+
     if not isinstance(value, str):
         return False
 
@@ -353,11 +376,12 @@ def valid_http_url(value):
         return False
 
 
-# --------------------------------------------------
-# 7. COLLECT GP AND LP SOURCE URLS
-# --------------------------------------------------
+# ==================================================
+# 7. COLLECT GP AND LP SOURCES
+# ==================================================
 
 def collect_sources(data):
+
     sources = []
 
     groups = [
@@ -378,7 +402,9 @@ def collect_sources(data):
     seen_global_urls = set()
 
     for category, records, name_fields, url_fields in groups:
+
         for record in records:
+
             if not isinstance(record, dict):
                 continue
 
@@ -394,6 +420,7 @@ def collect_sources(data):
             selected = []
 
             for field in url_fields:
+
                 url = record.get(field)
 
                 if not valid_http_url(url):
@@ -411,12 +438,13 @@ def collect_sources(data):
                     "url": url,
                 })
 
-                # Keep the existing limit:
-                # primary source plus one additional source.
+                # Preserve the existing limit:
+                # maximum two URLs per institution.
                 if len(selected) >= 2:
                     break
 
             for source in selected:
+
                 sources.append({
                     "category": category,
                     "institution": name,
@@ -427,11 +455,12 @@ def collect_sources(data):
     return sources
 
 
-# --------------------------------------------------
-# 8. DETECT CONTENT TYPE AND CHARACTER ENCODING
-# --------------------------------------------------
+# ==================================================
+# 8. DETECT HTML AND CHARACTER ENCODING
+# ==================================================
 
 def is_html_response(content_type, body):
+
     value = (content_type or "").lower()
 
     if "text/html" in value:
@@ -450,16 +479,9 @@ def is_html_response(content_type, body):
 
 
 def detect_charset(content_type, body):
-    """
-    Determine the best available character encoding.
-
-    Priority:
-    1. HTTP Content-Type charset
-    2. HTML meta charset
-    3. UTF-8 fallback
-    """
 
     message = Message()
+
     message["content-type"] = content_type or ""
 
     header_charset = message.get_param(
@@ -475,12 +497,16 @@ def detect_charset(content_type, body):
         errors="ignore"
     )
 
-    meta_patterns = [
-        r'<meta[^>]+charset\s*=\s*["\']?\s*([a-zA-Z0-9._-]+)',
-        r'<meta[^>]+content\s*=\s*["\'][^"\']*charset=([a-zA-Z0-9._-]+)',
+    patterns = [
+        r'<meta[^>]+charset\s*=\s*["\']?\s*'
+        r'([a-zA-Z0-9._-]+)',
+
+        r'<meta[^>]+content\s*=\s*["\'][^"\']*'
+        r'charset=([a-zA-Z0-9._-]+)',
     ]
 
-    for pattern in meta_patterns:
+    for pattern in patterns:
+
         match = re.search(
             pattern,
             sample,
@@ -494,30 +520,37 @@ def detect_charset(content_type, body):
 
 
 def decode_html(body, content_type):
+
     charset = detect_charset(
         content_type,
         body
     )
 
     try:
-        return body.decode(
+        decoded = body.decode(
             charset,
             errors="replace"
-        ), charset
+        )
+
+        return decoded, charset
 
     except LookupError:
-        # Unknown charset name: use UTF-8 safely.
-        return body.decode(
-            "utf-8",
-            errors="replace"
-        ), "utf-8-fallback"
+
+        return (
+            body.decode(
+                "utf-8",
+                errors="replace"
+            ),
+            "utf-8-fallback"
+        )
 
 
-# --------------------------------------------------
-# 9. EXTRACT AND NORMALIZE HTML TEXT
-# --------------------------------------------------
+# ==================================================
+# 9. EXTRACT HTML TEXT
+# ==================================================
 
 def extract_html_text(body, content_type):
+
     decoded, charset = decode_html(
         body,
         content_type
@@ -543,71 +576,276 @@ def extract_html_text(body, content_type):
             "or structurally unsupported."
         )
 
-    return normalized_text.encode("utf-8"), charset
-
-
-# --------------------------------------------------
-# 10. FETCH SOURCE AND GENERATE FINGERPRINT
-# --------------------------------------------------
-
-def fetch_fingerprint(url):
-    request = Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": (
-                "text/html,application/xhtml+xml,"
-                "application/pdf,*/*;q=0.8"
-            ),
-        },
-        method="GET",
+    return (
+        normalized_text.encode("utf-8"),
+        charset
     )
 
-    with urlopen(
-        request,
-        timeout=REQUEST_TIMEOUT
-    ) as response:
 
-        status = response.status
+# ==================================================
+# 10. RETRY UTILITIES
+# ==================================================
 
-        content_type = response.headers.get(
-            "Content-Type",
-            ""
+def get_retry_after_seconds(http_error):
+
+    value = http_error.headers.get(
+        "Retry-After"
+    )
+
+    if not value:
+        return None
+
+    # Retry-After can be a number of seconds.
+    try:
+        seconds = float(value)
+
+        return max(
+            0,
+            min(
+                seconds,
+                MAX_RETRY_AFTER_SECONDS
+            )
         )
 
-        final_url = response.geturl()
+    except (TypeError, ValueError):
+        pass
 
-        body = response.read(
-            MAX_BYTES + 1
+    # Retry-After can also be an HTTP date.
+    try:
+        retry_date = parsedate_to_datetime(value)
+
+        if retry_date.tzinfo is None:
+            retry_date = retry_date.replace(
+                tzinfo=timezone.utc
+            )
+
+        seconds = (
+            retry_date - datetime.now(timezone.utc)
+        ).total_seconds()
+
+        return max(
+            0,
+            min(
+                seconds,
+                MAX_RETRY_AFTER_SECONDS
+            )
         )
 
-    if len(body) > MAX_BYTES:
-        raise RuntimeError(
-            "Source response exceeds size limit"
+    except Exception:
+        return None
+
+
+def is_retryable_network_error(exc):
+
+    if isinstance(
+        exc,
+        (
+            TimeoutError,
+            socket.timeout,
+            ConnectionError,
+            ssl.SSLError,
+        )
+    ):
+        return True
+
+    if isinstance(exc, URLError):
+
+        reason = exc.reason
+
+        if isinstance(
+            reason,
+            (
+                TimeoutError,
+                socket.timeout,
+                ConnectionError,
+                ssl.SSLError,
+            )
+        ):
+            return True
+
+        if isinstance(reason, OSError):
+            return True
+
+    return False
+
+
+def retry_delay(attempt):
+
+    return min(
+        RETRY_BASE_SECONDS * (2 ** attempt),
+        MAX_RETRY_AFTER_SECONDS
+    )
+
+
+# ==================================================
+# 11. FETCH WITH RETRIES
+# ==================================================
+
+def fetch_response(url):
+
+    last_error = None
+
+    for attempt in range(MAX_RETRIES + 1):
+
+        request = Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": (
+                    "text/html,application/xhtml+xml,"
+                    "application/pdf,*/*;q=0.8"
+                ),
+                "Accept-Language": (
+                    "en-US,en;q=0.9,ko;q=0.8"
+                ),
+                "Connection": "close",
+            },
+            method="GET",
         )
 
-    if not body:
-        raise RuntimeError(
-            "Source response body is empty"
-        )
+        try:
+
+            with urlopen(
+                request,
+                timeout=REQUEST_TIMEOUT
+            ) as response:
+
+                status = response.status
+
+                content_type = response.headers.get(
+                    "Content-Type",
+                    ""
+                )
+
+                final_url = response.geturl()
+
+                body = response.read(
+                    MAX_BYTES + 1
+                )
+
+                response_headers = response.headers
+
+            if len(body) > MAX_BYTES:
+                raise RuntimeError(
+                    "Source response exceeds size limit"
+                )
+
+            if not body:
+                raise RuntimeError(
+                    "Source response body is empty"
+                )
+
+            return {
+                "status": status,
+                "content_type": content_type,
+                "final_url": final_url,
+                "body": body,
+                "headers": response_headers,
+                "attempts": attempt + 1,
+            }
+
+        except HTTPError as exc:
+
+            last_error = exc
+
+            status_code = exc.code
+
+            retryable = (
+                status_code in RETRYABLE_HTTP_CODES
+            )
+
+            if not retryable:
+                raise
+
+            if attempt >= MAX_RETRIES:
+                raise
+
+            server_delay = get_retry_after_seconds(
+                exc
+            )
+
+            wait_seconds = (
+                server_delay
+                if server_delay is not None
+                else retry_delay(attempt)
+            )
+
+            print(
+                f"  RETRY: HTTP {status_code}, "
+                f"attempt {attempt + 1}/"
+                f"{MAX_RETRIES + 1}, "
+                f"waiting {wait_seconds:.1f}s"
+            )
+
+            try:
+                exc.close()
+            except Exception:
+                pass
+
+            time.sleep(wait_seconds)
+
+        except (URLError, TimeoutError, OSError) as exc:
+
+            last_error = exc
+
+            if not is_retryable_network_error(exc):
+                raise
+
+            if attempt >= MAX_RETRIES:
+                raise
+
+            wait_seconds = retry_delay(attempt)
+
+            print(
+                f"  RETRY: Network error, "
+                f"attempt {attempt + 1}/"
+                f"{MAX_RETRIES + 1}, "
+                f"waiting {wait_seconds:.1f}s"
+            )
+
+            time.sleep(wait_seconds)
+
+    if last_error:
+        raise last_error
+
+    raise RuntimeError(
+        "Source request failed without a response"
+    )
+
+
+# ==================================================
+# 12. GENERATE FINGERPRINT
+# ==================================================
+
+def fetch_fingerprint(url):
+
+    response = fetch_response(url)
+
+    body = response["body"]
+
+    content_type = response["content_type"]
 
     charset = None
 
     if is_html_response(content_type, body):
+
         normalized, charset = extract_html_text(
             body,
             content_type
         )
 
         extraction_status = "success"
+
         fingerprint_basis = "normalized_html_text"
 
     else:
-        # Non-HTML files, including PDFs, are fingerprinted
-        # using their raw response bytes.
+
+        # Non-HTML resources such as PDF files:
+        # use the raw response body as the fingerprint.
         normalized = body
 
         extraction_status = "raw_binary"
+
         fingerprint_basis = "raw_response_body"
 
     if not normalized:
@@ -626,10 +864,11 @@ def fetch_fingerprint(url):
 
     return {
         "sha256": digest,
-        "status": status,
+        "status": response["status"],
         "content_type": content_type,
-        "final_url": final_url,
+        "final_url": response["final_url"],
         "bytes": len(body),
+        "attempts": response["attempts"],
         "extraction_status": extraction_status,
         "fingerprint_basis": fingerprint_basis,
         "charset": charset,
@@ -638,9 +877,9 @@ def fetch_fingerprint(url):
     }
 
 
-# --------------------------------------------------
-# 11. GENERATE UNIQUE REVIEW CANDIDATE ID
-# --------------------------------------------------
+# ==================================================
+# 13. REVIEW CANDIDATE ID
+# ==================================================
 
 def make_candidate_id(
     category,
@@ -648,6 +887,7 @@ def make_candidate_id(
     url,
     digest
 ):
+
     raw = "|".join([
         category,
         institution,
@@ -660,17 +900,21 @@ def make_candidate_id(
     ).hexdigest()[:20]
 
 
-# --------------------------------------------------
-# 12. VALIDATE STORED JSON STRUCTURES
-# --------------------------------------------------
+# ==================================================
+# 14. VALIDATE MANIFEST AND QUEUE
+# ==================================================
 
 def validate_manifest(checksums):
+
     if not isinstance(checksums, dict):
         raise RuntimeError(
             "Checksum manifest must be a JSON object"
         )
 
-    if not isinstance(checksums.get("sources"), dict):
+    if not isinstance(
+        checksums.get("sources"),
+        dict
+    ):
         raise RuntimeError(
             "Checksum manifest 'sources' must be an object"
         )
@@ -689,12 +933,16 @@ def validate_manifest(checksums):
 
 
 def validate_queue(queue):
+
     if not isinstance(queue, dict):
         raise RuntimeError(
             "Review queue must be a JSON object"
         )
 
-    if not isinstance(queue.get("items"), list):
+    if not isinstance(
+        queue.get("items"),
+        list
+    ):
         raise RuntimeError(
             "Review queue 'items' must be a list"
         )
@@ -712,16 +960,82 @@ def validate_queue(queue):
     return queue
 
 
-# --------------------------------------------------
-# 13. MAIN MONITORING PROCESS
-# --------------------------------------------------
+# ==================================================
+# 15. ERROR CLASSIFICATION
+# ==================================================
+
+def classify_error(exc):
+
+    if isinstance(exc, HTTPError):
+
+        code = exc.code
+
+        if code == 403:
+            return "http_403_forbidden"
+
+        if code == 404:
+            return "http_404_not_found"
+
+        if code == 429:
+            return "http_429_rate_limited"
+
+        if code in RETRYABLE_HTTP_CODES:
+            return f"http_{code}_temporary"
+
+        if 300 <= code < 400:
+            return f"http_{code}_redirect"
+
+        if 400 <= code < 500:
+            return f"http_{code}_client_error"
+
+        if 500 <= code < 600:
+            return f"http_{code}_server_error"
+
+        return f"http_{code}"
+
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return "network_timeout"
+
+    if isinstance(exc, ssl.SSLError):
+        return "ssl_error"
+
+    if isinstance(exc, URLError):
+        reason = exc.reason
+
+        if isinstance(reason, socket.timeout):
+            return "network_timeout"
+
+        if isinstance(reason, ssl.SSLError):
+            return "ssl_error"
+
+        return "network_url_error"
+
+    message = str(exc).lower()
+
+    if "extraction returned no visible text" in message:
+        return "html_extraction_empty"
+
+    if "html parsing failed" in message:
+        return "html_parsing_error"
+
+    if "response exceeds size limit" in message:
+        return "response_too_large"
+
+    if "response body is empty" in message:
+        return "empty_response"
+
+    return "other_error"
+
+
+# ==================================================
+# 16. MAIN MONITORING PROCESS
+# ==================================================
 
 def main():
+
     now = utc_now()
 
-    print(
-        "Loading GP/LP dashboard records..."
-    )
+    print("Loading GP/LP dashboard records...")
 
     data = load_dashboard_data()
 
@@ -748,6 +1062,7 @@ def main():
     )
 
     checksum_map = checksums["sources"]
+
     queue_items = queue["items"]
 
     known_ids = {
@@ -757,23 +1072,38 @@ def main():
     }
 
     manifest_changed = False
+
     queue_changed = False
 
-    new_candidates = 0
     success_count = 0
+
     error_count = 0
-    extraction_error_count = 0
+
     baseline_count = 0
+
     unchanged_count = 0
 
+    new_candidates = 0
+
+    retry_success_count = 0
+
+    error_counts = {}
+
+    extraction_error_count = 0
+
+    http_error_count = 0
+
+    network_error_count = 0
+
     # ----------------------------------------------
-    # CHECK EVERY SOURCE
+    # PROCESS SOURCES
     # ----------------------------------------------
 
     for index, source in enumerate(
         sources,
         start=1
     ):
+
         url = source["url"]
 
         print(
@@ -791,13 +1121,15 @@ def main():
             previous = {}
 
         try:
+
             result = fetch_fingerprint(url)
 
             success_count += 1
 
-            old_hash = previous.get(
-                "sha256"
-            )
+            if result["attempts"] > 1:
+                retry_success_count += 1
+
+            old_hash = previous.get("sha256")
 
             new_hash = result["sha256"]
 
@@ -806,10 +1138,11 @@ def main():
             )
 
             # --------------------------------------
-            # FIRST BASELINE OR INVALID OLD BASELINE
+            # INITIAL BASELINE
             # --------------------------------------
 
             if not old_hash_is_valid:
+
                 checksum_map[url] = {
                     **result,
                     "category": source["category"],
@@ -818,30 +1151,35 @@ def main():
                 }
 
                 manifest_changed = True
+
                 baseline_count += 1
 
                 if old_hash == EMPTY_SHA256:
+
                     print(
                         "  INVALID EMPTY HASH REPLACED "
                         "WITH A VALID BASELINE"
                     )
 
                 elif old_hash:
+
                     print(
                         "  INVALID PREVIOUS HASH REPLACED "
                         "WITH A VALID BASELINE"
                     )
 
                 else:
+
                     print(
                         "  Initial baseline recorded"
                     )
 
             # --------------------------------------
-            # CONTENT CHANGE
+            # VERIFIED CONTENT CHANGE
             # --------------------------------------
 
             elif old_hash != new_hash:
+
                 checksum_map[url] = {
                     **result,
                     "category": source["category"],
@@ -851,16 +1189,17 @@ def main():
 
                 manifest_changed = True
 
-                cid = make_candidate_id(
+                candidate_id = make_candidate_id(
                     source["category"],
                     source["institution"],
                     url,
                     new_hash
                 )
 
-                if cid not in known_ids:
+                if candidate_id not in known_ids:
+
                     queue_items.append({
-                        "candidate_id": cid,
+                        "candidate_id": candidate_id,
                         "status": "pending_review",
                         "detected_at": now,
                         "category": source["category"],
@@ -885,8 +1224,10 @@ def main():
                         "reviewed_at": None
                     })
 
-                    known_ids.add(cid)
+                    known_ids.add(candidate_id)
+
                     new_candidates += 1
+
                     queue_changed = True
 
                     print(
@@ -895,19 +1236,19 @@ def main():
                     )
 
                 else:
+
                     print(
                         "  Change already exists in review queue"
                     )
 
             # --------------------------------------
-            # NO CONTENT CHANGE
+            # NO CHANGE
             # --------------------------------------
 
             else:
+
                 unchanged_count += 1
 
-                # Refresh metadata without changing the hash.
-                # This also removes any stale extraction error.
                 updated_record = {
                     **previous,
                     **result,
@@ -917,27 +1258,36 @@ def main():
                 }
 
                 if updated_record != previous:
+
                     checksum_map[url] = updated_record
+
                     manifest_changed = True
 
                 print(
                     "  No content change"
                 )
 
-        except (
-            HTTPError,
-            URLError,
-            TimeoutError
-        ) as exc:
+        # ------------------------------------------
+        # HTTP ERRORS
+        # ------------------------------------------
+
+        except HTTPError as exc:
 
             error_count += 1
 
-            print(
-                f"  SOURCE ERROR: {exc}"
+            http_error_count += 1
+
+            error_type = classify_error(exc)
+
+            error_counts[error_type] = (
+                error_counts.get(error_type, 0) + 1
             )
 
-            # Preserve the last valid SHA-256.
-            # Only record the latest check failure.
+            print(
+                f"  SOURCE ERROR: HTTP "
+                f"{exc.code}: {exc.reason}"
+            )
+
             updated_record = {
                 **previous,
                 "category": source["category"],
@@ -945,29 +1295,99 @@ def main():
                 "source_field": source["source_field"],
                 "last_checked_at": utc_now(),
                 "last_error": str(exc),
+                "last_error_type": error_type,
             }
 
+            if previous.get("sha256") == EMPTY_SHA256:
+
+                updated_record["sha256"] = None
+
+                updated_record["extraction_status"] = (
+                    "invalid_empty_hash"
+                )
+
             if updated_record != previous:
+
                 checksum_map[url] = updated_record
+
                 manifest_changed = True
+
+        # ------------------------------------------
+        # NETWORK ERRORS
+        # ------------------------------------------
+
+        except (
+            URLError,
+            TimeoutError,
+            socket.timeout,
+            ConnectionError,
+            ssl.SSLError,
+            OSError,
+        ) as exc:
+
+            error_count += 1
+
+            network_error_count += 1
+
+            error_type = classify_error(exc)
+
+            error_counts[error_type] = (
+                error_counts.get(error_type, 0) + 1
+            )
+
+            print(
+                f"  SOURCE ERROR: {exc}"
+            )
+
+            updated_record = {
+                **previous,
+                "category": source["category"],
+                "institution": source["institution"],
+                "source_field": source["source_field"],
+                "last_checked_at": utc_now(),
+                "last_error": str(exc),
+                "last_error_type": error_type,
+            }
+
+            if previous.get("sha256") == EMPTY_SHA256:
+
+                updated_record["sha256"] = None
+
+                updated_record["extraction_status"] = (
+                    "invalid_empty_hash"
+                )
+
+            if updated_record != previous:
+
+                checksum_map[url] = updated_record
+
+                manifest_changed = True
+
+        # ------------------------------------------
+        # EXTRACTION AND OTHER ERRORS
+        # ------------------------------------------
 
         except Exception as exc:
 
             error_count += 1
 
-            if (
-                "extraction returned no visible text" in str(exc)
-                or "HTML parsing failed" in str(exc)
-            ):
+            error_type = classify_error(exc)
+
+            error_counts[error_type] = (
+                error_counts.get(error_type, 0) + 1
+            )
+
+            if error_type in {
+                "html_extraction_empty",
+                "html_parsing_error",
+            }:
+
                 extraction_error_count += 1
 
             print(
                 f"  CHECK / EXTRACTION ERROR: {exc}"
             )
 
-            # Do not overwrite a valid previous hash.
-            # If the previous hash was the SHA of empty
-            # content, mark it as invalid.
             updated_record = {
                 **previous,
                 "category": source["category"],
@@ -975,28 +1395,37 @@ def main():
                 "source_field": source["source_field"],
                 "last_checked_at": utc_now(),
                 "last_error": str(exc),
+                "last_error_type": error_type,
             }
 
             if previous.get("sha256") == EMPTY_SHA256:
+
                 updated_record["sha256"] = None
+
                 updated_record["extraction_status"] = (
                     "invalid_empty_hash"
                 )
 
             if updated_record != previous:
+
                 checksum_map[url] = updated_record
+
                 manifest_changed = True
 
-        time.sleep(
-            REQUEST_DELAY
-        )
+        # ------------------------------------------
+        # POLITE REQUEST INTERVAL
+        # ------------------------------------------
 
-    # ----------------------------------------------
-    # SAVE CHECKSUM MANIFEST
-    # ----------------------------------------------
+        time.sleep(REQUEST_DELAY)
+
+    # ==================================================
+    # 17. SAVE CHECKSUM MANIFEST
+    # ==================================================
 
     if manifest_changed:
+
         checksums["schema_version"] = 2
+
         checksums["updated_at"] = now
 
         write_json(
@@ -1004,11 +1433,12 @@ def main():
             checksums
         )
 
-    # ----------------------------------------------
-    # SAVE REVIEW QUEUE
-    # ----------------------------------------------
+    # ==================================================
+    # 18. SAVE REVIEW QUEUE
+    # ==================================================
 
     if queue_changed or not QUEUE_FILE.exists():
+
         queue["updated_at"] = now
 
         write_json(
@@ -1016,11 +1446,11 @@ def main():
             queue
         )
 
-    # ----------------------------------------------
-    # SUMMARY
-    # ----------------------------------------------
+    # ==================================================
+    # 19. SUMMARY
+    # ==================================================
 
-    pending = sum(
+    pending_count = sum(
         1
         for item in queue_items
         if (
@@ -1030,9 +1460,9 @@ def main():
     )
 
     print("")
-    print(
-        "Weekly source review completed."
-    )
+    print("=" * 55)
+    print("WEEKLY GP-LP SOURCE REVIEW SUMMARY")
+    print("=" * 55)
 
     print(
         f"Total sources: {len(sources)}"
@@ -1040,6 +1470,10 @@ def main():
 
     print(
         f"Successful checks: {success_count}"
+    )
+
+    print(
+        f"Successful after retry: {retry_success_count}"
     )
 
     print(
@@ -1055,6 +1489,14 @@ def main():
     )
 
     print(
+        f"HTTP errors: {http_error_count}"
+    )
+
+    print(
+        f"Network errors: {network_error_count}"
+    )
+
+    print(
         f"HTML extraction errors: {extraction_error_count}"
     )
 
@@ -1063,31 +1505,58 @@ def main():
     )
 
     print(
-        f"Pending candidates: {pending}"
+        f"Pending candidates: {pending_count}"
     )
 
+    if error_counts:
+
+        print("")
+        print("ERROR BREAKDOWN")
+
+        for error_type, count in sorted(
+            error_counts.items()
+        ):
+
+            print(
+                f"{error_type}: {count}"
+            )
+
+    print("=" * 55)
+
     if sources and success_count == 0:
+
         raise RuntimeError(
             "All source checks failed"
         )
 
-    if extraction_error_count:
+    if error_count:
+
         print(
-            "WARNING: Some HTML pages could not be "
-            "extracted. Their previous valid hashes "
-            "were preserved."
+            "WARNING: Some sources could not be checked. "
+            "Previous valid checksums were preserved."
+        )
+
+    if extraction_error_count:
+
+        print(
+            "WARNING: Some HTML pages returned no visible "
+            "text. Browser rendering or an alternative "
+            "source may be required."
         )
 
 
-# --------------------------------------------------
-# 14. ENTRY POINT
-# --------------------------------------------------
+# ==================================================
+# 20. ENTRY POINT
+# ==================================================
 
 if __name__ == "__main__":
+
     try:
+
         main()
 
     except Exception as exc:
+
         print(
             f"FATAL: {exc}",
             file=sys.stderr
