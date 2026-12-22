@@ -930,7 +930,7 @@ def main():
                 fallback_attempts += 1
                 try:
                     alt_result = fetch_fingerprint(alt_url)
-                    checksum_map[alt_url] = {
+                    alt_current = {
                         **alt_previous,
                         **alt_result,
                         "category": source["category"],
@@ -941,7 +941,58 @@ def main():
                         "last_error": None,
                         "last_error_type": None
                     }
+                    checksum_map[alt_url] = alt_current
                     manifest_changed = True
+
+                    # Compare fallback content only with the prior fingerprint
+                    # of that same alternative URL; never compare it with the
+                    # failed primary page's hash.
+                    alt_old_hash = alt_previous.get("sha256")
+                    alt_new_hash = alt_result["sha256"]
+                    if is_valid_digest(alt_old_hash) and alt_old_hash != alt_new_hash:
+                        alt_candidate_id = make_candidate_id(
+                            source["category"], source["institution"],
+                            alt_url, alt_new_hash
+                        )
+                        if alt_candidate_id not in known_ids:
+                            queue_items.append({
+                                "candidate_id": alt_candidate_id,
+                                "status": "pending_review",
+                                "detected_at": now,
+                                "stability_check_count": 1,
+                                "stability_confirmed_at": None,
+                                "review_confidence": "awaiting_second_successful_check",
+                                "category": source["category"],
+                                "institution": source["institution"],
+                                "source_field": alternative.get("source_field", "alternative"),
+                                "source_role": alternative.get("source_role", "other"),
+                                "review_priority": "medium",
+                                "review_bucket": "awaiting_recheck",
+                                "source_url": alt_url,
+                                "fallback_for_url": url,
+                                "final_url": alt_result["final_url"],
+                                "previous_sha256": alt_old_hash,
+                                "current_sha256": alt_new_hash,
+                                "content_type": alt_result["content_type"],
+                                "http_status": alt_result["status"],
+                                "extraction_status": alt_result["extraction_status"],
+                                "alternative_sources": source.get("alternative_sources", []),
+                                "review_instructions": [
+                                    "Open the successful official alternative source URL.",
+                                    "Confirm the publication date and source identity.",
+                                    "Identify the actual changed facts.",
+                                    "Verify the new value and its unit.",
+                                    "Update the master record only after approval."
+                                ],
+                                "approved_changes": [],
+                                "reviewed_by": None,
+                                "reviewed_at": None
+                            })
+                            known_ids.add(alt_candidate_id)
+                            candidates += 1
+                            queue_changed = True
+                            print("  FALLBACK CONTENT CHANGE: review candidate added")
+
                     fallback_ok = True
                     fallback_successes += 1
                     success += 1
