@@ -303,7 +303,6 @@ def collect_sources(data):
                 seen.add(url)
                 selected.append({"field": field, "url": url})
 
-                # 기존 기관별 최대 2개 URL 제한 유지
                 if len(selected) >= 2:
                     break
 
@@ -373,7 +372,6 @@ def extract_html_text(body, content_type):
 
     text = parser.text()
 
-    # 본문이 비어 있는 페이지는 title/description 메타데이터도 확인
     if not text:
         metadata = [
             value
@@ -560,7 +558,6 @@ def fetch_fingerprint(url):
         extraction_status = "success"
         fingerprint_basis = "normalized_html_text_or_metadata"
     else:
-        # PDF 등 HTML이 아닌 자료는 원본 응답 바이트를 비교
         normalized = body
         extraction_status = "raw_binary"
         fingerprint_basis = "raw_response_body"
@@ -685,7 +682,6 @@ def update_error_record(checksum_map, url, previous, source, exc):
         "last_error_type": error_type
     }
 
-    # 과거에 잘못 저장된 빈 해시는 유효한 기준값으로 취급하지 않음
     if previous.get("sha256") == EMPTY_SHA256:
         record["sha256"] = None
         record["extraction_status"] = "invalid_empty_hash"
@@ -768,7 +764,6 @@ def main():
                 "source_field": source["source_field"]
             }
 
-            # 최초 기준값 등록
             if not valid_old:
                 checksum_map[url] = current
                 manifest_changed = True
@@ -779,7 +774,6 @@ def main():
                 else:
                     print("  Invalid prior hash replaced by valid baseline")
 
-            # 확인된 콘텐츠 변경
             elif old_hash != new_hash:
                 checksum_map[url] = current
                 manifest_changed = True
@@ -796,6 +790,9 @@ def main():
                         "candidate_id": candidate_id,
                         "status": "pending_review",
                         "detected_at": now,
+                        "stability_check_count": 1,
+                        "stability_confirmed_at": None,
+                        "review_confidence": "awaiting_second_successful_check",
                         "category": source["category"],
                         "institution": source["institution"],
                         "source_field": source["source_field"],
@@ -828,9 +825,34 @@ def main():
                 else:
                     print("  Change already exists in review queue")
 
-            # 변경 없음
             else:
                 unchanged += 1
+
+                # 동일한 해시가 다음 실행에서도 확인된 후보만 안정 상태로 표시
+                for candidate in queue_items:
+                    if not isinstance(candidate, dict):
+                        continue
+                    if candidate.get("status") != "pending_review":
+                        continue
+                    if candidate.get("source_url") != url:
+                        continue
+                    if candidate.get("current_sha256") != new_hash:
+                        continue
+                    if candidate.get("stability_confirmed_at"):
+                        continue
+
+                    candidate["stability_check_count"] = max(
+                        2, int(candidate.get("stability_check_count") or 1) + 1
+                    )
+                    candidate["stability_confirmed_at"] = now
+                    candidate["review_confidence"] = (
+                        "stable_across_two_successful_checks"
+                    )
+                    queue_changed = True
+                    print(
+                        "  REVIEW CANDIDATE CONFIRMED: same content "
+                        "observed in a later successful check"
+                    )
 
                 updated = {
                     **previous,
@@ -872,13 +894,11 @@ def main():
 
         time.sleep(REQUEST_DELAY)
 
-    # 체크섬 저장
     if manifest_changed:
         checksums["schema_version"] = 2
         checksums["updated_at"] = now
         write_json(CHECKSUM_FILE, checksums)
 
-    # 검토 대기열 저장
     if queue_changed or not QUEUE_FILE.exists():
         queue["updated_at"] = now
         write_json(QUEUE_FILE, queue)
@@ -889,6 +909,17 @@ def main():
         if (
             isinstance(item, dict)
             and item.get("status") == "pending_review"
+        )
+    )
+
+    stable_candidates = sum(
+        1
+        for item in queue_items
+        if (
+            isinstance(item, dict)
+            and item.get("status") == "pending_review"
+            and item.get("review_confidence")
+                == "stable_across_two_successful_checks"
         )
     )
 
@@ -906,6 +937,10 @@ def main():
     print(f"HTML extraction errors: {extraction_errors}")
     print(f"New review candidates: {candidates}")
     print(f"Pending candidates: {pending}")
+    print(
+        "Candidates stable across two successful checks: "
+        f"{stable_candidates}"
+    )
 
     if error_counts:
         print("\nERROR BREAKDOWN")
