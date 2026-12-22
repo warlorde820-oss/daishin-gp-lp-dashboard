@@ -919,7 +919,18 @@ def main():
 
             # Do not retry the same failing URL indefinitely. Try each
             # registered alternative once, in its declared order.
-            alternatives = source.get("alternative_sources", [])
+            # The first two URLs per institution are already monitored as
+            # independent primary source rows. Do not retry either one as a
+            # fallback for the other; only use additional registered URLs.
+            alternatives = [
+                item for item in source.get("alternative_sources", [])
+                if item.get("url") not in {
+                    candidate.get("url")
+                    for candidate in sources
+                    if candidate.get("category") == source.get("category")
+                    and candidate.get("institution") == source.get("institution")
+                }
+            ]
             for alternative in alternatives:
                 alt_url = alternative.get("url")
                 if not valid_http_url(alt_url) or alt_url == url:
