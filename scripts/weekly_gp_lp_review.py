@@ -26,11 +26,11 @@ CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 
 MAX_BYTES = 8 * 1024 * 1024
-REQUEST_TIMEOUT = 30
-REQUEST_DELAY = 0.8
-MAX_RETRIES = 3
+REQUEST_TIMEOUT = 20
+REQUEST_DELAY = 0.25
+MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
-MAX_RETRY_AFTER_SECONDS = 120
+MAX_RETRY_AFTER_SECONDS = 15
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
 
@@ -509,12 +509,18 @@ def fetch_response(url):
         except HTTPError as exc:
             last_error = exc
 
-            if exc.code not in RETRYABLE_HTTP_CODES or attempt >= MAX_RETRIES:
+            # 403/404 and other non-transient responses are never retried.
+            # 429 gets one short retry; other transient 5xx/408 responses get
+            # at most two retries with bounded backoff.
+            retry_limit = 1 if exc.code == 429 else MAX_RETRIES
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt >= retry_limit:
                 raise
 
             wait = get_retry_after_seconds(exc)
             if wait is None:
-                wait = retry_delay(attempt)
+                wait = min(retry_delay(attempt), 15)
+            elif exc.code == 429:
+                wait = min(wait, 15)
 
             print(
                 f"  RETRY: HTTP {exc.code}, "
@@ -532,13 +538,15 @@ def fetch_response(url):
         except (URLError, TimeoutError, OSError) as exc:
             last_error = exc
 
+            # Network failures/timeouts are expensive across 151+ URLs.
+            # Retry once only, then move to the registered alternative.
             if (
                 not is_retryable_network_error(exc)
-                or attempt >= MAX_RETRIES
+                or attempt >= 1
             ):
                 raise
 
-            wait = retry_delay(attempt)
+            wait = min(retry_delay(attempt), 3)
             print(
                 f"  RETRY: Network error, "
                 f"attempt {attempt + 1}/{MAX_RETRIES + 1}, "
