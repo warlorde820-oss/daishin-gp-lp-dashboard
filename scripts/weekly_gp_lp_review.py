@@ -907,28 +907,91 @@ def main():
                 print("  No content change")
 
         except Exception as exc:
-            errors += 1
-
             error_type = update_error_record(
-                checksum_map,
-                url,
-                previous,
-                source,
-                exc
+                checksum_map, url, previous, source, exc
             )
             manifest_changed = True
-            error_counts[error_type] = (
-                error_counts.get(error_type, 0) + 1
-            )
+            fallback_ok = False
+            fallback_errors = []
 
-            if error_type.startswith("http_"):
-                http_errors += 1
-            elif error_type.startswith(("network_", "ssl_")):
-                network_errors += 1
-            elif error_type.startswith("html_"):
-                extraction_errors += 1
+            # Do not retry the same failing URL indefinitely. Try each
+            # registered alternative once, in its declared order.
+            alternatives = source.get("alternative_sources", [])
+            for alternative in alternatives:
+                alt_url = alternative.get("url")
+                if not valid_http_url(alt_url) or alt_url == url:
+                    continue
+                alt_previous = checksum_map.get(alt_url, {})
+                if not isinstance(alt_previous, dict):
+                    alt_previous = {}
+                try:
+                    alt_result = fetch_fingerprint(alt_url)
+                    checksum_map[alt_url] = {
+                        **alt_previous,
+                        **alt_result,
+                        "category": source["category"],
+                        "institution": source["institution"],
+                        "source_field": alternative.get("source_field", "alternative"),
+                        "fallback_for_url": url,
+                        "fallback_status": "success",
+                        "last_error": None,
+                        "last_error_type": None
+                    }
+                    manifest_changed = True
+                    fallback_ok = True
+                    success += 1
+                    if alt_result["attempts"] > 1:
+                        retry_success += 1
+                    print(
+                        f"  ALTERNATIVE SOURCE OK: {alt_url} "
+                        f"(HTTP {alt_result['status']})"
+                    )
+                    break
+                except Exception as alt_exc:
+                    alt_type = classify_error(alt_exc)
+                    fallback_errors.append({
+                        "url": alt_url,
+                        "error_type": alt_type,
+                        "error": str(alt_exc)
+                    })
+                    print(
+                        f"  ALTERNATIVE SOURCE FAILED [{alt_type}]: "
+                        f"{alt_url} - {alt_exc}"
+                    )
 
-            print(f"  SOURCE ERROR [{error_type}]: {exc}")
+            current_error = checksum_map.get(url, {})
+            if isinstance(current_error, dict):
+                current_error["fallback_attempted"] = bool(alternatives)
+                current_error["fallback_status"] = (
+                    "success" if fallback_ok
+                    else "all_alternatives_failed" if alternatives
+                    else "no_alternatives_registered"
+                )
+                current_error["fallback_errors"] = fallback_errors
+                current_error["fallback_success_url"] = (
+                    checksum_map.get(next((a.get("url") for a in alternatives
+                        if isinstance(checksum_map.get(a.get("url")), dict)
+                        and checksum_map[a.get("url")].get("fallback_for_url") == url), ""), {})
+                    .get("fallback_for_url") if fallback_ok else None
+                )
+                checksum_map[url] = current_error
+                manifest_changed = True
+
+            if not fallback_ok:
+                errors += 1
+                error_counts[error_type] = error_counts.get(error_type, 0) + 1
+                if error_type.startswith("http_"):
+                    http_errors += 1
+                elif error_type.startswith(("network_", "ssl_")):
+                    network_errors += 1
+                elif error_type.startswith("html_"):
+                    extraction_errors += 1
+                print(f"  SOURCE ERROR [{error_type}]: {exc}")
+            else:
+                print(
+                    f"  PRIMARY SOURCE FAILED [{error_type}], "
+                    "but a registered alternative was verified"
+                )
 
         time.sleep(REQUEST_DELAY)
 
