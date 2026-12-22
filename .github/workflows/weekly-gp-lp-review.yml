@@ -52,6 +52,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install document extraction dependency
+        run: python -m pip install --disable-pip-version-check pypdf
+
       - name: Check GP and LP sources
         run: python scripts/weekly_gp_lp_review.py
 
