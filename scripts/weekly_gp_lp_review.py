@@ -4,6 +4,7 @@
 """Weekly GP/LP source monitor. Master GP/LP records are never edited here."""
 
 import gzip
+import io
 import hashlib
 import json
 import re
@@ -20,12 +21,18 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+try:
+    from pypdf import PdfReader
+except ImportError:
+    PdfReader = None
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_FILE = ROOT / "index.html"
 CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 
 MAX_BYTES = 8 * 1024 * 1024
+MAX_PDF_PAGES = 80
 REQUEST_TIMEOUT = 20
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
@@ -559,13 +566,46 @@ def fetch_response(url):
     )
 
 
+def extract_pdf_text(body):
+    """Extract searchable text from official PDF reports when possible."""
+    if PdfReader is None:
+        raise RuntimeError("PDF text extraction unavailable: install pypdf")
+    try:
+        reader = PdfReader(io.BytesIO(body), strict=False)
+        if reader.is_encrypted:
+            try:
+                reader.decrypt("")
+            except Exception as exc:
+                raise RuntimeError("PDF is encrypted and cannot be read") from exc
+        pages = []
+        for page in reader.pages[:MAX_PDF_PAGES]:
+            pages.append(page.extract_text() or "")
+        text = normalize_text(" ".join(pages))
+        if not text:
+            raise RuntimeError("PDF contains no extractable text; OCR is required")
+        return text.encode("utf-8")
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        raise RuntimeError(f"PDF parsing failed: {exc}") from exc
+
+
 def fetch_fingerprint(url):
     response = fetch_response(url)
     body = response["body"]
     content_type = response["content_type"]
     charset = None
 
-    if is_html_response(content_type, body):
+    is_pdf = (
+        "application/pdf" in (content_type or "").lower()
+        or body[:5] == b"%PDF-"
+        or urlparse(response["final_url"]).path.lower().endswith(".pdf")
+    )
+    if is_pdf:
+        normalized = extract_pdf_text(body)
+        extraction_status = "pdf_text_extracted"
+        fingerprint_basis = "normalized_pdf_text"
+    elif is_html_response(content_type, body):
         normalized, charset = extract_html_text(body, content_type)
         extraction_status = "success"
         fingerprint_basis = "normalized_html_text_or_metadata"
@@ -590,6 +630,7 @@ def fetch_fingerprint(url):
         "content_type": content_type,
         "final_url": response["final_url"],
         "bytes": len(body),
+        "document_type": "pdf" if is_pdf else "html" if is_html_response(content_type, body) else "binary",
         "attempts": response["attempts"],
         "extraction_status": extraction_status,
         "fingerprint_basis": fingerprint_basis,
