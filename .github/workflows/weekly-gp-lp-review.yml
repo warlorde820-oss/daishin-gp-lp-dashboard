@@ -1,4 +1,4 @@
-
+<CodeBlock language="yaml" editable>
 name: Weekly GP-LP Source Review
 
 on:
@@ -19,35 +19,57 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+steps:
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+- name: Checkout repository
+uses: actions/checkout@v4
+with:
+fetch-depth: 1
 
-      - name: Check GP and LP sources
-        run: python scripts/weekly_gp_lp_review.py
+- name: Restore previous monitoring data
+shell: bash
+run: |
+BRANCH="automation/weekly-gp-lp-source-review"
 
-      - name: Create review pull request
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore: weekly GP-LP source review candidates"
-          branch: automation/weekly-gp-lp-source-review
-          delete-branch: true
-          title: "Weekly GP-LP source review"
-          body: |
-            Weekly GP-LP source review.
+if git fetch origin 
+"refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 
+--depth=1; then
 
-            - GP and LP source changes detected.
+            echo "Previous monitoring branch found."
+
+git checkout "origin/${BRANCH}" -- 
+data/gp_lp_source_checksums.json 
+data/gp_lp_review_queue.json || true
+
+else
+            echo "No previous monitoring branch. Starting initial baseline."
+          fi
+
+- name: Set up Python
+uses: actions/setup-python@v5
+with:
+python-version: "3.12"
+
+- name: Check GP and LP sources
+run: python scripts/weekly_gp_lp_review.py
+
+- name: Create or update review pull request
+uses: peter-evans/create-pull-request@v7
+with:
+token: ${{ secrets.GITHUB_TOKEN }}
+commit-message: "chore: weekly GP-LP source review candidates"
+branch: automation/weekly-gp-lp-source-review
+delete-branch: false
+title: "Weekly GP-LP source review"
+body: |
+Weekly GP-LP source review.
+
+- GP and LP source changes detected.
+            - Previous checksum baselines are restored before each run.
             - Master data is not automatically overwritten.
             - Verify source and publication date.
             - Merge only after human review.
           add-paths: |
             data/gp_lp_source_checksums.json
             data/gp_lp_review_queue.json
+</CodeBlock>
