@@ -2,6 +2,9 @@
 name: Weekly GP-LP Source Review
 
 on:
+  push:
+    branches:
+      - fix/gp-lp-source-failover
   schedule:
     - cron: "0 22 * * 0"
   workflow_dispatch:
