@@ -713,6 +713,10 @@ def fetch_fingerprint(url):
                 })
         if document_parts:
             normalized += b" " + " ".join(document_parts).encode("utf-8")
+        elif not normalized:
+            # Do not hash an empty document. The caller will report a specific
+            # no-text/no-PDF condition while preserving the previous checksum.
+            extraction_status = "no_html_text_or_linked_pdf"
         extraction_status = (
             "html_and_linked_pdf_text_extracted"
             if document_parts else "success"
