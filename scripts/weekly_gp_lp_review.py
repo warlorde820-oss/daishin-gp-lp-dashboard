@@ -33,6 +33,7 @@ QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 
 MAX_BYTES = 8 * 1024 * 1024
 MAX_PDF_PAGES = 80
+MAX_LINKED_PDFS = 3
 REQUEST_TIMEOUT = 20
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
@@ -62,6 +63,33 @@ LP_URL_FIELDS = [
 ]
 GP_NAME_FIELDS = ["GP Name"]
 LP_NAME_FIELDS = ["LP Name (EN)", "LP Name"]
+
+
+class DocumentLinkExtractor(HTMLParser):
+    """Collect PDF links from official HTML disclosure and IR pages."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self._href = None
+        self._text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            attrs = dict(attrs)
+            self._href = (attrs.get("href") or "").strip()
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href:
+            clean = " ".join(data.split())
+            if clean:
+                self._text.append(clean)
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self._href:
+            self.links.append((self._href, " ".join(self._text)))
+            self._href = None
+            self._text = []
 
 
 class TextExtractor(HTMLParser):
@@ -371,6 +399,46 @@ def decode_html(body, content_type):
         return body.decode("utf-8", errors="replace"), "utf-8-fallback"
 
 
+def discover_pdf_links(body, content_type, base_url):
+    """Return a small, same-host list of likely official report PDFs."""
+    decoded, _ = decode_html(body, content_type)
+    parser = DocumentLinkExtractor()
+    try:
+        parser.feed(decoded)
+        parser.close()
+    except Exception:
+        return []
+
+    base = urlparse(base_url)
+    keywords = (
+        "annual", "quarter", "financial", "earnings", "result",
+        "report", "disclosure", "공시", "경영", "분기", "사업보고서",
+        "실적", "재무", "정기", "연차"
+    )
+    ranked = []
+    seen = set()
+    for href, label in parser.links:
+        absolute = urljoin(base_url, href)
+        parsed = urlparse(absolute)
+        if parsed.scheme not in ("http", "https"):
+            continue
+        if (parsed.hostname or "").lower() != (base.hostname or "").lower():
+            continue
+        path = parsed.path.lower()
+        if not path.endswith(".pdf"):
+            continue
+        if absolute in seen:
+            continue
+        seen.add(absolute)
+        text = (label + " " + path).lower()
+        score = 2 if path.endswith(".pdf") else 0
+        if any(word in text for word in keywords):
+            score += 3
+        ranked.append((score, absolute))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    return [url for _, url in ranked[:MAX_LINKED_PDFS]]
+
+
 def extract_html_text(body, content_type):
     decoded, charset = decode_html(body, content_type)
     parser = TextExtractor()
@@ -607,9 +675,51 @@ def fetch_fingerprint(url):
         fingerprint_basis = "normalized_pdf_text"
     elif is_html_response(content_type, body):
         normalized, charset = extract_html_text(body, content_type)
-        extraction_status = "success"
-        fingerprint_basis = "normalized_html_text_or_metadata"
+        linked_documents = []
+        document_parts = []
+        for document_url in discover_pdf_links(
+            body, content_type, response["final_url"]
+        ):
+            try:
+                document_response = fetch_response(document_url)
+                document_body = document_response["body"]
+                document_is_pdf = (
+                    "application/pdf" in
+                    (document_response["content_type"] or "").lower()
+                    or document_body[:5] == b"%PDF-"
+                    or urlparse(document_response["final_url"]).path.lower().endswith(".pdf")
+                )
+                if not document_is_pdf:
+                    continue
+                document_text = extract_pdf_text(document_body)
+                document_parts.append(
+                    (document_url + " " + document_text.decode("utf-8"))
+                )
+                linked_documents.append({
+                    "url": document_url,
+                    "final_url": document_response["final_url"],
+                    "status": "pdf_text_extracted",
+                    "bytes": len(document_body)
+                })
+            except Exception as document_exc:
+                linked_documents.append({
+                    "url": document_url,
+                    "status": "failed",
+                    "error_type": classify_error(document_exc),
+                    "error": str(document_exc)[:300]
+                })
+        if document_parts:
+            normalized += b" " + " ".join(document_parts).encode("utf-8")
+        extraction_status = (
+            "html_and_linked_pdf_text_extracted"
+            if document_parts else "success"
+        )
+        fingerprint_basis = (
+            "normalized_html_plus_linked_pdf_text"
+            if document_parts else "normalized_html_text_or_metadata"
+        )
     else:
+        linked_documents = [];
         normalized = body
         extraction_status = "raw_binary"
         fingerprint_basis = "raw_response_body"
@@ -635,6 +745,7 @@ def fetch_fingerprint(url):
         "extraction_status": extraction_status,
         "fingerprint_basis": fingerprint_basis,
         "charset": charset,
+        "linked_documents": linked_documents if "linked_documents" in locals() else [],
         "last_checked_at": utc_now(),
         "last_error": None
     }
