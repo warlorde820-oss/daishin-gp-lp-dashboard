@@ -969,10 +969,11 @@ def main():
                 )
                 current_error["fallback_errors"] = fallback_errors
                 current_error["fallback_success_url"] = (
-                    checksum_map.get(next((a.get("url") for a in alternatives
-                        if isinstance(checksum_map.get(a.get("url")), dict)
-                        and checksum_map[a.get("url")].get("fallback_for_url") == url), ""), {})
-                    .get("fallback_for_url") if fallback_ok else None
+                    next((a.get("url") for a in alternatives
+                          if isinstance(checksum_map.get(a.get("url")), dict)
+                          and checksum_map[a.get("url")].get("fallback_for_url") == url
+                          and checksum_map[a.get("url")].get("fallback_status") == "success"),
+                         None)
                 )
                 checksum_map[url] = current_error
                 manifest_changed = True
