@@ -728,7 +728,32 @@ def fetch_fingerprint(url):
         fingerprint_basis = "raw_response_body"
 
     if not normalized:
-        raise RuntimeError("Fingerprint input is empty")
+        raise RuntimeError(
+            "HTML page had no extractable text and no usable linked PDF "
+            "was found; browser rendering or a direct document URL is required"
+        )
+
+    if "linked_documents" in locals():
+        found_docs = [
+            item for item in linked_documents
+            if item.get("status") == "pdf_text_extracted"
+        ]
+        failed_docs = [
+            item for item in linked_documents
+            if item.get("status") != "pdf_text_extracted"
+        ]
+        if found_docs:
+            print(
+                f"  LINKED PDF TEXT EXTRACTED: {len(found_docs)} "
+                f"(failed: {len(failed_docs)})"
+            )
+        elif linked_documents:
+            print(
+                f"  LINKED PDF DISCOVERY: {len(linked_documents)} found, "
+                "but none yielded extractable text"
+            )
+        else:
+            print("  LINKED PDF DISCOVERY: no same-host PDF links found")
 
     digest = hashlib.sha256(normalized).hexdigest()
 
