@@ -732,10 +732,12 @@ def main():
         if isinstance(item, dict)
     }
 
+    queue_changed = False
     source_lookup = {(x["category"], x["institution"], x["url"]): x for x in sources}
     for item in queue_items:
         if not isinstance(item, dict) or item.get("status") != "pending_review":
             continue
+        before = json.dumps(item, sort_keys=True, ensure_ascii=False)
         item["review_bucket"] = (
             "recheck_confirmed"
             if item.get("review_confidence") == "stable_across_two_successful_checks"
@@ -748,9 +750,10 @@ def main():
                                    item.get("source_url")))
         if match:
             item.setdefault("alternative_sources", match.get("alternative_sources", []))
+        if json.dumps(item, sort_keys=True, ensure_ascii=False) != before:
+            queue_changed = True
 
     manifest_changed = False
-    queue_changed = True
 
     success = 0
     errors = 0
