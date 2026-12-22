@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 try:
@@ -674,9 +674,12 @@ def fetch_fingerprint(url):
         extraction_status = "pdf_text_extracted"
         fingerprint_basis = "normalized_pdf_text"
     elif is_html_response(content_type, body):
-        normalized, charset = extract_html_text(body, content_type)
         linked_documents = []
         document_parts = []
+        try:
+            normalized, charset = extract_html_text(body, content_type)
+        except RuntimeError:
+            normalized, charset = b"", None
         for document_url in discover_pdf_links(
             body, content_type, response["final_url"]
         ):
