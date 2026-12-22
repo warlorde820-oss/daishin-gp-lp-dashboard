@@ -580,7 +580,7 @@ def extract_pdf_text(body):
         pages = []
         for page in reader.pages[:MAX_PDF_PAGES]:
             pages.append(page.extract_text() or "")
-        text = normalize_text(" ".join(pages))
+        text = " ".join(" ".join(pages).split())
         if not text:
             raise RuntimeError("PDF contains no extractable text; OCR is required")
         return text.encode("utf-8")
