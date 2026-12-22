@@ -264,58 +264,62 @@ def valid_http_url(value):
         return False
 
 
+def source_role(field):
+    if field in ("Latest GP Report URL", "Latest LP Report URL"):
+        return "primary_report", "high"
+    if field == "Source":
+        return "official_source", "medium"
+    if field in ("Public Contact / IR Page", "Source / Contact Page"):
+        return "contact_ir", "low"
+    if field in ("Homepage", "Website"):
+        return "homepage", "low"
+    return "other", "medium"
+
+
 def collect_sources(data):
     sources = []
     seen = set()
-
     groups = [
         ("GP", data.get("gps", []), GP_NAME_FIELDS, GP_URL_FIELDS),
         ("LP", data.get("lps", []), LP_NAME_FIELDS, LP_URL_FIELDS),
     ]
-
     for category, records, name_fields, url_fields in groups:
         for record in records:
             if not isinstance(record, dict):
                 continue
-
             name = next(
-                (
-                    str(record.get(field)).strip()
-                    for field in name_fields
-                    if record.get(field)
-                ),
+                (str(record.get(field)).strip() for field in name_fields
+                 if record.get(field)),
                 "Unnamed institution"
             )
-
-            selected = []
-
+            available = []
             for field in url_fields:
                 url = record.get(field)
-
-                if not valid_http_url(url):
+                if valid_http_url(url):
+                    url = url.strip()
+                    if not any(x["url"] == url for x in available):
+                        role, priority = source_role(field)
+                        available.append({"field": field, "url": url,
+                                          "source_role": role,
+                                          "review_priority": priority})
+            # Preserve the existing two-URL check limit; record other URLs as alternatives.
+            for item in available[:2]:
+                if item["url"] in seen:
                     continue
-
-                url = url.strip()
-
-                if url in seen:
-                    continue
-
-                seen.add(url)
-                selected.append({"field": field, "url": url})
-
-                if len(selected) >= 2:
-                    break
-
-            for item in selected:
+                seen.add(item["url"])
+                alternatives = [
+                    {"source_field": x["field"], "url": x["url"],
+                     "source_role": x["source_role"]}
+                    for x in available if x["url"] != item["url"]
+                ]
                 sources.append({
-                    "category": category,
-                    "institution": name,
-                    "source_field": item["field"],
-                    "url": item["url"]
+                    "category": category, "institution": name,
+                    "source_field": item["field"], "url": item["url"],
+                    "source_role": item["source_role"],
+                    "review_priority": item["review_priority"],
+                    "alternative_sources": alternatives
                 })
-
     return sources
-
 
 def is_html_response(content_type, body):
     ctype = (content_type or "").lower()
@@ -672,11 +676,20 @@ def classify_error(exc):
 def update_error_record(checksum_map, url, previous, source, exc):
     error_type = classify_error(exc)
 
+    error_group = (
+        "page_extraction" if error_type.startswith("html_")
+        else "access" if error_type.startswith(("http_", "network_", "ssl_"))
+        else "other"
+    )
     record = {
         **previous,
         "category": source["category"],
         "institution": source["institution"],
         "source_field": source["source_field"],
+        "source_role": source.get("source_role", "other"),
+        "review_priority": source.get("review_priority", "medium"),
+        "alternative_sources": source.get("alternative_sources", []),
+        "error_group": error_group,
         "last_checked_at": utc_now(),
         "last_error": str(exc),
         "last_error_type": error_type
@@ -719,8 +732,25 @@ def main():
         if isinstance(item, dict)
     }
 
+    source_lookup = {(x["category"], x["institution"], x["url"]): x for x in sources}
+    for item in queue_items:
+        if not isinstance(item, dict) or item.get("status") != "pending_review":
+            continue
+        item["review_bucket"] = (
+            "recheck_confirmed"
+            if item.get("review_confidence") == "stable_across_two_successful_checks"
+            else "awaiting_recheck"
+        )
+        role, priority = source_role(item.get("source_field", ""))
+        item.setdefault("source_role", role)
+        item.setdefault("review_priority", priority)
+        match = source_lookup.get((item.get("category"), item.get("institution"),
+                                   item.get("source_url")))
+        if match:
+            item.setdefault("alternative_sources", match.get("alternative_sources", []))
+
     manifest_changed = False
-    queue_changed = False
+    queue_changed = True
 
     success = 0
     errors = 0
@@ -796,6 +826,10 @@ def main():
                         "category": source["category"],
                         "institution": source["institution"],
                         "source_field": source["source_field"],
+                        "source_role": source.get("source_role", "other"),
+                        "review_priority": source.get("review_priority", "medium"),
+                        "review_bucket": "awaiting_recheck",
+                        "alternative_sources": source.get("alternative_sources", []),
                         "source_url": url,
                         "final_url": result["final_url"],
                         "previous_sha256": old_hash,
@@ -848,6 +882,7 @@ def main():
                     candidate["review_confidence"] = (
                         "stable_across_two_successful_checks"
                     )
+                    candidate["review_bucket"] = "recheck_confirmed"
                     queue_changed = True
                     print(
                         "  REVIEW CANDIDATE CONFIRMED: same content "
@@ -936,7 +971,23 @@ def main():
     print(f"Network errors: {network_errors}")
     print(f"HTML extraction errors: {extraction_errors}")
     print(f"New review candidates: {candidates}")
+    awaiting = sum(1 for item in queue_items if isinstance(item, dict)
+                   and item.get("status") == "pending_review"
+                   and item.get("review_bucket") == "awaiting_recheck")
+    confirmed = sum(1 for item in queue_items if isinstance(item, dict)
+                    and item.get("status") == "pending_review"
+                    and item.get("review_bucket") == "recheck_confirmed")
+    priorities = {level: sum(1 for item in queue_items if isinstance(item, dict)
+        and item.get("status") == "pending_review"
+        and item.get("review_priority") == level) for level in ("high", "medium", "low")}
+    failed_alternatives = sum(1 for item in checksum_map.values()
+        if isinstance(item, dict) and item.get("last_error_type")
+        and item.get("alternative_sources"))
     print(f"Pending candidates: {pending}")
+    print(f"Awaiting second successful check: {awaiting}")
+    print(f"Recheck confirmed (still needs human review): {confirmed}")
+    print(f"Review priority high/medium/low: {priorities['high']}/{priorities['medium']}/{priorities['low']}")
+    print(f"Failed sources with registered alternatives: {failed_alternatives}")
     print(
         "Candidates stable across two successful checks: "
         f"{stable_candidates}"
