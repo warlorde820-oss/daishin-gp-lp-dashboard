@@ -1,0 +1,52 @@
+"""Unit tests for source-monitor error classification and PDF discovery."""
+
+import unittest
+
+from scripts.weekly_gp_lp_review import (
+    classify_error,
+    discover_pdf_links,
+)
+
+
+class SourceMonitorTests(unittest.TestCase):
+    def test_textless_html_is_counted_as_extraction_error(self):
+        exc = RuntimeError(
+            "HTML page had no extractable text and no usable linked PDF; "
+            "direct document URL or browser rendering is required"
+        )
+        self.assertEqual(classify_error(exc), "html_extraction_empty")
+
+    def test_pdf_without_text_is_classified_separately(self):
+        exc = RuntimeError(
+            "PDF contains no extractable text; OCR is required"
+        )
+        self.assertEqual(classify_error(exc), "pdf_extraction_error")
+
+    def test_encrypted_pdf_has_its_own_classification(self):
+        exc = RuntimeError("PDF is encrypted and cannot be read")
+        self.assertEqual(classify_error(exc), "pdf_encrypted")
+
+    def test_pdf_discovery_keeps_same_host_only_and_limits_results(self):
+        html = """
+        <html><body>
+          <a href="/reports/annual-report.pdf">Annual report</a>
+          <a href="https://cdn.example.net/quarterly.pdf">Quarterly report</a>
+          <a href="/files/other.pdf">Other attachment</a>
+          <a href="/files/financial-results.pdf">Financial results</a>
+          <a href="/files/disclosure.pdf">Disclosure</a>
+          <a href="/files/extra.pdf">Extra report</a>
+        </body></html>
+        """
+        links = discover_pdf_links(
+            html.encode("utf-8"),
+            "text/html; charset=utf-8",
+            "https://example.com/investors/"
+        )
+        self.assertLessEqual(len(links), 3)
+        self.assertTrue(all(url.startswith("https://example.com/") for url in links))
+        self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
+        self.assertIn("https://example.com/reports/annual-report.pdf", links)
+
+
+if __name__ == "__main__":
+    unittest.main()
