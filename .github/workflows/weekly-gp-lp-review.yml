@@ -55,4 +55,10 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update GP-LP source monitoring results"
+          git fetch origin "${GITHUB_REF_NAME}"
+          remote_sha="$(git rev-parse FETCH_HEAD)"
+          if [ "${remote_sha}" != "${GITHUB_SHA}" ]; then
+            echo "Branch advanced during this scan; skipping stale monitoring-state commit."
+            exit 0
+          fi
           git push origin HEAD:${GITHUB_REF_NAME}
