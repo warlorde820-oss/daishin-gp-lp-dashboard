@@ -34,7 +34,7 @@ QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_PDF_PAGES = 80
 MAX_LINKED_PDFS = 3
-REQUEST_TIMEOUT = 20
+REQUEST_TIMEOUT = 10
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
@@ -521,23 +521,26 @@ def get_retry_after_seconds(http_error):
 
 
 def is_retryable_network_error(exc):
-    if isinstance(
-        exc,
-        (TimeoutError, socket.timeout, ConnectionError, ssl.SSLError)
-    ):
+    # Certificate validation and hostname errors are deterministic for an
+    # endpoint. Retrying cannot repair the remote certificate or configured
+    # hostname, and only delays the full source scan.
+    if isinstance(exc, ssl.SSLError):
+        message = str(exc).lower()
+        if any(marker in message for marker in (
+            "certificate verify failed",
+            "hostname mismatch",
+            "certificate is not valid",
+            "doesn't match",
+            "does not match",
+        )):
+            return False
         return True
 
     if isinstance(exc, URLError):
-        return isinstance(
-            exc.reason,
-            (
-                TimeoutError,
-                socket.timeout,
-                ConnectionError,
-                ssl.SSLError,
-                OSError
-            )
-        )
+        return is_retryable_network_error(exc.reason)
+
+    if isinstance(exc, (TimeoutError, socket.timeout, ConnectionError)):
+        return True
 
     return False
 
