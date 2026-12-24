@@ -1,163 +1,307 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22T01:50:46.551115+00:00",
+  "updated_at": "2026-12-24T07:25:28.216294+00:00",
   "sources": {
     "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6": {
-      "sha256": "eabec44a62861ce8e4f75f3a62b7b2b0ec48cb7cf808449acbedec66a2617e52",
+      "sha256": "7bfef6e42b6a4e68d59d44d9809d1e34180528c490f4391d93db5ddcc2323a23",
       "status": 200,
       "content_type": "application/pdf",
       "final_url": "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6",
       "bytes": 935929,
+      "document_type": "pdf",
       "attempts": 1,
-      "extraction_status": "raw_binary",
-      "fingerprint_basis": "raw_response_body",
+      "extraction_status": "pdf_text_extracted",
+      "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
-      "last_checked_at": "2026-12-22T01:50:47.507791+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:30.239806+00:00",
       "category": "GP",
       "institution": "KKR",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "linked_documents": []
     },
     "https://ir.kkr.com/media/document/50014dfc-8afd-4c2e-9a8c-61ea903acfc5/assets/KKR%20-%20Ex%2032.1.pdf": {
-      "sha256": "8e52e18ce67a6847117e6c40410900ba949d047952b160e1ccd77c0360ab7932",
+      "sha256": "8965071312ec43c4109bf657199ffe62092315a7032c1761a965af9e99abec59",
       "status": 200,
       "content_type": "application/pdf",
       "final_url": "https://ir.kkr.com/media/document/50014dfc-8afd-4c2e-9a8c-61ea903acfc5/assets/KKR%20-%20Ex%2032.1.pdf",
       "bytes": 1380226,
+      "document_type": "pdf",
       "attempts": 1,
-      "extraction_status": "raw_binary",
-      "fingerprint_basis": "raw_response_body",
+      "extraction_status": "pdf_text_extracted",
+      "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
-      "last_checked_at": "2026-12-22T01:50:49.217106+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:33.599967+00:00",
       "category": "GP",
       "institution": "KKR",
-      "source_field": "Source"
+      "source_field": "Source",
+      "linked_documents": []
     },
     "https://eqtgroup.com/shareholders/financial-calendar/quarterly-announcement-july-september-2026": {
       "sha256": "ef7eac52cf8ae2f7c99386bf6cd5e6f45100dc83251a6ee4678f92743adff096",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://eqtgroup.com/shareholders/financial-calendar/quarterly-announcement-july-september-2026",
-      "bytes": 216910,
+      "bytes": 216642,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:50.551787+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:34.266116+00:00",
       "category": "GP",
       "institution": "EQT",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.eqtgroup.com/contact",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.eqtgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15": {
       "sha256": "1d316709add7d13d8f2e5d876fabd67cd1ca96356ba72e4dcbe39337894b870f",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15",
-      "bytes": 365348,
+      "bytes": 365187,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:51.675569+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:35.151220+00:00",
       "category": "GP",
       "institution": "EQT",
-      "source_field": "Source"
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://eqtgroup.com/shareholders/financial-calendar/quarterly-announcement-july-september-2026",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.eqtgroup.com/contact",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.eqtgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.sec.gov/Archives/edgar/data/1393818/000119312526428297/d160590dex991.htm": {
       "category": "GP",
       "institution": "Blackstone",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:50:52.631485+00:00",
+      "last_checked_at": "2026-12-22T04:46:50.446788+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.blackstone.com/investors/overview/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.blackstone.com/contact-us/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blackstone.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.blackstone.com/investors/overview/": {
       "category": "GP",
       "institution": "Blackstone",
       "source_field": "Source",
-      "last_checked_at": "2026-12-22T01:50:53.509255+00:00",
+      "last_checked_at": "2026-12-22T04:46:51.404674+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526428297/d160590dex991.htm",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.blackstone.com/contact-us/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blackstone.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.thomabravo.com/contact": {
       "sha256": "cf3bc7b54813158b6bcb71fa09db69186a1644f101b0c3f09557ece9f0ba50c3",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.thomabravo.com/contact",
-      "bytes": 165552,
+      "bytes": 165595,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:54.538930+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:36.565750+00:00",
       "category": "GP",
       "institution": "Thoma Bravo",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.thomabravo.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.thomabravo.com": {
       "sha256": "37759b9961cf3d69a0569ad59cb990f97ca0feffe08fb20a69d7dc7ca37ec7b5",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.thomabravo.com",
-      "bytes": 516650,
+      "bytes": 516607,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:55.460762+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:37.044176+00:00",
       "category": "GP",
       "institution": "Thoma Bravo",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.thomabravo.com/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://shareholders.tpg.com/static-files/18c5967d-6302-495a-90ad-7baf08a0b20a#page=20": {
       "category": "GP",
       "institution": "TPG",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:50:56.380437+00:00",
+      "last_checked_at": "2026-12-22T04:46:54.561408+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.tpg.com/contact",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f": {
       "category": "GP",
       "institution": "TPG",
       "source_field": "Source",
-      "last_checked_at": "2026-12-22T01:50:57.224470+00:00",
+      "last_checked_at": "2026-12-22T04:46:55.433797+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://shareholders.tpg.com/static-files/18c5967d-6302-495a-90ad-7baf08a0b20a#page=20",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.tpg.com/contact",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.cvc.com/contact/": {
-      "sha256": "f9bad5d02fa02fc16f606d8673ce897328a7904a5b44245207bc03d53b2d0224",
+      "sha256": "b127b90b0d7cab723102e81be18cce2d3d4d1ec694e46a814b424f0bc5b4ea88",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.cvc.com/contact/",
-      "bytes": 84981,
+      "bytes": 87131,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:58.620908+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:38.470040+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "source_field": "Latest GP Report URL"
     },
     "https://www.cvc.com": {
-      "sha256": "e350f73497c27b82e77e223ccd83f8b610b51b3febb71f56a0b642ddb976fa80",
+      "sha256": "5f1b800fc0bd11d9f51b9f8bdc3b905010637d7b5242052070314dfdaca12931",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.cvc.com",
-      "bytes": 113600,
+      "bytes": 115747,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:50:59.650227+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:39.013817+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "source_field": "Homepage"
@@ -172,11 +316,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:00.848773+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:39.893264+00:00",
       "category": "GP",
       "institution": "Hg",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://hgcapital.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://hgcapital.com": {
       "sha256": "b93cedd40dbfe64547f0ef1d07393a2d36bf96783be0234ae5f98a8e0a55286f",
@@ -188,11 +342,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:01.829869+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:40.443029+00:00",
       "category": "GP",
       "institution": "Hg",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://hgcapital.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.hf.com/contact/": {
       "sha256": "90a7ece27b2153dba9a7e123795abbc437c9291e8da7d7468ac0c227bd3ef4ee",
@@ -204,24 +368,35 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:03.090118+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:41.305654+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hf.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.hf.com": {
-      "sha256": "0949add437d95972c0f2272802537f2775655a76baf0a70397ea9bf34a692302",
+      "sha256": "3eecad42ce7a98153c760eba748ce675aac9dc15ade2c4a85a9e1fb603a7c271",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://hf.com/",
-      "bytes": 150436,
+      "bytes": 150350,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:04.127134+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:41.971123+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
       "source_field": "Homepage"
@@ -236,11 +411,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:05.271765+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:42.707847+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.cdr-inc.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.cdr-inc.com": {
       "sha256": "67d47252108202391bc0ace07f8a5e11a899b72ae33c9f772c80586612d77a9b",
@@ -252,27 +437,47 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:06.318002+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:43.437874+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.cdr-inc.com/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.insightpartners.com/contact/": {
       "sha256": "a42862906cb4e78e9f4adeff0ee1b5ff984f66d59ca3127c958703812dd332fd",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.insightpartners.com/contact/",
-      "bytes": 156149,
+      "bytes": 156953,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:07.228954+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:43.787810+00:00",
       "category": "GP",
       "institution": "Insight Partners",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.insightpartners.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.insightpartners.com": {
       "sha256": "98ed99d6669c201739a31421474ad1788109774a54a376af0db4e232cc5ee85e",
@@ -284,11 +489,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:08.137443+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:44.100590+00:00",
       "category": "GP",
       "institution": "Insight Partners",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.insightpartners.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.adventinternational.com/contact/": {
       "sha256": "8ddc9ce8e12c656f5ade9a4774e25e5d3e072f7f739dc5f68dacc74ce556594c",
@@ -296,11 +511,13 @@
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.adventinternational.com/contact-us/",
       "bytes": 173019,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:09.549531+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:44.791301+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Advent International",
@@ -312,31 +529,34 @@
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.adventinternational.com",
       "bytes": 216504,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:10.432191+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:45.149553+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Advent International",
       "source_field": "Homepage"
     },
     "https://ir.apollo.com/_assets/_4d78ea0278c7eff425a87b0d289155f8/apollo/news/2026-11-03_Apollo_Reports_Third_Quarter_2026_658.pdf#page=12": {
-      "sha256": "547585e8878bc60a101a076ac3df6c86fa15053444889deb7d7c072d68068138",
+      "sha256": "9dff593e5aad7b07a9fea1f28b208db6eace3f018de8f56bb5dafc72c2d169fd",
       "status": 200,
       "content_type": "application/pdf",
       "final_url": "https://ir.apollo.com/_assets/_4d78ea0278c7eff425a87b0d289155f8/apollo/news/2026-11-03_Apollo_Reports_Third_Quarter_2026_658.pdf#page=12",
       "bytes": 568692,
+      "document_type": "pdf",
       "attempts": 1,
-      "extraction_status": "raw_binary",
-      "fingerprint_basis": "raw_response_body",
+      "extraction_status": "pdf_text_extracted",
+      "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
-      "last_checked_at": "2026-12-22T01:51:11.368508+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:45.891402+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "linked_documents": []
     },
     "https://www.apollo.com/contact": {
       "sha256": "ce75ba223090d5d0b9bb6cc8ef0e9255cec7f1c1dfcca2762e82c69ddb5dd9fb",
@@ -348,35 +568,96 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:12.375928+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:46.613283+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6": {
       "category": "GP",
       "institution": "Ares Management",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:13.600544+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "last_checked_at": "2026-12-24T07:25:47.381122+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.ir.ares.com/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.aresmgmt.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "page_extraction",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.ir.ares.com/",
+          "error_type": "html_extraction_empty",
+          "error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required"
+        },
+        {
+          "url": "https://www.aresmgmt.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
     },
     "https://www.aresmgmt.com/contact-us": {
       "category": "GP",
       "institution": "Ares Management",
       "source_field": "Public Contact / IR Page",
-      "last_checked_at": "2026-12-22T01:51:14.475115+00:00",
+      "last_checked_at": "2026-12-22T04:47:15.210284+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.aresmgmt.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.brookfield.com/contact": {
       "category": "GP",
       "institution": "Brookfield Asset Management",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:15.405410+00:00",
+      "last_checked_at": "2026-12-22T04:47:16.799049+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.brookfield.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.brookfield.com": {
       "sha256": "f3e93014e2c16236dcf710ed695b11868559628b887fa954e7ddf390d7b4cc49",
@@ -388,56 +669,98 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:16.292706+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:25:56.904002+00:00",
       "category": "GP",
       "institution": "Brookfield Asset Management",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://ir.carlyle.com/news-releases/news-release-details/carlyle-reports-third-quarter-2026-financial-results": {
       "category": "GP",
       "institution": "The Carlyle Group",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:17.281493+00:00",
+      "last_checked_at": "2026-12-22T04:47:18.703078+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.carlyle.com/contact-us",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.carlyle.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.carlyle.com/contact-us": {
       "category": "GP",
       "institution": "The Carlyle Group",
       "source_field": "Public Contact / IR Page",
-      "last_checked_at": "2026-12-22T01:51:18.174272+00:00",
+      "last_checked_at": "2026-12-22T04:47:19.597030+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://ir.carlyle.com/news-releases/news-release-details/carlyle-reports-third-quarter-2026-financial-results",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.carlyle.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.baincapital.com/contact": {
-      "sha256": "d6f71dc415e9a013b66985d1cf55df18a855494334ec083942505e68fd19a40d",
+      "sha256": "d516fc57dc405d039cb7adf79fd5c414386abb314ebcb815d660d37ac08ef534",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.baincapital.com/contact",
-      "bytes": 76932,
+      "bytes": 76931,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:19.113086+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:58.199388+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "source_field": "Latest GP Report URL"
     },
     "https://www.baincapital.com": {
-      "sha256": "119982f946a15e2b536e8b8013d927a555ab01ec8d894bd80e5891608d6c5937",
+      "sha256": "609ce42ddc8f0f2fbe28252d82e09d60b11cbf6dece768024ca58c13e7b11e21",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.baincapital.com",
       "bytes": 202790,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:20.057791+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:58.600444+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "source_field": "Homepage"
@@ -446,46 +769,95 @@
       "category": "GP",
       "institution": "Warburg Pincus",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:20.927081+00:00",
+      "last_checked_at": "2026-12-22T04:47:22.569694+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://warburgpincus.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://warburgpincus.com": {
       "category": "GP",
       "institution": "Warburg Pincus",
       "source_field": "Homepage",
-      "last_checked_at": "2026-12-22T01:51:21.783496+00:00",
+      "last_checked_at": "2026-12-22T04:47:23.471230+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://warburgpincus.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.generalatlantic.com/contact/": {
-      "sha256": "5b47dc4af8802fc04e38fe74ee532f0c389fd0dfa334c4da698cfaf06d5942d2",
+      "sha256": "d2a7848b0cdd3a08448428d675f94c033c2af7afa11d7c429c08ea1b48d3198e",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.generalatlantic.com/contact/",
-      "bytes": 205558,
+      "bytes": 206510,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:22.730544+00:00",
+      "linked_documents": [
+        {
+          "url": "https://www.generalatlantic.com/wp-content/uploads/2026/05/SFDR-Periodic-disclosure-and-PAI-Statement_GABNZ__2024_1606_Final.pdf",
+          "final_url": "https://www.generalatlantic.com/wp-content/uploads/2026/05/SFDR-Periodic-disclosure-and-PAI-Statement_GABNZ__2024_1606_Final.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 717235
+        },
+        {
+          "url": "https://www.generalatlantic.com/wp-content/uploads/2026/04/GASC-Form-ADV-Part-3-2026-Update-interactive-version-1.pdf",
+          "final_url": "https://www.generalatlantic.com/wp-content/uploads/2026/04/GASC-Form-ADV-Part-3-2026-Update-interactive-version-1.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 603770
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:00.473167+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "General Atlantic",
       "source_field": "Latest GP Report URL"
     },
     "https://www.generalatlantic.com": {
-      "sha256": "32447f2a2ed2cfafce666d5d1fd586ecf0cbd08eaad3e3225c8128fed4deab2b",
+      "sha256": "771c6de2d2039fdcc902416e667e7bd1919b9694bcd8b6ab1f14677ad039bffc",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.generalatlantic.com",
-      "bytes": 231513,
+      "bytes": 231696,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:23.610789+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.generalatlantic.com/wp-content/uploads/2026/05/SFDR-Periodic-disclosure-and-PAI-Statement_GABNZ__2024_1606_Final.pdf",
+          "final_url": "https://www.generalatlantic.com/wp-content/uploads/2026/05/SFDR-Periodic-disclosure-and-PAI-Statement_GABNZ__2024_1606_Final.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 717235
+        },
+        {
+          "url": "https://www.generalatlantic.com/wp-content/uploads/2026/04/GASC-Form-ADV-Part-3-2026-Update-interactive-version-1.pdf",
+          "final_url": "https://www.generalatlantic.com/wp-content/uploads/2026/04/GASC-Form-ADV-Part-3-2026-Update-interactive-version-1.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 603770
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:01.474002+00:00",
       "category": "GP",
       "institution": "General Atlantic",
       "source_field": "Homepage"
@@ -494,21 +866,33 @@
       "category": "GP",
       "institution": "Silver Lake",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:25.503020+00:00",
+      "last_checked_at": "2026-12-22T04:47:27.316615+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.silverlake.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.silverlake.com": {
-      "sha256": "84ade60cd7d1100cd3c9b80b9459ba1a7454dac18d08ac8a1e242708ac431c4f",
+      "sha256": "0bcb786cbab98770565c3a2baa61e61f3051baff53e4037b9f09e189cf8dbf79",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.silverlake.com",
-      "bytes": 124305,
+      "bytes": 124825,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:26.383109+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:26:02.213738+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Silver Lake",
@@ -524,11 +908,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:27.310055+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:02.648204+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.vistaequitypartners.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.vistaequitypartners.com": {
       "sha256": "d36667b7962cb4180c1412a9d32bb67faeb6a9881beddaac2e32a126d9099131",
@@ -540,19 +934,39 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:51:28.187549+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:03.050313+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.vistaequitypartners.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.partnersgroup.com/en/contact": {
       "category": "GP",
       "institution": "Partners Group",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:29.309401+00:00",
+      "last_checked_at": "2026-12-22T04:47:31.920171+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.partnersgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.partnersgroup.com": {
       "sha256": "9b92e975240c412a7e608fcbd9ed4f4a1721af1c1e00ee8f91cc20050b8dae4c",
@@ -564,32 +978,66 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:30.449162+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:04.337867+00:00",
       "category": "GP",
       "institution": "Partners Group",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.partnersgroup.com/shareholders",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.ardian.com/contact": {
       "category": "GP",
       "institution": "Ardian",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:31.983452+00:00",
+      "last_checked_at": "2026-12-22T04:47:35.245992+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ardian.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.ardian.com": {
-      "sha256": "2c033ad9fd7d645e89568f04d11f84e525887a26dc4dd07ff4213e436d356bf6",
+      "sha256": "8bb412a1515dbe11e2a8a3936984157ab9c075b5e203809e22353f51b66a676e",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.ardian.com",
       "bytes": 65546,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:51:33.561633+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.ardian.com/sites/default/files/2025-12/Ardian-Tax-Strategy-December-2025.pdf",
+          "final_url": "https://www.ardian.com/sites/default/files/2025-12/Ardian-Tax-Strategy-December-2025.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 122810
+        },
+        {
+          "url": "https://www.ardian.com/sites/default/files/2026-07/MSA_Statement_Ardian_UK_2025.pdf",
+          "final_url": "https://www.ardian.com/sites/default/files/2026-07/MSA_Statement_Ardian_UK_2025.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 185041
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:13.787477+00:00",
       "category": "GP",
       "institution": "Ardian",
       "source_field": "Homepage"
@@ -598,17 +1046,37 @@
       "category": "GP",
       "institution": "Neuberger Berman Private Markets",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:51:48.597524+00:00",
+      "last_checked_at": "2026-12-22T04:47:52.379141+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_error_type": "http_429_rate_limited"
+      "last_error_type": "http_429_rate_limited",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nb.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.nb.com": {
       "category": "GP",
       "institution": "Neuberger Berman Private Markets",
       "source_field": "Homepage",
-      "last_checked_at": "2026-12-22T01:52:03.607402+00:00",
+      "last_checked_at": "2026-12-22T04:48:07.711056+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_error_type": "http_429_rate_limited"
+      "last_error_type": "http_429_rate_limited",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.nb.com/contact-us",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access"
     },
     "https://ir.blueowl.com/overview/default.aspx": {
       "sha256": "05b6bffe0abf02c54956e03f37395622511ce5275f251ccdd9372ef0e9817a35",
@@ -620,11 +1088,26 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:04.663049+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:21.654742+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.blueowl.com/contact",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blueowl.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.blueowl.com/contact": {
       "sha256": "68e45769bb89d33f86b6f773fd32fc6393611900f51b6347675592e4406acc09",
@@ -636,27 +1119,62 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:05.564069+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:22.061632+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "document_type": "html",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://ir.blueowl.com/overview/default.aspx",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blueowl.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://clearlake.com/contact/": {
       "category": "GP",
       "institution": "Clearlake Capital",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:06.447240+00:00",
+      "last_checked_at": "2026-12-22T04:48:10.765115+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://clearlake.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://clearlake.com": {
       "category": "GP",
       "institution": "Clearlake Capital",
       "source_field": "Homepage",
-      "last_checked_at": "2026-12-22T01:52:07.320037+00:00",
+      "last_checked_at": "2026-12-22T04:48:11.612187+00:00",
       "last_error": "HTTP Error 403: Forbidden",
-      "last_error_type": "http_403_forbidden"
+      "last_error_type": "http_403_forbidden",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://clearlake.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.audaxgroup.com/contact/": {
       "sha256": "f35e574f485fa4829381d98fef3b23457daa0b525115acb4ae0b34ae8cfb4a11",
@@ -668,11 +1186,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:08.869119+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:23.719904+00:00",
       "category": "GP",
       "institution": "Audax Group",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.audaxgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.audaxgroup.com": {
       "sha256": "247f7752635905a213470f73a6818d8d5f16e65dfd70e862f753e4ef6eb087fe",
@@ -684,11 +1212,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:10.058457+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:24.243996+00:00",
       "category": "GP",
       "institution": "Audax Group",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.audaxgroup.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://hig.com/contact/": {
       "sha256": "558c529949540c08f8c7566b78c83975308628b1af2f4795435a141ebe7b2272",
@@ -700,24 +1238,35 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:11.077451+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:24.656408+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://hig.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://hig.com": {
-      "sha256": "f55633a8a017ba6829338efc02f99ddf54d205e030a3ed803215921b3729bf7c",
+      "sha256": "533dde43f99bc5cbfa15d7ae9767a92eae1d2db77f33503a7a0443f631da4449",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://hig.com",
-      "bytes": 111751,
+      "bytes": 111722,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:12.378843+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:26:25.179702+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
       "source_field": "Homepage"
@@ -732,11 +1281,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:13.255169+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:25.638943+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.gencap.com",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.gencap.com": {
       "sha256": "91eef358fd91c311d50a463a63ce5d25f429c4af21a450d783abcb602868788d",
@@ -748,11 +1307,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:14.109934+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:26.051808+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.gencap.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.newmountaincapital.com/contact/": {
       "sha256": "2cbbf9b8dceeafa1901dbb5d3e31e51b8424eb2e48063677270ff7584ddff22e",
@@ -764,24 +1333,48 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:15.236123+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:26.455594+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.newmountaincapital.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.newmountaincapital.com": {
-      "sha256": "2cb4074319bcd8276b94950bebc26b7af81986d0097af54802fec34d7138d803",
+      "sha256": "462edf91cf6997eb5a1225ff20fae4e50e25b6f02ff0977344df3de0a7b5e822",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.newmountaincapital.com",
       "bytes": 364207,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:16.158446+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.newmountaincapital.com/wp-content/uploads/2021/07/Creditflux-Credit-Rendezvous.pdf",
+          "final_url": "https://www.newmountaincapital.com/wp-content/uploads/2021/07/Creditflux-Credit-Rendezvous.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 114553
+        },
+        {
+          "url": "https://www.newmountaincapital.com/wp-content/uploads/2021/12/Claims_Co_Press_Release_vF-12.19.2021-1.pdf",
+          "final_url": "https://www.newmountaincapital.com/wp-content/uploads/2021/12/Claims_Co_Press_Release_vF-12.19.2021-1.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 153159
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:27.167405+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
       "source_field": "Homepage"
@@ -790,21 +1383,31 @@
       "category": "GP",
       "institution": "Platinum Equity",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:17.403282+00:00",
+      "last_checked_at": "2026-12-22T04:48:20.939631+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.platinumequity.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.platinumequity.com": {
       "sha256": "438f766f8fabfe548ae50ead6ec0bcd549776db6413d0f9c67afb471d8669d6b",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.platinumequity.com",
-      "bytes": 195674,
+      "bytes": 195673,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:18.240860+00:00",
+      "last_checked_at": "2026-12-22T04:48:21.804084+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Platinum Equity",
@@ -814,25 +1417,55 @@
       "category": "GP",
       "institution": "GTCR",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:19.127977+00:00",
+      "last_checked_at": "2026-12-22T04:48:22.784235+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
-      "last_error_type": "http_307_redirect"
+      "last_error_type": "http_307_redirect",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.gtcr.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.gtcr.com": {
       "category": "GP",
       "institution": "GTCR",
       "source_field": "Homepage",
-      "last_checked_at": "2026-12-22T01:52:19.987723+00:00",
+      "last_checked_at": "2026-12-22T04:48:23.740208+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
-      "last_error_type": "http_307_redirect"
+      "last_error_type": "http_307_redirect",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.gtcr.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.ta.com/contact": {
       "category": "GP",
       "institution": "TA Associates",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:20.890291+00:00",
+      "last_checked_at": "2026-12-22T04:48:24.843294+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ta.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.ta.com": {
       "sha256": "1fc8df0a6bcf7517a5d175ad5327037a8edc37fa9bfff62ecedfe591ca68d7a9",
@@ -844,7 +1477,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:21.737846+00:00",
+      "last_checked_at": "2026-12-22T04:48:25.787682+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "TA Associates",
@@ -860,11 +1493,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:23.978977+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:33.770662+00:00",
       "category": "GP",
       "institution": "PAG",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.pag.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.pag.com": {
       "sha256": "b5d761297b2285c66c41d3b5c40e531c3e04d7ce1a469aeae2556db9abd4c5b6",
@@ -876,11 +1519,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:25.978403+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:35.242159+00:00",
       "category": "GP",
       "institution": "PAG",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.pag.com/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.mbkpartnerslp.com/contact": {
       "sha256": "37e512546327a50f4398aaea2e8c57f8bb1867e4e1dd324d14eb951b5518ca09",
@@ -892,35 +1545,65 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:30.628951+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:38.914809+00:00",
       "category": "GP",
       "institution": "MBK Partners",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.mbkpartnerslp.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.mbkpartnerslp.com": {
       "sha256": "5d910ea5e19c1707fcdb25413b91fca5f4d3e07398753a2e41b8caeebaf32229",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.mbkpartners.com/",
-      "bytes": 64623,
+      "bytes": 64624,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:33.996588+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:41.604366+00:00",
       "category": "GP",
       "institution": "MBK Partners",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.mbkpartnerslp.com/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.hillhousecap.com/contact": {
       "category": "GP",
       "institution": "Hillhouse Investment",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:36.503243+00:00",
+      "last_checked_at": "2026-12-22T04:48:40.773503+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hillhousecap.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.hillhousecap.com": {
       "sha256": "3cd50f184caa091b2b23d76190ce61fe005735fafb9f07c8dea9277f98c4f8b7",
@@ -932,31 +1615,51 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:39.016273+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:46.181476+00:00",
       "category": "GP",
       "institution": "Hillhouse Investment",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.hillhouseinvestment.com/news/",
+          "source_role": "official_source"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.eqtgroup.com/contact": {
       "category": "GP",
       "institution": "Baring Private Equity Asia / EQT Asia",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:40.140122+00:00",
+      "last_checked_at": "2026-12-22T04:48:44.465071+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.eqtgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.eqtgroup.com": {
       "sha256": "2fa05975eaceb35528d8555df6222b93655dc943592cf01fbb1c1e42f15321ea",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://eqtgroup.com/",
-      "bytes": 516995,
+      "bytes": 517216,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:41.598753+00:00",
+      "last_checked_at": "2026-12-22T04:48:46.247852+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Baring Private Equity Asia / EQT Asia",
@@ -972,11 +1675,21 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:42.523289+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:47.310767+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.quadrantpe.com.au",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.quadrantpe.com.au": {
       "sha256": "20f7136d9236d394c639816b14a2cf245bff36c7f649fdab1e7b892423f8f59d",
@@ -988,40 +1701,78 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:43.394310+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:47.674476+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "document_type": "html",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.quadrantpe.com.au/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.pep.com.au/contact": {
-      "sha256": "de71514bea4813b56757da99720b723432a9f77fe66a6bc419fd4f55d2f77592",
+      "sha256": "53b158da9c4953920f08e5ba02c0d1e242a8a3af3b054361e6834cdd64d901fe",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.pep.com.au/contact/",
       "bytes": 66489,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:45.983074+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.pep.com.au/wp-content/uploads/2025/10/ESG-Report-June-2025.pdf",
+          "status": "failed",
+          "error_type": "response_too_large",
+          "error": "Source response exceeds size limit"
+        },
+        {
+          "url": "https://www.pep.com.au/wp-content/uploads/2026/08/ESG-Report_June-2026.pdf",
+          "final_url": "https://www.pep.com.au/wp-content/uploads/2026/08/ESG-Report_June-2026.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 6714235
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:50.966742+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "source_field": "Latest GP Report URL"
     },
     "https://www.pep.com.au": {
-      "sha256": "084caaec655a01004341135f44d7e461ceb76960f43154913ed61f5710bc84ad",
+      "sha256": "45461e2658e901ee9ce004404e8cee3958eb9124e35e3ce28a45b8f3ce77b19c",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.pep.com.au",
       "bytes": 91323,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:47.724549+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.pep.com.au/wp-content/uploads/2025/10/ESG-Report-June-2025.pdf",
+          "status": "failed",
+          "error_type": "response_too_large",
+          "error": "Source response exceeds size limit"
+        },
+        {
+          "url": "https://www.pep.com.au/wp-content/uploads/2026/08/ESG-Report_June-2026.pdf",
+          "final_url": "https://www.pep.com.au/wp-content/uploads/2026/08/ESG-Report_June-2026.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 6714235
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:52.187049+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "source_field": "Homepage"
@@ -1030,38 +1781,57 @@
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:48.734120+00:00",
+      "last_checked_at": "2026-12-22T04:48:52.744895+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.macquarie.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.macquarie.com": {
-      "sha256": "83d326dd15ecd967105aa1f4c5fe404796f50b1ae82cca37cf2ba473ff8ecb2e",
+      "sha256": "e9cda1564ffb1c6579613fd0c994cddd19db114b6601608dcf780c13485b2481",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.macquarie.com/us/en.html",
-      "bytes": 13437,
+      "bytes": 13422,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:52:49.623932+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:26:52.945488+00:00",
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "source_field": "Homepage"
     },
     "https://www.ifminvestors.com/contact/": {
-      "sha256": "76df1febd3d6b8114f37630f24e07d72cbc64d9d5ec02ac1a497381af2ba2444",
+      "sha256": "723e149757db18e6b1440deb933b37c0346d232132260d05d869243691153f53",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.ifminvestors.com/about-us/our-offices/contact-us/",
       "bytes": 155804,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:51.213415+00:00",
-      "last_error": null,
+      "linked_documents": [
+        {
+          "url": "https://www.ifminvestors.com/siteassets/shared-media/privacy-notices/non-public-facing-url/ifm-group-contact-us-privacy-notice.pdf",
+          "final_url": "https://www.ifminvestors.com/siteassets/shared-media/privacy-notices/non-public-facing-url/ifm-group-contact-us-privacy-notice.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 95645
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:53.993845+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Latest GP Report URL"
@@ -1072,12 +1842,13 @@
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.ifminvestors.com",
       "bytes": 156680,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:52.416173+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:26:54.565797+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Homepage"
@@ -1087,40 +1858,70 @@
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.qic.com/contact",
-      "bytes": 103160,
+      "bytes": 103009,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:54.733694+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:56.058487+00:00",
       "category": "GP",
       "institution": "QIC",
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.qic.com",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.qic.com": {
       "sha256": "36eee2b785a12216638a62d7076da9816fe0ab40c85a29e80c8752ca466788c5",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.qic.com",
-      "bytes": 90599,
+      "bytes": 90598,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:52:56.189080+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:26:57.496969+00:00",
       "category": "GP",
       "institution": "QIC",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.qic.com/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.adamantem.com.au/contact": {
       "category": "GP",
       "institution": "Adamantem Capital",
       "source_field": "Latest GP Report URL",
-      "last_checked_at": "2026-12-22T01:52:58.864018+00:00",
+      "last_checked_at": "2026-12-22T04:49:02.282361+00:00",
       "last_error": "HTTP Error 404: Not Found",
-      "last_error_type": "http_404_not_found"
+      "last_error_type": "http_404_not_found",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.adamantem.com.au",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access"
     },
     "https://www.adamantem.com.au": {
       "sha256": "b0744ac589779097b078d4996cd55369da96dcc118c3814e0581e76766198cda",
@@ -1132,24 +1933,35 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:01.552044+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:27:04.973534+00:00",
       "category": "GP",
       "institution": "Adamantem Capital",
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://adamantem.com.au/insights/",
+          "source_role": "official_source"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656": {
-      "sha256": "c09302de045959194e525967de375dc77bebcbe4cf14accff6257344c2ee6835",
+      "sha256": "b35f01645268a05acec2fed2b7d2837d89b3ba6102bd790e0aca737878d887a4",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656",
-      "bytes": 86527,
+      "bytes": 86550,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:03.754303+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:27:07.507461+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
       "source_field": "Latest LP Report URL"
@@ -1164,11 +1976,26 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:06.091579+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:27:09.051498+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
-      "source_field": "Source / Contact Page"
+      "source_field": "Source / Contact Page",
+      "document_type": "html",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://fund.nps.or.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.kic.kr/annual-report/2025/en/": {
       "sha256": "6576d19bca3f206ca72beb4becbff7423a45a92edf6951722ae0c078efeb069c",
@@ -1180,11 +2007,45 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:08.626390+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:27:57.629385+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.kic.kr/en/investment/portfolio/management-status",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kic.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": [
+        {
+          "url": "https://www.kic.kr/annual-report/2025/en/pdf/KIC_2023_en.pdf",
+          "status": "failed",
+          "error_type": "response_too_large",
+          "error": "Source response exceeds size limit"
+        },
+        {
+          "url": "https://www.kic.kr/annual-report/2025/en/pdf/KIC_2024_en.pdf",
+          "status": "failed",
+          "error_type": "response_too_large",
+          "error": "Source response exceeds size limit"
+        },
+        {
+          "url": "https://www.kic.kr/annual-report/2025/en/pdf/KIC_2025_en.pdf",
+          "status": "failed",
+          "error_type": "response_too_large",
+          "error": "Source response exceeds size limit"
+        }
+      ]
     },
     "https://www.kic.kr/en/investment/portfolio/management-status": {
       "sha256": "6a88f8fb9d67851ffe281d49e3e8fadfb26bf3d5823e258ac609961caffa1f7c",
@@ -1196,24 +2057,40 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:10.993406+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:27:59.580616+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
-      "source_field": "Source"
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kic.kr/annual-report/2025/en/",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kic.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
     },
     "https://www.ktcu.or.kr": {
-      "sha256": "f0301419029762ea87b2a9979cf537dbd401a63cc9e77971becefa31d525dc93",
+      "sha256": "c1eaa2bf8f1df099157d373f3e42aa7de8033b1e472de1d60e9ef4edefa35592",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.ktcu.or.kr/index",
-      "bytes": 163943,
+      "bytes": 165680,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:14.822911+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:28:02.591324+00:00",
       "category": "LP",
       "institution": "The-K Teachers' Credit Union (KTCU)",
       "source_field": "Latest LP Report URL"
@@ -1223,32 +2100,37 @@
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://www.poba.or.kr",
-      "bytes": 17967,
+      "bytes": 17963,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:16.795772+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:03.977351+00:00",
       "category": "LP",
       "institution": "Public Officials Benefit Association (POBA)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.mmaa.or.kr": {
       "sha256": "608bd989430cb4d8b5cca65cd7717618d35771ffc4b1a10e9404f58944d03a0f",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.mmaa.or.kr",
-      "bytes": 22823,
+      "bytes": 22763,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:53:19.485460+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:05.975073+00:00",
       "category": "LP",
       "institution": "Military Mutual Aid Association (MMAA)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.sema.or.kr": {
       "sha256": "076b63adde2c32c4ffed825f42e2c33d23398b57a804d89d52e1bc6da1d8adde",
@@ -1260,11 +2142,12 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:53:21.479534+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:07.361396+00:00",
       "category": "LP",
       "institution": "Korea Scientists & Engineers Mutual Aid Association (SEMA)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.pmaa.or.kr": {
       "sha256": "7d876d7a4da7226bfa6f9c7d845d646f4b3a2295141db7994345b0e05b7c5933",
@@ -1276,12 +2159,15 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:55:42.935623+00:00",
-      "last_error": "<urlopen error timed out>",
+      "last_checked_at": "2026-12-24T07:28:08.808162+00:00",
       "category": "LP",
       "institution": "Korea Police Mutual Aid Association",
-      "source_field": "Latest LP Report URL",
-      "last_error_type": "network_timeout"
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.cw.or.kr": {
       "sha256": "de4d10c288903e72c10a22861496c989b9f8fb78036c07a772cd082ae6b66099",
@@ -1293,19 +2179,31 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:55:47.268533+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:11.866468+00:00",
       "category": "LP",
       "institution": "Construction Workers Mutual Aid Association",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.fma.or.kr": {
       "category": "LP",
       "institution": "Firefighters Mutual Aid Association",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T01:56:03.138232+00:00",
+      "source_field": "Source",
+      "last_checked_at": "2026-12-24T07:28:14.485701+00:00",
       "last_error": "<urlopen error [Errno -2] Name or service not known>",
-      "last_error_type": "network_url_error"
+      "last_error_type": "network_url_error",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.lofa.or.kr": {
       "sha256": "e9925412fc0f6f203ead89b180996c48cc0c2917928bbcfe4125be96c091940c",
@@ -1317,11 +2215,15 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:56:14.154626+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:19.812853+00:00",
       "category": "LP",
       "institution": "Korea Local Finance Association",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.tp.or.kr": {
       "sha256": "0cb5d5f9f0a9215990c12866eed75b3e04d985ee351eee0e634c2f9e9728624f",
@@ -1333,11 +2235,12 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:56:16.830038+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:21.371779+00:00",
       "category": "LP",
       "institution": "Teachers' Pension (TP)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.geps.or.kr": {
       "sha256": "65a49e26d93be81fa1b6a6f55e81fda4031691702e9db0176c89a6a855b806ed",
@@ -1349,11 +2252,15 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:56:20.002770+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:23.590832+00:00",
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.samsunglife.com": {
       "sha256": "d1b5c63cba6a4d1a1c33bc9de51adfb73378358117af70ca03c5c7e6b66bc1ea",
@@ -1365,11 +2272,12 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:56:23.169132+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:28:25.453114+00:00",
       "category": "LP",
       "institution": "Samsung Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.kyobo.com": {
       "sha256": "991632fc524998037cc6c926f0087e32e21eef1819907cd6f1e61ecf96092a60",
@@ -1381,19 +2289,42 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:56:25.772175+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-22T07:00:57.514490+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
       "category": "LP",
       "institution": "Kyobo Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "error_group": "access",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.hanwhalife.com": {
       "category": "LP",
       "institution": "Hanwha Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T01:58:44.324200+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-22T07:02:23.517643+00:00",
       "last_error": "The read operation timed out",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://life.miraeasset.com": {
       "sha256": "1968be9d825ffbf684e51f995a36e470979fa9e05f086056710ffa990b3c3bc2",
@@ -1405,51 +2336,98 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T01:58:46.030197+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:29:59.522691+00:00",
       "category": "LP",
       "institution": "Mirae Asset Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.samsungfire.com": {
       "sha256": "e3696d3b00e3c5b8977ed22ee65cf456736169746b4fca4b44f0674297f3c0bf",
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.samsungfire.com",
-      "bytes": 34530,
+      "bytes": 35681,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T01:58:48.502424+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:30:00.815844+00:00",
       "category": "LP",
       "institution": "Samsung Fire & Marine Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.idbins.com": {
       "category": "LP",
       "institution": "DB Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T01:58:50.345079+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:30:03.173170+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.idbins.com/pc/bizxpress/contentTemplet/pb/mp/rg/list.jsp",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "page_extraction",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.hi.co.kr": {
       "category": "LP",
       "institution": "Hyundai Marine & Fire Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T01:58:55.438341+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:30:12.481190+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "page_extraction",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.kbinsure.co.kr": {
       "category": "LP",
       "institution": "KB Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:01:12.888385+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-22T07:03:59.278366+00:00",
       "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kbinsure.co.kr/CG801010002.ec",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.meritzfire.com": {
       "sha256": "76a82145fcad0e06295644c200ad982d385a3c60564f3a50895932f6361b6a14",
@@ -1461,35 +2439,78 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:01:14.732671+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:32:22.845608+00:00",
       "category": "LP",
       "institution": "Meritz Fire & Marine Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.nhlife.co.kr": {
       "category": "LP",
       "institution": "NH NongHyup Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:03:33.355523+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:33:50.040768+00:00",
       "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.nhlife.co.kr/ho/on/HOON0001M00.nhl",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.koreapost.go.kr": {
       "category": "LP",
       "institution": "Korea Post",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:03:35.712835+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:33:53.093722+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.koreapost.go.kr/eng/subIndex/4388.do",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "page_extraction",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.kfcc.co.kr": {
       "category": "LP",
       "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:03:37.747100+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:33:56.007734+00:00",
       "last_error": "HTTP Error 400: Bad Request",
-      "last_error_type": "http_400_client_error"
+      "last_error_type": "http_400_client_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kfcc.co.kr/corporateDisclosure/corporateDisclosureList.do",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.nonghyup.com": {
       "sha256": "a0da2636aab16d8fe67edfd160f639db75aae36647492cb8b5e6be126b3e885e",
@@ -1501,11 +2522,12 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:03:40.361196+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:33:57.442799+00:00",
       "category": "LP",
       "institution": "National Agricultural Cooperative Federation / NH Financial Group",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.kdb.co.kr": {
       "sha256": "eb6a89fb80bb7d93d57bd74d1777fd2c2cd25fbce3a12a44423d8a08748dfe7f",
@@ -1517,19 +2539,37 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:03:42.620937+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:33:59.535150+00:00",
       "category": "LP",
       "institution": "Korea Development Bank",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.koreaexim.go.kr": {
       "category": "LP",
       "institution": "Export-Import Bank of Korea",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:04:05.044530+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:34:06.319086+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
-      "last_error_type": "ssl_error"
+      "last_error_type": "ssl_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0223",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.ksure.or.kr": {
       "sha256": "2cbafe36d67a944ab0517bc5f220483406b533545a95adfdcc6494e42b28b0f9",
@@ -1541,11 +2581,15 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:04:10.922443+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:34:10.778537+00:00",
       "category": "LP",
       "institution": "Korea Trade Insurance Corporation",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.comwel.or.kr": {
       "sha256": "21946ab5cd8796e6520038467ab7374188726b0d995b68f9accd8c39b23947bd",
@@ -1557,24 +2601,40 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:04:13.226184+00:00",
+      "last_checked_at": "2026-12-24T07:34:14.680824+00:00",
       "last_error": "HTTP Error 400: Bad Request",
       "category": "LP",
       "institution": "Korea Workers' Compensation & Welfare Service",
-      "source_field": "Latest LP Report URL",
-      "last_error_type": "http_400_client_error"
+      "source_field": "Homepage",
+      "last_error_type": "http_400_client_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.8899.or.kr": {
-      "sha256": "4500f33368f8b717d46e36d4a43e25d76d03734376f25eaeb109a9a89bcaaa3c",
+      "sha256": "efe64d5e5b2f6fc64d6ac6a11483003dd0cba0b1c4010957261b2a668736acfb",
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://www.8899.or.kr",
-      "bytes": 523101,
+      "bytes": 524654,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:04:16.455474+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:34:16.841977+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
@@ -1590,19 +2650,28 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:04:18.648016+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:34:18.076350+00:00",
       "category": "LP",
       "institution": "Korea Federation of Fisheries Cooperatives",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.nfcf.or.kr": {
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:04:23.560193+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "source_field": "Source",
+      "last_checked_at": "2026-12-24T07:34:21.982208+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [],
+      "error_group": "page_extraction",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.sgic.co.kr": {
       "sha256": "898300beadca01269d063cdf900c7f78be61a493c93784113ecf0ce455c74b85",
@@ -1614,64 +2683,85 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:04:26.297800+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:34:23.691776+00:00",
       "category": "LP",
       "institution": "SGI Seoul Guarantee Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.kdic.or.kr": {
-      "sha256": "57080545295835f0457dae4d1ccff227b0b4fdd18dd6f2303ef82ddab5c29ab7",
+      "sha256": "ee4277d4e6b0c0ceb7923d220b2850cd8298317f9ab854cee25ff76a7586dec5",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.kdic.or.kr/sp/main.do",
-      "bytes": 533278,
+      "bytes": 535259,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:04:31.267098+00:00",
-      "last_error": null,
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:34:28.274115+00:00",
       "category": "LP",
       "institution": "Korea Deposit Insurance Corporation",
       "source_field": "Latest LP Report URL"
     },
     "https://www.kamco.or.kr": {
-      "sha256": "e24ac93f216aaa18314adf0b8755091df6e9e0af4c366f335a08c6509206dc8a",
+      "sha256": "fe2c041f73b2b0f1619334b1ad0bc0dba8388b30cc4cdba0e76c5e432851b02e",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.kamco.or.kr/main.do",
-      "bytes": 269393,
+      "bytes": 269362,
+      "document_type": "html",
       "attempts": 1,
-      "extraction_status": "success",
-      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:06:49.426323+00:00",
-      "last_error": "<urlopen error timed out>",
+      "linked_documents": [
+        {
+          "url": "https://www.kamco.or.kr/portal/Downfiles/KSQI.pdf",
+          "final_url": "https://www.kamco.or.kr/portal/Downfiles/KSQI.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 260560
+        },
+        {
+          "url": "https://www.kamco.or.kr/wa/2026_WA_kamco.pdf",
+          "final_url": "https://www.kamco.or.kr/wa/2026_WA_kamco.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 222664
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:34:38.492515+00:00",
       "category": "LP",
       "institution": "Korea Asset Management Corporation",
-      "source_field": "Latest LP Report URL",
-      "last_error_type": "network_timeout"
+      "source_field": "Homepage"
     },
     "https://www.khnp.co.kr": {
       "category": "LP",
       "institution": "Korea Hydro & Nuclear Power",
       "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:06:52.048532+00:00",
+      "last_checked_at": "2026-12-22T04:58:00.935992+00:00",
       "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "last_error_type": "html_extraction_empty",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "error_group": "page_extraction"
     },
     "https://www.kdblife.co.kr": {
-      "sha256": "b8c21a10092af2a1f2cdc4415700a5649e9aa673c150ded80c78ba878f7a50b3",
+      "sha256": "8f2733b3b3a77e0af4654c4d6b439d467748cc6c4431af4b64c76754f40ab8f9",
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.kdblife.co.kr",
-      "bytes": 21555,
+      "bytes": 21554,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:06:55.129845+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:34:46.938423+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "KDB Life Insurance",
@@ -1687,35 +2777,54 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:06:57.199683+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:34:48.167916+00:00",
       "category": "LP",
       "institution": "Heungkuk Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.shinhanlife.co.kr": {
       "sha256": "36eca5ac793fa08902db69ddf265147a3777dfe83b5bcbc34dba12a5d2a35b92",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.shinhanlife.co.kr/hp/cdha0010.do",
-      "bytes": 78439,
+      "bytes": 78472,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:07:02.389761+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:34:55.098847+00:00",
       "category": "LP",
       "institution": "Shinhan Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.hanalife.co.kr": {
       "category": "LP",
       "institution": "Hana Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:07:22.698484+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:35:04.598316+00:00",
       "last_error": "Remote end closed connection without response",
-      "last_error_type": "other_error"
+      "last_error_type": "other_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.hanalife.co.kr/home/publicAnn/listPublicAnn.do?gubun=F",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "other",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.abllife.co.kr": {
       "sha256": "eb96cfcf35eba28aa3bf009f1e4965acf7d602b22a6fff93fd30329e74ce5550",
@@ -1727,11 +2836,12 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:07:25.203937+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:35:05.954861+00:00",
       "category": "LP",
       "institution": "ABL Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.metlife.co.kr": {
       "sha256": "bca9734a275384a9e18c6ec86c34d80661c5add3344349fce3fd6c7c3377ce54",
@@ -1743,27 +2853,59 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2026-12-22T02:07:26.316512+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:35:07.436819+00:00",
       "category": "LP",
       "institution": "MetLife Korea",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "linked_documents": []
     },
     "https://www.lina.co.kr": {
       "category": "LP",
       "institution": "LINA Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:07:28.489540+00:00",
-      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
-      "last_error_type": "html_extraction_empty"
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:35:09.405749+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.linaone.com/front/pc/footer/pubAnnounce",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "page_extraction",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.myangel.co.kr": {
       "category": "LP",
       "institution": "Tongyang Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:09:53.937677+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:35:52.349079+00:00",
       "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "official_source"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": true,
+      "fallback_status": "success",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.kblife.co.kr": {
       "sha256": "e1442ccac42f8c47c202400a485b7080e322ef61fdb035cbefdcb07ec8f6aff4",
@@ -1775,19 +2917,34 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2026-12-22T02:09:55.930025+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:35:54.449328+00:00",
       "category": "LP",
       "institution": "KB Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.nhfire.co.kr": {
       "category": "LP",
       "institution": "NH NongHyup Property & Casualty Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:09:57.974042+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:35:57.782143+00:00",
       "last_error": "HTTP Error 400: Bad Request",
-      "last_error_type": "http_400_client_error"
+      "last_error_type": "http_400_client_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.nhfngroup.com/user/indexSub.do?codyMenuSeq=884094394&siteId=nhfngroup",
+          "source_role": "official_source"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.lotteins.co.kr": {
       "sha256": "33ae51319a84e257c4b59d6eee45edd60bc36b6d4507885c6f52a5bc08a5d00f",
@@ -1799,35 +2956,1701 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "euc-kr",
-      "last_checked_at": "2026-12-22T02:10:00.319147+00:00",
-      "last_error": null,
+      "last_checked_at": "2026-12-24T07:35:59.184107+00:00",
       "category": "LP",
       "institution": "Lotte Non-Life Insurance",
-      "source_field": "Latest LP Report URL"
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "linked_documents": []
     },
     "https://www.heungkukfire.co.kr": {
       "category": "LP",
       "institution": "Heungkuk Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:12:17.943082+00:00",
+      "last_checked_at": "2026-12-22T05:03:17.988568+00:00",
       "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [],
+      "error_group": "access"
     },
     "https://www.aig.co.kr": {
       "category": "LP",
       "institution": "AIG Korea",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:12:39.373324+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:38:16.869167+00:00",
       "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
-      "last_error_type": "ssl_error"
+      "last_error_type": "ssl_error",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.aig.co.kr/wo/dpwom012.html?menuId=MS709",
+          "source_role": "primary_report"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
     },
     "https://www.fubonhyundai.com": {
       "category": "LP",
       "institution": "Fubon Hyundai Life Insurance",
-      "source_field": "Latest LP Report URL",
-      "last_checked_at": "2026-12-22T02:14:55.973608+00:00",
+      "source_field": "Homepage",
+      "last_checked_at": "2026-12-24T07:38:59.568645+00:00",
       "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout"
+      "last_error_type": "network_timeout",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "official_source"
+        }
+      ],
+      "error_group": "access",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.blackstone.com/wp-content/uploads/sites/2/2026/10/Blackstone3Q26SupplementalFinancialData.pdf": {
+      "category": "GP",
+      "institution": "Blackstone",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://ir.blackstone.com/overview/default.aspx",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blackstone.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-22T06:56:07.327098+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.blackstone.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://ir.blackstone.com/overview/default.aspx": {
+      "sha256": "645f40802bb483f36d29a3d5cdc50f7602429b13da1b3235684bb99ab162140f",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://ir.blackstone.com/overview/default.aspx",
+      "bytes": 159155,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-24T07:25:36.104482+00:00",
+      "category": "GP",
+      "institution": "Blackstone",
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blackstone.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results": {
+      "sha256": "601b47762a5f817458ca0bfd0071e13d8f901c15711ed7c8e8512d6e372698aa",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results/",
+      "bytes": 18294,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:37.562331+00:00",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Latest GP Report URL"
+    },
+    "https://www.tpg.com/news/": {
+      "sha256": "2c02686988b9b5b4f685b303766bcc0a7d5eaa2d10b3bd17b6b85ca56518f0c5",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.tpg.com/news/",
+      "bytes": 17288,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:25:37.893507+00:00",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Source"
+    },
+    "https://www.ir.ares.com/": {
+      "category": "GP",
+      "institution": "Ares Management",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.aresmgmt.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "page_extraction",
+      "last_checked_at": "2026-12-22T06:56:21.885191+00:00",
+      "last_error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering.",
+      "last_error_type": "html_extraction_empty",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports": {
+      "sha256": "98753a953393eff718f2f341874045fbb51de97df6c66f266041cf2e49668c9a",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports",
+      "bytes": 314794,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
+      "charset": "UTF-8",
+      "linked_documents": [
+        {
+          "url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2022-bam-annual-report-v2.pdf",
+          "final_url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2022-bam-annual-report-v2.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 3016917
+        },
+        {
+          "url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2023-bam-annual-report-french.pdf",
+          "final_url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2023-bam-annual-report-french.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 5636988
+        },
+        {
+          "url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2024-q4-bam-ltd-10-k-english.pdf",
+          "final_url": "https://bam.brookfield.com/sites/brookfield-bam-v2/files/brookfield-bam-v2/report-fillings/annual-quarterly-reports/2024-q4-bam-ltd-10-k-english.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 2590003
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:25:56.465164+00:00",
+      "category": "GP",
+      "institution": "Brookfield Asset Management",
+      "source_field": "Latest GP Report URL"
+    },
+    "https://www.carlyle.com/media-room/news-release-archive/carlyle-reports-third-quarter-2026-financial-results": {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.carlyle.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-22T06:56:22.834135+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.carlyle.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://ir.carlyle.com/financial-information/quarterly-results": {
+      "sha256": "add3a331bb391bbee57515de164921808a124fd376fc83f2e6aaba882970f456",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://ir.carlyle.com/financial-information/quarterly-results",
+      "bytes": 163552,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-22T06:56:23.420085+00:00",
+      "last_error": null,
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Source"
+    },
+    "https://warburgpincus.com/2026/01/07/warburg-pincus-closes-on-3-0-billion-financial-services-fund/": {
+      "category": "GP",
+      "institution": "Warburg Pincus",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://warburgpincus.com/firm/funds/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://warburgpincus.com/news/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://warburgpincus.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:58.939488+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://warburgpincus.com/news/",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://warburgpincus.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://warburgpincus.com/firm/funds/": {
+      "category": "GP",
+      "institution": "Warburg Pincus",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://warburgpincus.com/2026/01/07/warburg-pincus-closes-on-3-0-billion-financial-services-fund/",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://warburgpincus.com/news/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://warburgpincus.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:59.395725+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.silverlake.com/connect/": {
+      "sha256": "7cb0240f8c792c8e3240a97b917004ddc76c08a1e523ce82689a3186f3dacbed",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.silverlake.com/connect/",
+      "bytes": 83933,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:26:01.863977+00:00",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.silverlake.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.partnersgroup.com/shareholders": {
+      "sha256": "0500cbc0d7f8c0fc22e0c40bd35d153e51babeb49b4b0293b30e8e78abafdb2b",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.partnersgroup.com/shareholders",
+      "bytes": 90853,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-24T07:26:03.742089+00:00",
+      "category": "GP",
+      "institution": "Partners Group",
+      "source_field": "Latest GP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.partnersgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.ardian.com/investors/investor-relations": {
+      "sha256": "32f01f17b57de790fb88e33546de96adcb46d242866874a372e963f5f767675e",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.ardian.com/investors/investor-relations",
+      "bytes": 150200,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
+      "charset": "utf-8",
+      "linked_documents": [
+        {
+          "url": "https://www.ardian.com/sites/default/files/2026-06/Ardian-2025-Integrated-Report.pdf",
+          "final_url": "https://www.ardian.com/sites/default/files/2026-06/Ardian-2025-Integrated-Report.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 4949532
+        },
+        {
+          "url": "https://www.ardian.com/sites/default/files/2025-12/Ardian-Tax-Strategy-December-2025.pdf",
+          "final_url": "https://www.ardian.com/sites/default/files/2025-12/Ardian-Tax-Strategy-December-2025.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 122810
+        },
+        {
+          "url": "https://www.ardian.com/sites/default/files/2026-07/MSA_Statement_Ardian_UK_2025.pdf",
+          "final_url": "https://www.ardian.com/sites/default/files/2026-07/MSA_Statement_Ardian_UK_2025.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 185041
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:10.411760+00:00",
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Source"
+    },
+    "https://www.nb.com/aligned-for-excellence": {
+      "category": "GP",
+      "institution": "Neuberger Berman Private Markets",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.nb.com/what-we-do/private-markets-and-alternatives",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nb.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:16.329203+00:00",
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_error_type": "http_429_rate_limited",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.nb.com",
+          "error_type": "http_429_rate_limited",
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.nb.com/what-we-do/private-markets-and-alternatives": {
+      "category": "GP",
+      "institution": "Neuberger Berman Private Markets",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.nb.com/aligned-for-excellence",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nb.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:21.091040+00:00",
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_error_type": "http_429_rate_limited",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://clearlake.com/news/clearlake-capital-closes-on-148-billion-to-capitalize-on-ai-driven-transformation-and-continue-sector-focused-investment-strategy/": {
+      "category": "GP",
+      "institution": "Clearlake Capital",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://clearlake.com/news/clearlake-completes-strategic-acquisition-of-pathway-capital-management/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://clearlake.com/news/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://clearlake.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:22.437236+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://clearlake.com/news/",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://clearlake.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://clearlake.com/news/clearlake-completes-strategic-acquisition-of-pathway-capital-management/": {
+      "category": "GP",
+      "institution": "Clearlake Capital",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://clearlake.com/news/clearlake-capital-closes-on-148-billion-to-capitalize-on-ai-driven-transformation-and-continue-sector-focused-investment-strategy/",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://clearlake.com/news/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://clearlake.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:22.924052+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.platinumequity.com/contact-us/": {
+      "sha256": "d6e53a9129c88315916fcaef3294b69c256fad98fad295492b761047ef72c744",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.platinumequity.com/contact-us/",
+      "bytes": 224012,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:26:27.650253+00:00",
+      "category": "GP",
+      "institution": "Platinum Equity",
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.platinumequity.com/investor-portal/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.platinumequity.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.platinumequity.com/investor-portal/": {
+      "sha256": "8a2bf19407f9ae9447518e795ac890748cf909c996fa433330270708e9e45c9d",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.platinumequity.com/investor-portal/",
+      "bytes": 161395,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:26:27.953009+00:00",
+      "category": "GP",
+      "institution": "Platinum Equity",
+      "source_field": "Public Contact / IR Page",
+      "document_type": "html",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.platinumequity.com/contact-us/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.platinumequity.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/": {
+      "category": "GP",
+      "institution": "GTCR",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.gtcr.com/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.gtcr.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:28.411986+00:00",
+      "last_error": "HTTP Error 307: Temporary Redirect",
+      "last_error_type": "http_307_redirect",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.gtcr.com",
+          "error_type": "http_307_redirect",
+          "error": "HTTP Error 307: Temporary Redirect"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.gtcr.com/": {
+      "category": "GP",
+      "institution": "GTCR",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.gtcr.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:26:28.786098+00:00",
+      "last_error": "HTTP Error 307: Temporary Redirect",
+      "last_error_type": "http_307_redirect",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.ta.com/about/": {
+      "sha256": "9897d5f98062c68abd035b1bbef2dd40e5d1d731b2e2e7bafa0237884af723ed",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.ta.com/about/",
+      "bytes": 132170,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:26:30.740507+00:00",
+      "category": "GP",
+      "institution": "TA Associates",
+      "source_field": "Source",
+      "document_type": "html",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.ta.com/global-offices/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ta.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.ta.com/global-offices/": {
+      "sha256": "d51c2e7faa7529f55229566aa40daa374f623ae3916c46d2bffc614dd62ee171",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.ta.com/global-offices/",
+      "bytes": 114280,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:26:31.137397+00:00",
+      "category": "GP",
+      "institution": "TA Associates",
+      "source_field": "Public Contact / IR Page",
+      "document_type": "html",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.ta.com/about/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ta.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.hillhouseinvestment.com/news/": {
+      "sha256": "cb13e2b0a804d5b123707dd98df41621b020c509d309fda779dd0e7324af494c",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.hillhouseinvestment.com/news/",
+      "bytes": 115553,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
+      "charset": "UTF-8",
+      "linked_documents": [
+        {
+          "url": "https://www.hillhouseinvestment.com/wp-content/uploads/news/Samty-Holdings-Press-Release-EN-vF2.pdf",
+          "final_url": "https://www.hillhouseinvestment.com/wp-content/uploads/news/Samty-Holdings-Press-Release-EN-vF2.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 364033
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:26:44.248090+00:00",
+      "category": "GP",
+      "institution": "Hillhouse Investment",
+      "source_field": "Source"
+    },
+    "https://eqtgroup.com/shareholders": {
+      "sha256": "d72ce9120478a58189e33bdfdc50c1c71b9018d594171749aa9a962c0dc3ed9c",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://eqtgroup.com/shareholders",
+      "bytes": 374732,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-24T07:26:46.853514+00:00",
+      "category": "GP",
+      "institution": "Baring Private Equity Asia / EQT Asia",
+      "source_field": "Public Contact / IR Page",
+      "document_type": "html",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.eqtgroup.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.macquarie.com/au/en/investors.html": {
+      "sha256": "0006a8371017b0412d9439f633ba87ab74f8595a81734003670e3747d5e2ed4d",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.macquarie.com/au/en/investors.html",
+      "bytes": 13698,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:26:52.539381+00:00",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Latest GP Report URL"
+    },
+    "https://adamantem.com.au/insights/": {
+      "sha256": "b2e96d2667f8a80058f29c2f2bdb0d171c3c3888cc3cf330f4e75d92026c576c",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://adamantem.com.au/insights/",
+      "bytes": 53153,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "fingerprint_basis": "normalized_html_plus_linked_pdf_text",
+      "charset": "UTF-8",
+      "linked_documents": [
+        {
+          "url": "https://adamantem.com.au/wp-content/uploads/2025/07/AdCap-Melior-Consultation-Response-to-AASB-ED-SR1_Submission.pdf",
+          "final_url": "https://adamantem.com.au/wp-content/uploads/2025/07/AdCap-Melior-Consultation-Response-to-AASB-ED-SR1_Submission.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 204177
+        },
+        {
+          "url": "https://adamantem.com.au/wp-content/uploads/2025/07/Adamantem-Melior-Consultation-Response-Submission.pdf",
+          "status": "failed",
+          "error_type": "pdf_extraction_error",
+          "error": "PDF parsing failed: cryptography>=3.1 is required for AES algorithm"
+        },
+        {
+          "url": "https://adamantem.com.au/wp-content/uploads/2025/07/Adamantem-EOF-Final-Close-Media-Release.pdf",
+          "final_url": "https://adamantem.com.au/wp-content/uploads/2025/07/Adamantem-EOF-Final-Close-Media-Release.pdf",
+          "status": "pdf_text_extracted",
+          "bytes": 113243
+        }
+      ],
+      "last_checked_at": "2026-12-24T07:27:03.002319+00:00",
+      "category": "GP",
+      "institution": "Adamantem Capital",
+      "source_field": "Source"
+    },
+    "https://pub.insure.or.kr/mngtDis/mngtDis/list.do": {
+      "sha256": "66027cd2c6aa482fcc4fec9aae60126b292f75160f8798445a1993800b2a4aa4",
+      "status": 200,
+      "content_type": "text/html",
+      "final_url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+      "bytes": 459,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:35:53.365304+00:00",
+      "category": "LP",
+      "institution": "Tongyang Life Insurance",
+      "source_field": "Source"
+    },
+    "https://www.idbins.com/pc/bizxpress/contentTemplet/pb/mp/rg/list.jsp": {
+      "sha256": "6e20c1cc9a1a2d2d998daf18c32dfd4e9b100eabf55db4e24a7e2ca205bb1a00",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.idbins.com/pc/bizxpress/contentTemplet/pb/mp/rg/list.jsp",
+      "bytes": 473253,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-24T07:30:02.144207+00:00",
+      "category": "LP",
+      "institution": "DB Insurance",
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.idbins.com",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M": {
+      "sha256": "b3a8a192073b1e2a398059f953fb54c491edb65cb51c4d9b29f6778837a95cf1",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
+      "bytes": 983384,
+      "attempts": 2,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:30:10.930456+00:00",
+      "category": "LP",
+      "institution": "Hyundai Marine & Fire Insurance",
+      "source_field": "Latest LP Report URL",
+      "document_type": "html",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hi.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "linked_documents": []
+    },
+    "https://www.kbinsure.co.kr/CG801010002.ec": {
+      "category": "LP",
+      "institution": "KB Insurance",
+      "source_field": "Source / Contact Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kbinsure.co.kr/CG801010001.ec?mdmn=0104",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kbinsure.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:32:21.866266+00:00",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.nhlife.co.kr/ho/on/HOON0001M00.nhl": {
+      "category": "LP",
+      "institution": "NH NongHyup Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nhlife.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:33:06.946723+00:00",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.koreapost.go.kr/eng/subIndex/4388.do": {
+      "sha256": "3a1cf7feca7ee21607d1c8e3bd8ebff8fa017b0537c1abe657aafbc3228d73f4",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.koreapost.go.kr/eng/subIndex/4388.do",
+      "bytes": 20294,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-24T07:33:51.507970+00:00",
+      "category": "LP",
+      "institution": "Korea Post",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.koreapost.go.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
+    },
+    "https://www.kfcc.co.kr/corporateDisclosure/corporateDisclosureList.do": {
+      "category": "LP",
+      "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kfcc.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:33:54.815103+00:00",
+      "last_error": "HTTP Error 400: Bad Request",
+      "last_error_type": "http_400_client_error",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0223": {
+      "sha256": "912d7b03406d002805d62da0d93ca98e373bcdfc744f4c1ce614481e8585eb16",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0223",
+      "bytes": 107516,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:34:02.151785+00:00",
+      "category": "LP",
+      "institution": "Export-Import Bank of Korea",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.koreaexim.go.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
+    },
+    "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089": {
+      "sha256": "912d7b03406d002805d62da0d93ca98e373bcdfc744f4c1ce614481e8585eb16",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089",
+      "bytes": 107516,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:34:13.469429+00:00",
+      "category": "LP",
+      "institution": "Korea Workers' Compensation & Welfare Service",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.comwel.or.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
+    },
+    "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0240": {
+      "sha256": "912d7b03406d002805d62da0d93ca98e373bcdfc744f4c1ce614481e8585eb16",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0240",
+      "bytes": 107516,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-24T07:34:30.767900+00:00",
+      "category": "LP",
+      "institution": "Korea Asset Management Corporation",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kamco.or.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "document_type": "html",
+      "linked_documents": []
+    },
+    "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0220": {
+      "sha256": "912d7b03406d002805d62da0d93ca98e373bcdfc744f4c1ce614481e8585eb16",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0220",
+      "bytes": 107516,
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "last_checked_at": "2026-12-22T07:10:44.737595+00:00",
+      "last_error": "<urlopen error timed out>",
+      "category": "LP",
+      "institution": "Korea Hydro & Nuclear Power",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://with.khnp.co.kr/main/contents.do?key=176",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.khnp.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.khnp.co.kr",
+          "error_type": "html_extraction_empty",
+          "error": "HTML extraction returned no visible text or useful metadata. Page may require browser rendering."
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://with.khnp.co.kr/main/contents.do?key=176": {
+      "category": "LP",
+      "institution": "Korea Hydro & Nuclear Power",
+      "source_field": "Source / Contact Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://khnp.co.kr/main/contents.do?key=177",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.khnp.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:34:44.227173+00:00",
+      "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'with.khnp.co.kr'. (_ssl.c:1011)>",
+      "last_error_type": "ssl_error",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.khnp.co.kr",
+          "error_type": "html_extraction_empty",
+          "error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.hanalife.co.kr/home/publicAnn/listPublicAnn.do?gubun=F": {
+      "category": "LP",
+      "institution": "Hana Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hanalife.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "other",
+      "last_checked_at": "2026-12-24T07:34:59.967343+00:00",
+      "last_error": "Remote end closed connection without response",
+      "last_error_type": "other_error",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.linaone.com/front/pc/footer/pubAnnounce": {
+      "category": "LP",
+      "institution": "LINA Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.lina.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:35:07.849057+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.nhfngroup.com/user/indexSub.do?codyMenuSeq=884094394&siteId=nhfngroup": {
+      "category": "LP",
+      "institution": "NH NongHyup Property & Casualty Insurance",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nhfire.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:35:56.188032+00:00",
+      "last_error": "HTTP Error 400: Bad Request",
+      "last_error_type": "http_400_client_error",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do": {
+      "category": "LP",
+      "institution": "Heungkuk Fire & Marine Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.heungkukfire.co.kr/FRW/companyIntro/introIR.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.heungkukfire.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:36:42.616263+00:00",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.heungkukfire.co.kr",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.heungkukfire.co.kr/FRW/companyIntro/introIR.do": {
+      "category": "LP",
+      "institution": "Heungkuk Fire & Marine Insurance",
+      "source_field": "Source / Contact Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.heungkukfire.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:38:08.178244+00:00",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.aig.co.kr/wo/dpwom012.html?menuId=MS709": {
+      "category": "LP",
+      "institution": "AIG Korea",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.aig.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:38:12.537968+00:00",
+      "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
+      "last_error_type": "ssl_error",
+      "fallback_attempted": false,
+      "fallback_status": "no_alternatives_registered",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.kkr.com/contact": {
+      "sha256": "53b0e4b76d71ca25b7da9d111cb3090a810137f6d9ccaf7311e82267026aee19",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.kkr.com/contact",
+      "bytes": 131591,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-22T06:56:03.175093+00:00",
+      "last_error": null,
+      "category": "GP",
+      "institution": "KKR",
+      "source_field": "Public Contact / IR Page",
+      "fallback_for_url": "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6",
+      "fallback_status": "success",
+      "last_error_type": null
+    },
+    "https://www.kkr.com": {
+      "sha256": "4ebfebd1f561b4896c6395ceee1230df3b5e7ab4e20f45d907a4d852559da5c1",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.kkr.com",
+      "bytes": 185376,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-22T06:56:05.183257+00:00",
+      "last_error": null,
+      "category": "GP",
+      "institution": "KKR",
+      "source_field": "Homepage",
+      "fallback_for_url": "https://ir.kkr.com/media/document/50014dfc-8afd-4c2e-9a8c-61ea903acfc5/assets/KKR%20-%20Ex%2032.1.pdf",
+      "fallback_status": "success",
+      "last_error_type": null
+    },
+    "https://www.apollo.com": {
+      "sha256": "222bb46f9c43d993f9fc3acbc51acedf4be02e7bb2d0efb36db43892fb7b341a",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.apollo.com",
+      "bytes": 33675,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "utf-8",
+      "last_checked_at": "2026-12-22T06:56:18.642917+00:00",
+      "last_error": null,
+      "category": "GP",
+      "institution": "Apollo Global Management",
+      "source_field": "Homepage",
+      "fallback_for_url": "https://ir.apollo.com/_assets/_4d78ea0278c7eff425a87b0d289155f8/apollo/news/2026-11-03_Apollo_Reports_Third_Quarter_2026_658.pdf#page=12",
+      "fallback_status": "success",
+      "last_error_type": null
+    },
+    "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/": {
+      "category": "GP",
+      "institution": "Blackstone",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://ir.blackstone.com/overview/default.aspx",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.blackstone.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:35.519644+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.blackstone.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm": {
+      "category": "GP",
+      "institution": "Ares Management",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.ir.ares.com/",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.aresmgmt.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:48.249570+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm": {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://ir.carlyle.com/quarterly-results",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.carlyle.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:57.186573+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://www.carlyle.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://ir.carlyle.com/quarterly-results": {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.carlyle.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:25:57.776741+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear": {
+      "sha256": "f950a80d09639f1e99dd88b7708b6f4871862a2da7299606b168fdc6348d68a7",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear",
+      "bytes": 77451,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:28:26.884741+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.kyobo.com/dgt/web/notice-management/information",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.kyobo.com",
+          "source_role": "contact_ir"
+        }
+      ],
+      "error_group": "access",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.kyobo.com",
+          "error_type": "http_403_forbidden",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.kyobo.com/dgt/web/notice-management/information": {
+      "sha256": "7e6a1955e6fc3927b7a86f36ccf1c713727b912eea13b0c451615c3c2010ffd7",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://www.kyobo.com/dgt/web/notice-management/information",
+      "bytes": 74548,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:28:28.480820+00:00",
+      "last_error": "HTTP Error 403: Forbidden",
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.kyobo.com",
+          "source_role": "contact_ir"
+        }
+      ],
+      "error_group": "access",
+      "last_error_type": "http_403_forbidden",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [],
+      "fallback_success_url": null
+    },
+    "https://www.hanwhalife.com/main/disclosure/management/occasionalmanagement/DF_MDRM000_P10000.do": {
+      "category": "LP",
+      "institution": "Hanwha Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hanwhalife.com",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:29:13.936118+00:00",
+      "last_error": "The read operation timed out",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.hanwhalife.com",
+          "error_type": "network_timeout",
+          "error": "The read operation timed out"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://www.kbinsure.co.kr/CG801010001.ec?mdmn=0104": {
+      "category": "LP",
+      "institution": "KB Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.kbinsure.co.kr/CG801010002.ec",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kbinsure.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "error_group": "access",
+      "last_checked_at": "2026-12-24T07:30:55.741305+00:00",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.kbinsure.co.kr",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "fallback_success_url": null
+    },
+    "https://khnp.co.kr/main/contents.do?key=177": {
+      "sha256": "68ebcb2dd3f4f451b470bce8ffe19411f2f288f6fea79abf1ffa6242542d40b0",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://khnp.co.kr/main/contents.do?key=177",
+      "bytes": 132290,
+      "document_type": "html",
+      "attempts": 1,
+      "extraction_status": "success",
+      "fingerprint_basis": "normalized_html_text_or_metadata",
+      "charset": "UTF-8",
+      "linked_documents": [],
+      "last_checked_at": "2026-12-24T07:34:40.575051+00:00",
+      "category": "LP",
+      "institution": "Korea Hydro & Nuclear Power",
+      "source_field": "Latest LP Report URL"
     }
   }
 }
