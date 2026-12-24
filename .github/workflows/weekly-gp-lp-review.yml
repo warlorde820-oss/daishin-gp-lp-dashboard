@@ -1,5 +1,5 @@
 
-name: Weekly GP-LP Source Review
+name: GP-LP Source Review (six-hour retry cadence)
 
 on:
   push:
@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: weekly-gp-lp-source-review
@@ -27,25 +26,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-
-      - name: Restore previous monitoring data
-        shell: bash
-        run: |
-          BRANCH="automation/weekly-gp-lp-source-review"
-
-          if git fetch origin \
-            "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" \
-            --depth=1; then
-
-            echo "Previous monitoring branch found."
-
-            git checkout "origin/${BRANCH}" -- \
-              data/gp_lp_source_checksums.json \
-              data/gp_lp_review_queue.json || true
-
-          else
-            echo "No previous monitoring branch. Starting initial baseline."
-          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
