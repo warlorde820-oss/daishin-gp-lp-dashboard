@@ -4,11 +4,42 @@ import unittest
 
 from scripts.weekly_gp_lp_review import (
     classify_error,
+    clear_stale_error_metadata,
     discover_pdf_links,
 )
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_successful_check_clears_stale_error_metadata(self):
+        record = {
+            "institution": "Example GP",
+            "sha256": "abc123",
+            "last_error": "HTTP Error 403: Forbidden",
+            "last_error_type": "http_403_forbidden",
+            "error_group": "http",
+            "fallback_attempted": True,
+            "fallback_status": "all_alternatives_failed",
+            "fallback_errors": [{"error": "timeout"}],
+            "fallback_success_url": None,
+            "fallback_for_url": "https://example.com/old",
+        }
+
+        cleaned = clear_stale_error_metadata(record)
+
+        self.assertEqual(cleaned["institution"], "Example GP")
+        self.assertEqual(cleaned["sha256"], "abc123")
+        for key in (
+            "last_error",
+            "last_error_type",
+            "error_group",
+            "fallback_attempted",
+            "fallback_status",
+            "fallback_errors",
+            "fallback_success_url",
+            "fallback_for_url",
+        ):
+            self.assertNotIn(key, cleaned)
+
     def test_textless_html_is_counted_as_extraction_error(self):
         exc = RuntimeError(
             "HTML page had no extractable text and no usable linked PDF; "
