@@ -431,9 +431,10 @@ def discover_pdf_links(body, content_type, base_url):
             continue
         seen.add(absolute)
         text = (label + " " + path).lower()
-        score = 2 if path.endswith(".pdf") else 0
-        if any(word in text for word in keywords):
-            score += 3
+        # Reward each relevant term so specific annual/financial reports
+        # outrank generic attachments when only a few PDFs can be fetched.
+        score = 2
+        score += sum(1 for word in keywords if word in text)
         ranked.append((score, absolute))
     ranked.sort(key=lambda item: (-item[0], item[1]))
     return [url for _, url in ranked[:MAX_LINKED_PDFS]]
