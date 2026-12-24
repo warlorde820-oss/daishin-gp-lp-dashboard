@@ -6,7 +6,7 @@ on:
     branches:
       - fix/gp-lp-source-failover
   schedule:
-    - cron: "0 22 * * 0"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -61,22 +61,15 @@ jobs:
       - name: Check GP and LP sources
         run: python scripts/weekly_gp_lp_review.py
 
-      - name: Create or update review pull request
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore: weekly GP-LP source review candidates"
-          branch: automation/weekly-gp-lp-source-review
-          delete-branch: false
-          title: "Weekly GP-LP source review"
-          body: |
-            Weekly GP-LP source review.
-
-            - GP and LP source changes detected.
-            - Previous checksum baselines are restored before each run.
-            - Master data is not automatically overwritten.
-            - Verify source and publication date.
-            - Merge only after human review.
-          add-paths: |
-            data/gp_lp_source_checksums.json
-            data/gp_lp_review_queue.json
+      - name: Commit monitoring results to PR #4 branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gp_lp_source_checksums.json data/gp_lp_review_queue.json
+          if git diff --cached --quiet; then
+            echo "No monitoring data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update GP-LP source monitoring results"
+          git push origin HEAD:${GITHUB_REF_NAME}
