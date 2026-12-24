@@ -299,6 +299,22 @@ def valid_http_url(value):
         return False
 
 
+def clear_stale_error_metadata(record):
+    """Remove diagnostics from an earlier failed check after a successful fetch."""
+    for key in (
+        "error_group",
+        "last_error_type",
+        "last_error",
+        "fallback_attempted",
+        "fallback_status",
+        "fallback_errors",
+        "fallback_success_url",
+        "fallback_for_url",
+    ):
+        record.pop(key, None)
+    return record
+
+
 def source_role(field):
     if field in ("Latest GP Report URL", "Latest LP Report URL"):
         return "primary_report", "high"
@@ -1102,13 +1118,13 @@ def main():
                         "observed in a later successful check"
                     )
 
-                updated = {
+                updated = clear_stale_error_metadata({
                     **previous,
                     **result,
                     "category": source["category"],
                     "institution": source["institution"],
                     "source_field": source["source_field"]
-                }
+                })
 
                 if updated != previous:
                     checksum_map[url] = updated
@@ -1153,7 +1169,7 @@ def main():
                 fallback_attempts += 1
                 try:
                     alt_result = fetch_fingerprint(alt_url)
-                    alt_current = {
+                    alt_current = clear_stale_error_metadata({
                         **alt_previous,
                         **alt_result,
                         "category": source["category"],
@@ -1163,7 +1179,7 @@ def main():
                         "fallback_status": "success",
                         "last_error": None,
                         "last_error_type": None
-                    }
+                    })
                     checksum_map[alt_url] = alt_current
                     manifest_changed = True
 
