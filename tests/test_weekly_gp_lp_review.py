@@ -57,6 +57,33 @@ class SourceMonitorTests(unittest.TestCase):
         exc = RuntimeError("PDF is encrypted and cannot be read")
         self.assertEqual(classify_error(exc), "pdf_encrypted")
 
+    def test_certificate_verification_failure_is_not_retried(self):
+        from urllib.error import URLError
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        error = URLError(ssl.SSLCertVerificationError(
+            "CERTIFICATE_VERIFY_FAILED: certificate verify failed"
+        ))
+        self.assertFalse(is_retryable_network_error(error))
+
+    def test_hostname_mismatch_is_not_retried(self):
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        error = ssl.SSLError(
+            "certificate verify failed: Hostname mismatch"
+        )
+        self.assertFalse(is_retryable_network_error(error))
+
+    def test_transient_tls_eof_remains_retryable(self):
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        self.assertTrue(is_retryable_network_error(
+            ssl.SSLError("TLS/SSL connection has been closed (EOF)")
+        ))
+
     def test_pdf_discovery_keeps_same_host_only_and_limits_results(self):
         html = """
         <html><body>
