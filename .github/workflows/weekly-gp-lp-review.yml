@@ -5,8 +5,11 @@ on:
   push:
     branches:
       - fix/gp-lp-source-failover
+    paths-ignore:
+      - "data/gp_lp_source_checksums.json"
+      - "data/gp_lp_review_queue.json"
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
