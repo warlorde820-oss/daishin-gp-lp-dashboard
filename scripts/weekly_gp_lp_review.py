@@ -599,7 +599,7 @@ def fetch_response(url):
 
             print(
                 f"  RETRY: HTTP {exc.code}, "
-                f"attempt {attempt + 1}/{MAX_RETRIES + 1}, "
+                f"attempt {attempt + 1}/{retry_limit + 1}, "
                 f"waiting {wait:.1f}s"
             )
 
@@ -624,7 +624,7 @@ def fetch_response(url):
             wait = min(retry_delay(attempt), 3)
             print(
                 f"  RETRY: Network error, "
-                f"attempt {attempt + 1}/{MAX_RETRIES + 1}, "
+                f"attempt {attempt + 1}/2, "
                 f"waiting {wait:.1f}s"
             )
             time.sleep(wait)
@@ -851,13 +851,22 @@ def classify_error(exc):
 
     message = str(exc).lower()
 
+    # Separate content extraction failures from network/access failures.
     if (
-        "extraction returned no visible text" in message
+        "html page had no extractable text" in message
+        or "extraction returned no visible text" in message
         or "no visible text or useful metadata" in message
+        or "browser rendering is required" in message
     ):
         return "html_extraction_empty"
     if "html parsing failed" in message:
         return "html_parsing_error"
+    if "pdf contains no extractable text" in message or "pdf parsing failed" in message:
+        return "pdf_extraction_error"
+    if "pdf is encrypted" in message:
+        return "pdf_encrypted"
+    if "pdf text extraction unavailable" in message:
+        return "pdf_dependency_missing"
     if "exceeds size limit" in message:
         return "response_too_large"
     if "body is empty" in message:
