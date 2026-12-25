@@ -362,9 +362,14 @@ def select_fallback_alternatives(source):
             continue
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
-        # Never replace a report/disclosure URL with a generic contact page
-        # or homepage. Equal- or higher-quality official routes are eligible.
-        if alternative_rank < source_rank:
+        # A primary report may fall back to a registered official source
+        # page (for example, an IR/disclosure index) even though that route
+        # is ranked below a direct report URL. Generic contact pages and
+        # homepages remain ineligible for primary-report fallback.
+        if alternative_rank < source_rank and not (
+            source_role_name == "primary_report"
+            and alternative_role == "official_source"
+        ):
             continue
         seen.add(url)
         selected.append(item)
