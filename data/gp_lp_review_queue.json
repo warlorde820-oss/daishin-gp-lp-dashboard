@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:12:14.356799+00:00",
+  "updated_at": "2026-12-25T05:11:44.501079+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -4656,15 +4656,15 @@
       "candidate_id": "2f16e421f747708c4950",
       "status": "pending_review",
       "detected_at": "2026-12-24T13:12:14.356799+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-25T05:11:44.501079+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "General Atlantic",
       "source_field": "Latest GP Report URL",
       "source_role": "primary_report",
       "review_priority": "high",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Homepage",
@@ -4784,6 +4784,346 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "ec2216f4edbbe829aa61bb70e5dd9f76a48f665cb6642afcadc6f65488d9546a",
       "current_sha256": "9b49ed002349cb6c7db298b8d3c588ce29e2ed7c4af2f20a36ae4b8f239d51b8",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "2c2f25690d80420dacce",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.tpg.com/news/",
+          "source_role": "official_source"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results",
+      "final_url": "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results/",
+      "previous_sha256": "601b47762a5f817458ca0bfd0071e13d8f901c15711ed7c8e8512d6e372698aa",
+      "current_sha256": "fd094eb4214f76cef0e467fc91aebab1211b82a9853f94041c0c09bce9cdc6e4",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "abbf82c7929443a18d06",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.tpg.com/news/",
+      "final_url": "https://www.tpg.com/news/",
+      "previous_sha256": "2c02686988b9b5b4f685b303766bcc0a7d5eaa2d10b3bd17b6b85ca56518f0c5",
+      "current_sha256": "b7df1f288f7e90cb956bce00cfb6e9a0e13d8b41a1b80212566848e441dd58ac",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6cfcbb026b855ef8266f",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.adventinternational.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.adventinternational.com/contact/",
+      "final_url": "https://www.adventinternational.com/contact-us/",
+      "previous_sha256": "1399b384efe8bb4d3ea3af9c628ff368ef9a583e08c0e8a33168bda0218f14e4",
+      "current_sha256": "883bc7307c5db959f970f1c8e5e1de345332a536c5814235c702d65ce65c0f14",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "13bb42e348a87792b472",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "ebf511ca95c756a35a15efdd86ff5014f83afe1226ab229b5eb7be46d09fb1cc",
+      "current_sha256": "408d71b8500a8f6dea53ef889d8ddc1913d0649a217ea98ad03b9b9b5b619f09",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "332c5cadec22b8c2f0fb",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ardian.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.ardian.com/investors/investor-relations",
+      "final_url": "https://www.ardian.com/investors/investor-relations",
+      "previous_sha256": "cad39243948cf2c9c6ef5d8f1a34f958dba87115516902ae1ff84ee82712c114",
+      "current_sha256": "dc5ec54b207289cec793d563d6057cd05f23553e4d9c891022c9fc1e8524ddce",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "4b9d1692f61ee4bee0a1",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.macquarie.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.macquarie.com/au/en/investors.html",
+      "final_url": "https://www.macquarie.com/au/en/investors.html",
+      "previous_sha256": "133834839d81d1616d6c137cdc52ce2be91b6510a540fb81a282ae3e05d376b8",
+      "current_sha256": "8caee8fab15d90d527af8f2918706cdf0d28d116e6a477a09a8167a02a6af9f5",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "dce08aa611f4c8d7b62e",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.macquarie.com/au/en/investors.html",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.macquarie.com",
+      "final_url": "https://www.macquarie.com/us/en.html",
+      "previous_sha256": "e9cda1564ffb1c6579613fd0c994cddd19db114b6601608dcf780c13485b2481",
+      "current_sha256": "661818a4e49919689b76f59a5367d44e2cb391ea38c47c4e81f1845c5a1efdc6",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "ec869c68547c2c70c03f",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.8899.or.kr",
+      "final_url": "https://www.8899.or.kr",
+      "previous_sha256": "1a275346d393c9d53d9eab481ddc714ebd4d2809c4b0cd38c28f68e6d5ee2e3b",
+      "current_sha256": "4ed1fb2421c4234f60120c4dd1c7a0c553fa9c2a19a926058f1738b8400c8854",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "3a8f7ea8ddf1ac4767f1",
+      "status": "pending_review",
+      "detected_at": "2026-12-25T05:11:44.501079+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "9b49ed002349cb6c7db298b8d3c588ce29e2ed7c4af2f20a36ae4b8f239d51b8",
+      "current_sha256": "a5e3cbba0cc31694300c99bdb8aae63127c6340bf3e1f071c4774dc72898a185",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
