@@ -6,6 +6,8 @@ from scripts.weekly_gp_lp_review import (
     classify_error,
     clear_stale_error_metadata,
     discover_pdf_links,
+    fallback_identity_matches,
+    select_fallback_alternatives,
 )
 
 
@@ -82,6 +84,71 @@ class SourceMonitorTests(unittest.TestCase):
 
         self.assertTrue(is_retryable_network_error(
             ssl.SSLError("TLS/SSL connection has been closed (EOF)")
+        ))
+
+    def test_registered_alternative_is_eligible_even_if_monitored_separately(self):
+        source = {
+            "url": "https://example.com/annual-report",
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "source_field": "Source",
+                    "source_role": "official_source",
+                    "url": "https://example.com/investor-relations",
+                },
+                {
+                    "source_field": "Homepage",
+                    "source_role": "homepage",
+                    "url": "https://example.com",
+                },
+            ],
+        }
+
+        alternatives = select_fallback_alternatives(source)
+
+        self.assertEqual(
+            [item["url"] for item in alternatives],
+            ["https://example.com/investor-relations"],
+        )
+
+    def test_primary_report_does_not_downgrade_to_homepage(self):
+        source = {
+            "url": "https://example.com/report",
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "source_field": "Homepage",
+                    "source_role": "homepage",
+                    "url": "https://example.com",
+                }
+            ],
+        }
+        self.assertEqual(select_fallback_alternatives(source), [])
+
+    def test_cross_host_fallback_requires_institution_identity(self):
+        source = {"institution": "Ares Management"}
+        alternative = {"url": "https://ir.example.net/reports"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Ares Management quarterly results"},
+        ))
+        self.assertFalse(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Example Holdings quarterly results"},
+        ))
+
+    def test_same_host_fallback_does_not_require_repeated_brand_text(self):
+        source = {"institution": "Ares Management"}
+        alternative = {"url": "https://www.aresmgmt.com/contact"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Investor relations contact"},
         ))
 
     def test_pdf_discovery_keeps_same_host_only_and_limits_results(self):
