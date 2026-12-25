@@ -327,6 +327,76 @@ def source_role(field):
     return "other", "medium"
 
 
+FALLBACK_ROLE_RANK = {
+    "primary_report": 3,
+    "official_source": 2,
+    "contact_ir": 1,
+    "homepage": 0,
+    "other": 0,
+}
+IDENTITY_STOPWORDS = {
+    "the", "and", "for", "from", "with", "inc", "llc", "ltd",
+    "limited", "corporation", "corp", "company", "co", "group",
+    "holdings", "partners", "capital", "asset", "assets",
+    "management", "financial", "finance", "insurance", "life",
+    "fire", "marine", "bank", "mutual", "fund", "funds",
+    "korea", "of", "a", "an"
+}
+
+
+def select_fallback_alternatives(source):
+    """Keep registered alternatives even when they are monitored source rows.
+
+    The result cache in main() ensures a URL is fetched at most once per run.
+    """
+    selected = []
+    seen = set()
+    source_role_name = source.get("source_role", "other")
+    source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
+
+    for item in source.get("alternative_sources", []):
+        if not isinstance(item, dict):
+            continue
+        url = item.get("url")
+        if not valid_http_url(url) or url == source.get("url") or url in seen:
+            continue
+        alternative_role = item.get("source_role", "other")
+        alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
+        # Never replace a report/disclosure URL with a generic contact page
+        # or homepage. Equal- or higher-quality official routes are eligible.
+        if alternative_rank < source_rank:
+            continue
+        seen.add(url)
+        selected.append(item)
+
+    selected.sort(
+        key=lambda item: (
+            -FALLBACK_ROLE_RANK.get(item.get("source_role", "other"), 0),
+            item.get("url", "")
+        )
+    )
+    return selected
+
+
+def fallback_identity_matches(source, primary_url, alternative, result):
+    """Require evidence that a cross-host fallback belongs to the same entity."""
+    alternative_url = alternative.get("url", "")
+    primary_host = (urlparse(primary_url).hostname or "").lower()
+    alternative_host = (urlparse(alternative_url).hostname or "").lower()
+    if primary_host and primary_host == alternative_host:
+        return True
+
+    sample = str(result.get("_content_sample", "")).casefold()
+    institution = str(source.get("institution", "")).casefold()
+    tokens = [
+        token for token in re.findall(r"[a-z0-9가-힣]+", institution)
+        if len(token) >= 3 and token not in IDENTITY_STOPWORDS
+    ]
+    if not tokens:
+        return False
+    return any(token in sample for token in tokens)
+
+
 def collect_sources(data):
     sources = []
     seen = set()
@@ -799,6 +869,9 @@ def fetch_fingerprint(url):
         "fingerprint_basis": fingerprint_basis,
         "charset": charset,
         "linked_documents": linked_documents if "linked_documents" in locals() else [],
+        # Kept only in memory for fallback identity checks; callers remove it
+        # before persisting monitoring JSON.
+        "_content_sample": normalized[:10000].decode("utf-8", errors="ignore"),
         "last_checked_at": utc_now(),
         "last_error": None
     }
@@ -994,7 +1067,8 @@ def main():
     # Shared fallback URLs must be requested only once per run. Several
     # monitored rows for one institution can point to the same homepage/IR
     # fallback; repeating a blocked or rate-limited URL only amplifies errors.
-    attempted_alternative_urls = set()
+    source_results = {}
+    monitored_source_urls = {item["url"] for item in sources}
 
     for index, source in enumerate(sources, 1):
         url = source["url"]
@@ -1009,7 +1083,15 @@ def main():
             previous = {}
 
         try:
-            result = fetch_fingerprint(url)
+            cached_source = source_results.get(url)
+            if cached_source and cached_source.get("ok"):
+                result = cached_source["result"]
+                print("  REUSED: source response already fetched as a fallback")
+            elif cached_source:
+                raise cached_source["error"]
+            else:
+                result = fetch_fingerprint(url)
+                source_results[url] = {"ok": True, "result": result}
             success += 1
 
             if result["attempts"] > 1:
@@ -1025,6 +1107,7 @@ def main():
                 "institution": source["institution"],
                 "source_field": source["source_field"]
             }
+            current.pop("_content_sample", None)
 
             if not valid_old:
                 checksum_map[url] = current
@@ -1136,42 +1219,46 @@ def main():
                 print("  No content change")
 
         except Exception as exc:
-            error_type = update_error_record(
-                checksum_map, url, previous, source, exc
-            )
+            source_results[url] = {"ok": False, "error": exc}
+            error_type = classify_error(exc)
+            update_error_record(checksum_map, url, previous, source, exc)
             manifest_changed = True
             fallback_ok = False
             fallback_errors = []
+            fallback_success_url = None
 
-            # Do not retry the same failing URL indefinitely. Try each
-            # registered alternative once, in its declared order.
-            # The first two URLs per institution are already monitored as
-            # independent primary source rows. Do not retry either one as a
-            # fallback for the other; only use additional registered URLs.
-            alternatives = [
-                item for item in source.get("alternative_sources", [])
-                if item.get("url") not in {
-                    candidate.get("url")
-                    for candidate in sources
-                    if candidate.get("category") == source.get("category")
-                    and candidate.get("institution") == source.get("institution")
-                }
-            ]
+            # Use every registered official route, including URLs that are
+            # independently monitored. Cached results prevent duplicate HTTP
+            # requests and let the later primary row reuse an early fallback.
+            alternatives = select_fallback_alternatives(source)
             for alternative in alternatives:
                 alt_url = alternative.get("url")
-                if (
-                    not valid_http_url(alt_url)
-                    or alt_url == url
-                    or alt_url in attempted_alternative_urls
-                ):
-                    continue
-                attempted_alternative_urls.add(alt_url)
                 alt_previous = checksum_map.get(alt_url, {})
                 if not isinstance(alt_previous, dict):
                     alt_previous = {}
                 fallback_attempts += 1
                 try:
-                    alt_result = fetch_fingerprint(alt_url)
+                    cached_alternative = source_results.get(alt_url)
+                    if cached_alternative:
+                        if not cached_alternative.get("ok"):
+                            raise RuntimeError(
+                                "Alternative URL already failed earlier in this run"
+                            )
+                        alt_result = cached_alternative["result"]
+                    else:
+                        alt_result = fetch_fingerprint(alt_url)
+                        source_results[alt_url] = {
+                            "ok": True, "result": alt_result
+                        }
+
+                    if not fallback_identity_matches(
+                        source, url, alternative, alt_result
+                    ):
+                        raise RuntimeError(
+                            "fallback_identity_mismatch: extracted content "
+                            "does not identify the monitored institution"
+                        )
+
                     alt_current = clear_stale_error_metadata({
                         **alt_previous,
                         **alt_result,
@@ -1183,6 +1270,7 @@ def main():
                         "last_error": None,
                         "last_error_type": None
                     })
+                    alt_current.pop("_content_sample", None)
                     checksum_map[alt_url] = alt_current
                     manifest_changed = True
 
@@ -1237,7 +1325,9 @@ def main():
 
                     fallback_ok = True
                     fallback_successes += 1
-                    success += 1
+                    fallback_success_url = alt_url
+                    if alt_url not in monitored_source_urls:
+                        success += 1
                     if alt_result["attempts"] > 1:
                         retry_success += 1
                     print(
@@ -1246,6 +1336,10 @@ def main():
                     )
                     break
                 except Exception as alt_exc:
+                    if alt_url not in source_results:
+                        source_results[alt_url] = {
+                            "ok": False, "error": alt_exc
+                        }
                     alt_type = classify_error(alt_exc)
                     fallback_errors.append({
                         "url": alt_url,
@@ -1266,13 +1360,7 @@ def main():
                     else "no_alternatives_registered"
                 )
                 current_error["fallback_errors"] = fallback_errors
-                current_error["fallback_success_url"] = (
-                    next((a.get("url") for a in alternatives
-                          if isinstance(checksum_map.get(a.get("url")), dict)
-                          and checksum_map[a.get("url")].get("fallback_for_url") == url
-                          and checksum_map[a.get("url")].get("fallback_status") == "success"),
-                         None)
-                )
+                current_error["fallback_success_url"] = fallback_success_url
                 checksum_map[url] = current_error
                 manifest_changed = True
 
