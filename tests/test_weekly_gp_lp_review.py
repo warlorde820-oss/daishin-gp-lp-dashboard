@@ -2,6 +2,8 @@
 
 import unittest
 from pathlib import Path
+from email.message import Message
+from urllib.error import HTTPError
 
 from scripts.weekly_gp_lp_review import (
     classify_error,
@@ -10,10 +12,29 @@ from scripts.weekly_gp_lp_review import (
     discover_pdf_links,
     fallback_identity_matches,
     select_fallback_alternatives,
+    redirect_error_details,
 )
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_307_redirect_diagnostics_preserve_location_header(self):
+        headers = Message()
+        headers["Location"] = "https://www.example.com/canonical"
+        error = HTTPError(
+            "https://example.com/old", 307, "Temporary Redirect", headers, None
+        )
+
+        details = redirect_error_details(error)
+
+        self.assertEqual(details["redirect_from_url"], "https://example.com/old")
+        self.assertEqual(
+            details["redirect_location"], "https://www.example.com/canonical"
+        )
+
+    def test_non_redirect_errors_have_no_redirect_diagnostics(self):
+        error = HTTPError("https://example.com", 403, "Forbidden", Message(), None)
+        self.assertEqual(redirect_error_details(error), {})
+
     def test_successful_check_clears_stale_error_metadata(self):
         record = {
             "institution": "Example GP",
