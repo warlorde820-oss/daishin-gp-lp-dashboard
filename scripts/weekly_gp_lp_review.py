@@ -310,6 +310,8 @@ def clear_stale_error_metadata(record):
         "fallback_errors",
         "fallback_success_url",
         "fallback_for_url",
+        "redirect_location",
+        "redirect_from_url",
     ):
         record.pop(key, None)
     return record
@@ -695,6 +697,13 @@ def fetch_response(url):
 
         except HTTPError as exc:
             last_error = exc
+            if 300 <= exc.code < 400:
+                details = redirect_error_details(exc)
+                print(
+                    "  REDIRECT DIAGNOSTIC: "
+                    f"from={details.get('redirect_from_url')}; "
+                    f"location={details.get('redirect_location') or '<missing>'}"
+                )
 
             # 403/404 and other non-transient responses are never retried.
             # 429 gets one short retry; other transient 5xx/408 responses get
@@ -990,6 +999,18 @@ def classify_error(exc):
     return "other_error"
 
 
+def redirect_error_details(exc):
+    """Capture the server's redirect target when urllib cannot follow it."""
+    if not isinstance(exc, HTTPError) or not 300 <= exc.code < 400:
+        return {}
+    headers = getattr(exc, "headers", None)
+    location = headers.get("Location") if headers else None
+    return {
+        "redirect_from_url": exc.geturl(),
+        "redirect_location": location,
+    }
+
+
 def update_error_record(checksum_map, url, previous, source, exc):
     error_type = classify_error(exc)
 
@@ -1009,7 +1030,8 @@ def update_error_record(checksum_map, url, previous, source, exc):
         "error_group": error_group,
         "last_checked_at": utc_now(),
         "last_error": str(exc),
-        "last_error_type": error_type
+        "last_error_type": error_type,
+        **redirect_error_details(exc),
     }
 
     if previous.get("sha256") == EMPTY_SHA256:
