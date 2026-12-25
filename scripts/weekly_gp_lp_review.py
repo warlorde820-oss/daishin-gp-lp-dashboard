@@ -1241,9 +1241,7 @@ def main():
                     cached_alternative = source_results.get(alt_url)
                     if cached_alternative:
                         if not cached_alternative.get("ok"):
-                            raise RuntimeError(
-                                "Alternative URL already failed earlier in this run"
-                            )
+                            raise cached_alternative["error"]
                         alt_result = cached_alternative["result"]
                     else:
                         alt_result = fetch_fingerprint(alt_url)
@@ -1265,10 +1263,12 @@ def main():
                         "category": source["category"],
                         "institution": source["institution"],
                         "source_field": alternative.get("source_field", "alternative"),
-                        "fallback_for_url": url,
-                        "fallback_status": "success",
                         "last_error": None,
                         "last_error_type": None
+                    })
+                    alt_current.update({
+                        "fallback_for_url": url,
+                        "fallback_status": "success"
                     })
                     alt_current.pop("_content_sample", None)
                     checksum_map[alt_url] = alt_current
