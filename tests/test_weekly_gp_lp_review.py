@@ -1,6 +1,7 @@
 """Unit tests for source-monitor error classification and PDF discovery."""
 
 import unittest
+from pathlib import Path
 
 from scripts.weekly_gp_lp_review import (
     classify_error,
@@ -171,6 +172,18 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertTrue(all(url.startswith("https://example.com/") for url in links))
         self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
         self.assertIn("https://example.com/reports/annual-report.pdf", links)
+
+    def test_workflow_uses_latest_monitoring_state_and_guards_concurrent_updates(self):
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / ".github" / "workflows" / "weekly-gp-lp-review.yml"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn('git diff --name-only "${GITHUB_SHA}" "${remote_sha}"', workflow)
+        self.assertIn('git reset --hard "${remote_sha}"', workflow)
+        self.assertIn('echo "SCAN_BASE_SHA=${remote_sha}"', workflow)
+        self.assertIn('if [ "${remote_sha}" != "${SCAN_BASE_SHA}" ]; then', workflow)
+        self.assertIn("Branch advanced during this scan; skipping stale monitoring-state commit.", workflow)
 
 
 if __name__ == "__main__":
