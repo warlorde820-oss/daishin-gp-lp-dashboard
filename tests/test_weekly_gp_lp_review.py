@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.weekly_gp_lp_review import (
     classify_error,
     clear_stale_error_metadata,
+    collect_sources,
     discover_pdf_links,
     fallback_identity_matches,
     select_fallback_alternatives,
@@ -151,6 +152,31 @@ class SourceMonitorTests(unittest.TestCase):
             alternative,
             {"_content_sample": "Investor relations contact"},
         ))
+
+    def test_cross_host_fallback_accepts_local_language_identity_alias(self):
+        source = {
+            "institution": "Korea Hydro & Nuclear Power",
+            "identity_terms": ["한국수력원자력"],
+        }
+        alternative = {"url": "https://disclosure.example.kr/khnp"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.khnp.co.kr/investors",
+            alternative,
+            {"_content_sample": "한국수력원자력 경영공시 안내"},
+        ))
+
+    def test_collect_sources_preserves_korean_institution_name_for_identity(self):
+        sources = collect_sources({
+            "gps": [],
+            "lps": [{
+                "LP Name (EN)": "Korea Hydro & Nuclear Power",
+                "LP Name (KR)": "한국수력원자력",
+                "Latest LP Report URL": "https://www.khnp.co.kr/report",
+            }],
+        })
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["identity_terms"], ["한국수력원자력"])
 
     def test_pdf_discovery_keeps_same_host_only_and_limits_results(self):
         html = """
