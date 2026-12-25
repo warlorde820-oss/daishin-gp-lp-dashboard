@@ -392,11 +392,17 @@ def fallback_identity_matches(source, primary_url, alternative, result):
         return True
 
     sample = str(result.get("_content_sample", "")).casefold()
-    institution = str(source.get("institution", "")).casefold()
-    tokens = [
-        token for token in re.findall(r"[a-z0-9가-힣]+", institution)
-        if len(token) >= 3 and token not in IDENTITY_STOPWORDS
+    identity_values = [
+        source.get("institution", ""),
+        *source.get("identity_terms", []),
     ]
+    tokens = []
+    for value in identity_values:
+        tokens.extend(
+            token
+            for token in re.findall(r"[a-z0-9가-힣]+", str(value).casefold())
+            if len(token) >= 3 and token not in IDENTITY_STOPWORDS
+        )
     if not tokens:
         return False
     return any(token in sample for token in tokens)
@@ -418,6 +424,16 @@ def collect_sources(data):
                  if record.get(field)),
                 "Unnamed institution"
             )
+            # Cross-host disclosure pages may identify Korean institutions
+            # only by their local-language legal name, not the English label.
+            identity_terms = [
+                str(value).strip()
+                for field, value in record.items()
+                if field.upper().endswith("(KR)")
+                and "NAME" in field.upper()
+                and isinstance(value, str)
+                and value.strip()
+            ]
             available = []
             for field in url_fields:
                 url = record.get(field)
@@ -440,6 +456,7 @@ def collect_sources(data):
                 ]
                 sources.append({
                     "category": category, "institution": name,
+                    "identity_terms": identity_terms,
                     "source_field": item["field"], "url": item["url"],
                     "source_role": item["source_role"],
                     "review_priority": item["review_priority"],
