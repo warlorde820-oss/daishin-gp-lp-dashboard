@@ -21,6 +21,22 @@ from scripts.weekly_gp_lp_review import (
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_primary_report_can_use_explicitly_labelled_secondary_news_fallback(self):
+        source = {
+            "source_role": "primary_report",
+            "alternative_sources": [{
+                "url": "https://www.einfomax.co.kr/news/example",
+                "source_role": "secondary_news",
+                "source_type": "reputable_news_article",
+            }],
+        }
+
+        selected = select_fallback_alternatives(source)
+
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["source_role"], "secondary_news")
+        self.assertEqual(selected[0]["source_type"], "reputable_news_article")
+
     def test_registered_official_fallbacks_are_attached_without_overwriting_master_data(self):
         sources = [{
             "institution": "Blackstone",
