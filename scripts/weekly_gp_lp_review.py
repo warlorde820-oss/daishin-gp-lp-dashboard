@@ -366,10 +366,13 @@ def select_fallback_alternatives(source):
             continue
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
+        # Secondary news is discovery/corroboration context only. It must
+        # never be fetched as an automatic fallback for any monitored field,
+        # including a homepage/contact URL with a lower source rank.
+        if alternative_role == "secondary_news":
+            continue
         # A primary report may fall back only to a registered official
-        # source. News is discovery/corroboration context, never a substitute
-        # for an official institutional or financial fact. Generic contact
-        # pages and homepages remain ineligible.
+        # source. Generic contact pages and homepages remain ineligible.
         if alternative_rank < source_rank and not (
             source_role_name == "primary_report"
             and alternative_role == "official_source"

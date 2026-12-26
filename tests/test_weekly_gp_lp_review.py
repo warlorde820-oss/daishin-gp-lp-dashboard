@@ -48,6 +48,18 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0]["source_role"], "official_source")
 
+    def test_secondary_news_is_never_an_automatic_fallback_for_homepage(self):
+        source = {
+            "source_role": "homepage",
+            "alternative_sources": [{
+                "url": "https://news.example.com/institution-results",
+                "source_role": "secondary_news",
+                "source_type": "reputable_financial_news_article",
+            }],
+        }
+
+        self.assertEqual(select_fallback_alternatives(source), [])
+
     def test_registered_official_fallbacks_are_attached_without_overwriting_master_data(self):
         sources = [{
             "institution": "Blackstone",
