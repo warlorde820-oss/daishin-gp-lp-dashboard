@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:24:12.778250+00:00",
+  "updated_at": "2026-12-26T15:03:34.477874+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -6233,15 +6233,15 @@
       "candidate_id": "1b559f75676548abe6fd",
       "status": "pending_review",
       "detected_at": "2026-12-26T08:24:12.778250+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-26T15:03:34.477874+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "TPG",
       "source_field": "Public Contact / IR Page",
       "source_role": "contact_ir",
       "review_priority": "low",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Latest GP Report URL",
@@ -6413,6 +6413,646 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "ab436566558a75c2cc5694bb6252f524f0474071e7b8c068022061b727b30a2e",
       "current_sha256": "1d9fc3f5b0e028a4c03229d7c224b48b0a04df15b2926531a0377435707fdbcf",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "545bff2f9bb4d7c3a983",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.adventinternational.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.adventinternational.com",
+      "final_url": "https://www.adventinternational.com",
+      "previous_sha256": "1e891bd52022ae8b2184122d3caa9470b296ee344dbc9938547da9e76103c39f",
+      "current_sha256": "a2e5970bdc74110f4a75e9e3cf67445d7a11971cf57adf5fd660afbd2863d828",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6c955c3967117faa9b33",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.baincapital.com",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.baincapitalcredit.com/",
+          "source_field": "Bain Capital Credit official news index",
+          "source_role": "official_source",
+          "source_type": "official_issuer_news_index",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page."
+        },
+        {
+          "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+          "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-08-30",
+          "verified_at": "2026-12-26",
+          "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release."
+        }
+      ],
+      "source_url": "https://www.baincapital.com/contact",
+      "final_url": "https://www.baincapital.com/contact",
+      "previous_sha256": "5d57edf987db01c63652401860ba9a1c77f217bff9b3894d06cd2479246f9e56",
+      "current_sha256": "2d6f22ff70584b29c9e0c52aa77c054b0571aed04f61d747ce727da32c3853ac",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "4c760f6a76c43cbbda00",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "d8596760275a7c42bcf42aa306819ce6f466a079782a334c5260a14661c91a02",
+      "current_sha256": "e849aa2f64c32c28cb4e71b43407554b2dae53cb001a4f8b691c7d19b90bbd82",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "f6876a19528a4d6d5622",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.macquarie.com/au/en/investors.html",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.macquarie.com",
+      "final_url": "https://www.macquarie.com/us/en.html",
+      "previous_sha256": "7cdf09298290b25e7aad1c6e14d4cd8fd20d01a426f3921c8ed205bb49796f52",
+      "current_sha256": "9a81fac304622f017a808320bdc68bf946ae826eb8e1a73881c03d78579fbfb0",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "7a88083af9d84e180faf",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "The-K Teachers' Credit Union (KTCU)",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ktcu.or.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+      "final_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+      "previous_sha256": "1508c2322f34a7de19ff52178981bf23001a073fc50a2f05edaeb4a35c652b66",
+      "current_sha256": "aa62ad8ff8a3795348e482aa620ab637c1f83566a08c7809aa8ca61b6f16713f",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "1fed5164f0199649be09",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Police Mutual Aid Association",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.pmaa.or.kr/www/1461131407276/content.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.pmaa.or.kr",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.pmaa.or.kr/www/1461131418076/content.do",
+          "source_field": "Police Mutual Aid Association manager selection criteria",
+          "source_role": "official_source",
+          "source_type": "official_manager_selection_page",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official association disclosure page describes entrusted manager selection criteria and process."
+        }
+      ],
+      "source_url": "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
+      "final_url": "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
+      "previous_sha256": "21d644cd12ec011259fa4bcf97198d4466bf2b9c1f6957989e6000ec98d14843",
+      "current_sha256": "b2139eca2222b70e6f57de07fe3de5db2f2285fe7627dc80a4c346e59ee8b17e",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "bd3d2b05c8bb85293344",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Firefighters Mutual Aid Association",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.focu.or.kr/about/asset/committee.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.focu.or.kr/main.do",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.thebell.co.kr/front/newsview.asp?code=0103&key=202605271501296840105532",
+          "source_field": "Firefighters Mutual Aid 2025 year-end assets and returns",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-05-27",
+          "verified_at": "2026-12-26",
+          "verification_note": "TheBell 27-May-2026 report: total assets KRW 3.0098tn at 31-Dec-2025 and 2025 investment return above 10%."
+        }
+      ],
+      "source_url": "https://www.newstomato.com/ReadNews.aspx?no=1324511",
+      "final_url": "https://www.newstomato.com/ReadNews.aspx?no=1324511",
+      "previous_sha256": "e6833aac49e480e4e742efbba01a2a27fb8f3e444b14f9e6f7d89598e4ef24fb",
+      "current_sha256": "aa310aa8f2de5e580d36b5bab17530cde13a0e375314c9fd7b8b42aaf27551ee",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "c92fba6086907bddc3e4",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.kyobo.com",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+          "source_field": "Kyobo Life FY2026 Q3 results release",
+          "source_role": "official_source",
+          "source_type": "issuer_results_release",
+          "published_at": "2026-11-16",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Kyobo newsroom report dated 16-Nov-2026; includes 1-9M net income, insurance result and CSM figures."
+        }
+      ],
+      "source_url": "https://www.yna.co.kr/view/AKR20261116164900002",
+      "final_url": "https://www.yna.co.kr/view/AKR20261116164900002",
+      "previous_sha256": "9064992de01ea0cbe0075719ee009dfaa06cfa9dc94bbab499c7163deb8965b5",
+      "current_sha256": "284e1641e3a5711f9c8deb5c7fc50c65aa79353ed117a15931d2afe88a0ec6c5",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "b448608e7f9c6e680cea",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-26T15:03:34.477874+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
+      "category": "LP",
+      "institution": "KB Insurance",
+      "source_field": "KB Insurance 2026 Q3 results analysis",
+      "source_role": "secondary_news",
+      "review_priority": "medium",
+      "review_bucket": "recheck_confirmed",
+      "source_url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+      "fallback_for_url": "https://www.kbinsure.co.kr",
+      "final_url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+      "previous_sha256": "c66b134e05b43662a6f0f57f0cbac5fc1f6bd62fe813f5ab6f1792281f43d69a",
+      "current_sha256": "7371259fe74f5d2e31d27a6dcbf9540dff642eca3b890dcdde1655bc9337bc7d",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://www.kbinsure.co.kr/CG801010001.ec?mdmn=0104",
+          "source_role": "primary_report"
+        },
+        {
+          "url": "http://kpub.knia.or.kr",
+          "source_field": "Korea Non-Life Insurance Association disclosure portal",
+          "source_role": "official_source",
+          "source_type": "official_industry_disclosure_portal",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+        },
+        {
+          "url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+          "source_field": "KB Insurance 2026 Q3 results analysis",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-12-11",
+          "verified_at": "2026-12-26",
+          "verification_note": "Korea Financial News 11-Dec-2026 analysis of 2026 Q3 management disclosures: KB Insurance 9M net income KRW 681.1bn; 9M insurance profit KRW 742.1bn."
+        }
+      ],
+      "review_instructions": [
+        "Open the successful official alternative source URL.",
+        "Confirm the publication date and source identity.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "e4becdda69ae183e98c3",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "NH NongHyup Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nhlife.co.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.news1.kr/finance/insurance-card/6335066",
+      "final_url": "https://www.news1.kr/finance/insurance-card/6335066",
+      "previous_sha256": "d53c3fb82b40743ef570ba9b06b3e492c7ed6180e5e96e0889a62893da572d44",
+      "current_sha256": "931d6115d5571d13775d7e6d8262960fa5da130ac5282cea63350f06c64cd77a",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "fd56fd3f65b32f5b0158",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Export-Import Bank of Korea",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1",
+          "source_role": "contact_ir"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.koreaexim.go.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.investchosun.com/m/article.html?contid=2026111180077",
+      "final_url": "https://www.investchosun.com/m/article.html?contid=2026111180077",
+      "previous_sha256": "b277fafa980fb12dd609861fb126e1df6588b090cbd079cfe537614a0651d52d",
+      "current_sha256": "3318df7e2dde39580a794f67be63647fb362cf0d824ba555faf65b101a5c0d3f",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "aff6ef5b71e70d8dada6",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "c7f8c3d558d7348c4b2449917d86e7e86958d56559be4152f3289934665cb0d0",
+      "current_sha256": "53c28d4fe53b9cc4a3d2ae7d908ca904ac7f953eb9e8612d3a3a0462af69a2b2",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "d228786b3a93a48e9795",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "primary_report"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "88c2edcbedd9103fb69bb86ac50269334ea343c6077817e8e92d1045e51ffceb",
+      "current_sha256": "3795d9a24ed69bab5e65f9445f51cc698a249057ca6a3b30ea185e79871ad4ed",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "92ae8482292ce2eace92",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T15:03:34.477874+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "1d9fc3f5b0e028a4c03229d7c224b48b0a04df15b2926531a0377435707fdbcf",
+      "current_sha256": "2b698194e48d8501e3703134928b21769f77cd200c9d348e0b549e283989f17e",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
