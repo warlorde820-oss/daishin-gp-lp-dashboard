@@ -335,6 +335,7 @@ FALLBACK_ROLE_RANK = {
     "official_source": 2,
     "contact_ir": 1,
     "homepage": 0,
+    "secondary_news": 1,
     "other": 0,
 }
 IDENTITY_STOPWORDS = {
@@ -366,12 +367,12 @@ def select_fallback_alternatives(source):
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
         # A primary report may fall back to a registered official source
-        # page (for example, an IR/disclosure index) even though that route
-        # is ranked below a direct report URL. Generic contact pages and
-        # homepages remain ineligible for primary-report fallback.
+        # page or clearly labelled reputable news source. Secondary news
+        # remains distinct from issuer documents in the review queue.
+        # Generic contact pages and homepages remain ineligible.
         if alternative_rank < source_rank and not (
             source_role_name == "primary_report"
-            and alternative_role == "official_source"
+            and alternative_role in ("official_source", "secondary_news")
         ):
             continue
         seen.add(url)
