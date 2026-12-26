@@ -309,6 +309,14 @@
         "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "Official association disclosure page describes entrusted manager selection criteria and process."
+      },
+      {
+        "url": "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
+        "source_field": "Police Mutual Aid 2026 investment allocation news",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "verified_at": "2026-12-26",
+        "verification_note": "IB Tomato article published in December 2026; reports domestic equity holdings and allocation as of May 2026. It is secondary news, not an official association report."
       }
     ]
   },
@@ -525,13 +533,13 @@
     ],
     "sources": [
       {
-        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=32603",
-        "source_field": "KAMCO 2026 Q3 mid-term financial management plan disclosure",
+        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=3160",
+        "source_field": "KAMCO 2026 Q3 investment execution report",
         "source_role": "official_source",
         "source_type": "official_quarterly_disclosure",
         "published_at": "2026-10-14",
         "verified_at": "2026-12-26",
-        "verification_note": "Official ALIO disclosure for KAMCO; 2026-2030 medium-term financial management plan, Q3 reference."
+        "verification_note": "Verified ALIO report for Korea Asset Management Corporation: 2026 Q3 investment execution, reference date 30-Sep-2026 and submission date 14-Oct-2026."
       }
     ]
   },
@@ -541,13 +549,13 @@
     ],
     "sources": [
       {
-        "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089",
-        "source_field": "COMWEL institution disclosure page",
+        "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0035",
+        "source_field": "COMWEL 2026 Q3 institution disclosure page",
         "source_role": "official_source",
         "source_type": "official_institution_disclosure",
         "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
-        "verification_note": "Official ALIO institution disclosure page for Korea Workers' Compensation & Welfare Service."
+        "verification_note": "ALIO identifies institution code C0035 as Korea Workers' Compensation & Welfare Service and lists the 2026 Q3 institution report."
       }
     ]
   }
