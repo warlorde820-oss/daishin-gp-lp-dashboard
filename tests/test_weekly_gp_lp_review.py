@@ -98,7 +98,7 @@ class SourceMonitorTests(unittest.TestCase):
 
     def test_long_retry_after_defers_request_instead_of_retrying_early(self):
         headers = Message()
-        headers["Retry-After"] = "600"
+        headers["Retry-After"] = "120"
         error = HTTPError(
             "https://example.com", 429, "Too Many Requests", headers, None
         )
