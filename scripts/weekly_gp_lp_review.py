@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX_FILE = ROOT / "index.html"
 CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
+FALLBACK_REGISTRY_FILE = ROOT / "data" / "gp_lp_official_fallbacks.json"
 
 MAX_BYTES = 8 * 1024 * 1024
 MAX_PDF_PAGES = 80
@@ -38,7 +39,7 @@ REQUEST_TIMEOUT = 10
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
-MAX_INLINE_RETRY_AFTER_SECONDS = 15
+MAX_INLINE_RETRY_AFTER_SECONDS = 300
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
 
@@ -410,6 +411,50 @@ def fallback_identity_matches(source, primary_url, alternative, result):
     return any(token in sample for token in tokens)
 
 
+def apply_registered_fallbacks(sources, registry=None):
+    """Attach independently verified institution-specific official alternatives.
+
+    The registry is additive: it never overwrites the dashboard's master
+    source fields or silently changes GP/LP facts.
+    """
+    if registry is None:
+        registry = read_json(FALLBACK_REGISTRY_FILE, {})
+
+    if not isinstance(registry, dict):
+        raise RuntimeError("Official fallback registry must be a JSON object")
+
+    for source in sources:
+        entry = registry.get(source.get("institution"), {})
+        if not isinstance(entry, dict):
+            continue
+
+        identity_terms = list(source.get("identity_terms", []))
+        for term in entry.get("identity_terms", []):
+            if isinstance(term, str) and term.strip() and term not in identity_terms:
+                identity_terms.append(term.strip())
+        source["identity_terms"] = identity_terms
+
+        alternatives = source.setdefault("alternative_sources", [])
+        seen = {
+            item.get("url")
+            for item in alternatives
+            if isinstance(item, dict) and item.get("url")
+        }
+        for item in entry.get("sources", []):
+            if not isinstance(item, dict):
+                continue
+            alternative = dict(item)
+            url = alternative.get("url")
+            if not valid_http_url(url) or url == source.get("url") or url in seen:
+                continue
+            alternative.setdefault("source_field", "Registered official alternative")
+            alternative.setdefault("source_role", "official_source")
+            alternatives.append(alternative)
+            seen.add(url)
+
+    return sources
+
+
 def collect_sources(data):
     sources = []
     seen = set()
@@ -706,8 +751,8 @@ def fetch_response(url):
                 )
 
             # 403/404 and other non-transient responses are never retried.
-            # 429 gets one short retry; other transient 5xx/408 responses get
-            # at most two retries with bounded backoff.
+            # 429 gets one server-directed retry; other transient 5xx/408 responses
+            # get at most two retries with bounded backoff.
             retry_limit = 1 if exc.code == 429 else MAX_RETRIES
             if exc.code not in RETRYABLE_HTTP_CODES or attempt >= retry_limit:
                 raise
@@ -1051,7 +1096,7 @@ def main():
 
     print("Loading GP/LP dashboard records...")
     data = load_dashboard_data()
-    sources = collect_sources(data)
+    sources = apply_registered_fallbacks(collect_sources(data))
 
     print(
         f"GP: {len(data.get('gps', []))}, "
