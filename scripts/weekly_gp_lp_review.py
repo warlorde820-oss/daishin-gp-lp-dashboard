@@ -4,6 +4,7 @@
 """Weekly GP/LP source monitor. Master GP/LP records are never edited here."""
 
 import gzip
+import io
 import hashlib
 import json
 import re
@@ -17,20 +18,28 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
+
+try:
+    from pypdf import PdfReader
+except ImportError:
+    PdfReader = None
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_FILE = ROOT / "index.html"
 CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
+FALLBACK_REGISTRY_FILE = ROOT / "data" / "gp_lp_official_fallbacks.json"
 
 MAX_BYTES = 8 * 1024 * 1024
-REQUEST_TIMEOUT = 30
-REQUEST_DELAY = 0.8
-MAX_RETRIES = 3
+MAX_PDF_PAGES = 80
+MAX_LINKED_PDFS = 3
+REQUEST_TIMEOUT = 10
+REQUEST_DELAY = 0.25
+MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
-MAX_RETRY_AFTER_SECONDS = 120
+MAX_INLINE_RETRY_AFTER_SECONDS = 60  # longer server delays defer to the next scan
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
 
@@ -55,6 +64,33 @@ LP_URL_FIELDS = [
 ]
 GP_NAME_FIELDS = ["GP Name"]
 LP_NAME_FIELDS = ["LP Name (EN)", "LP Name"]
+
+
+class DocumentLinkExtractor(HTMLParser):
+    """Collect PDF links from official HTML disclosure and IR pages."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self._href = None
+        self._text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            attrs = dict(attrs)
+            self._href = (attrs.get("href") or "").strip()
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href:
+            clean = " ".join(data.split())
+            if clean:
+                self._text.append(clean)
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self._href:
+            self.links.append((self._href, " ".join(self._text)))
+            self._href = None
+            self._text = []
 
 
 class TextExtractor(HTMLParser):
@@ -264,6 +300,24 @@ def valid_http_url(value):
         return False
 
 
+def clear_stale_error_metadata(record):
+    """Remove diagnostics from an earlier failed check after a successful fetch."""
+    for key in (
+        "error_group",
+        "last_error_type",
+        "last_error",
+        "fallback_attempted",
+        "fallback_status",
+        "fallback_errors",
+        "fallback_success_url",
+        "fallback_for_url",
+        "redirect_location",
+        "redirect_from_url",
+    ):
+        record.pop(key, None)
+    return record
+
+
 def source_role(field):
     if field in ("Latest GP Report URL", "Latest LP Report URL"):
         return "primary_report", "high"
@@ -274,6 +328,132 @@ def source_role(field):
     if field in ("Homepage", "Website"):
         return "homepage", "low"
     return "other", "medium"
+
+
+FALLBACK_ROLE_RANK = {
+    "primary_report": 3,
+    "official_source": 2,
+    "contact_ir": 1,
+    "homepage": 0,
+    "secondary_news": 1,
+    "other": 0,
+}
+IDENTITY_STOPWORDS = {
+    "the", "and", "for", "from", "with", "inc", "llc", "ltd",
+    "limited", "corporation", "corp", "company", "co", "group",
+    "holdings", "partners", "capital", "asset", "assets",
+    "management", "financial", "finance", "insurance", "life",
+    "fire", "marine", "bank", "mutual", "fund", "funds",
+    "korea", "of", "a", "an"
+}
+
+
+def select_fallback_alternatives(source):
+    """Keep registered alternatives even when they are monitored source rows.
+
+    The result cache in main() ensures a URL is fetched at most once per run.
+    """
+    selected = []
+    seen = set()
+    source_role_name = source.get("source_role", "other")
+    source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
+
+    for item in source.get("alternative_sources", []):
+        if not isinstance(item, dict):
+            continue
+        url = item.get("url")
+        if not valid_http_url(url) or url == source.get("url") or url in seen:
+            continue
+        alternative_role = item.get("source_role", "other")
+        alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
+        # A primary report may fall back to a registered official source
+        # page or clearly labelled reputable news source. Secondary news
+        # remains distinct from issuer documents in the review queue.
+        # Generic contact pages and homepages remain ineligible.
+        if alternative_rank < source_rank and not (
+            source_role_name == "primary_report"
+            and alternative_role in ("official_source", "secondary_news")
+        ):
+            continue
+        seen.add(url)
+        selected.append(item)
+
+    selected.sort(
+        key=lambda item: (
+            -FALLBACK_ROLE_RANK.get(item.get("source_role", "other"), 0),
+            item.get("url", "")
+        )
+    )
+    return selected
+
+
+def fallback_identity_matches(source, primary_url, alternative, result):
+    """Require evidence that a cross-host fallback belongs to the same entity."""
+    alternative_url = alternative.get("url", "")
+    primary_host = (urlparse(primary_url).hostname or "").lower()
+    alternative_host = (urlparse(alternative_url).hostname or "").lower()
+    if primary_host and primary_host == alternative_host:
+        return True
+
+    sample = str(result.get("_content_sample", "")).casefold()
+    identity_values = [
+        source.get("institution", ""),
+        *source.get("identity_terms", []),
+    ]
+    tokens = []
+    for value in identity_values:
+        tokens.extend(
+            token
+            for token in re.findall(r"[a-z0-9가-힣]+", str(value).casefold())
+            if len(token) >= 3 and token not in IDENTITY_STOPWORDS
+        )
+    if not tokens:
+        return False
+    return any(token in sample for token in tokens)
+
+
+def apply_registered_fallbacks(sources, registry=None):
+    """Attach independently verified institution-specific official alternatives.
+
+    The registry is additive: it never overwrites the dashboard's master
+    source fields or silently changes GP/LP facts.
+    """
+    if registry is None:
+        registry = read_json(FALLBACK_REGISTRY_FILE, {})
+
+    if not isinstance(registry, dict):
+        raise RuntimeError("Official fallback registry must be a JSON object")
+
+    for source in sources:
+        entry = registry.get(source.get("institution"), {})
+        if not isinstance(entry, dict):
+            continue
+
+        identity_terms = list(source.get("identity_terms", []))
+        for term in entry.get("identity_terms", []):
+            if isinstance(term, str) and term.strip() and term not in identity_terms:
+                identity_terms.append(term.strip())
+        source["identity_terms"] = identity_terms
+
+        alternatives = source.setdefault("alternative_sources", [])
+        seen = {
+            item.get("url")
+            for item in alternatives
+            if isinstance(item, dict) and item.get("url")
+        }
+        for item in entry.get("sources", []):
+            if not isinstance(item, dict):
+                continue
+            alternative = dict(item)
+            url = alternative.get("url")
+            if not valid_http_url(url) or url == source.get("url") or url in seen:
+                continue
+            alternative.setdefault("source_field", "Registered official alternative")
+            alternative.setdefault("source_role", "official_source")
+            alternatives.append(alternative)
+            seen.add(url)
+
+    return sources
 
 
 def collect_sources(data):
@@ -292,6 +472,16 @@ def collect_sources(data):
                  if record.get(field)),
                 "Unnamed institution"
             )
+            # Cross-host disclosure pages may identify Korean institutions
+            # only by their local-language legal name, not the English label.
+            identity_terms = [
+                str(value).strip()
+                for field, value in record.items()
+                if field.upper().endswith("(KR)")
+                and "NAME" in field.upper()
+                and isinstance(value, str)
+                and value.strip()
+            ]
             available = []
             for field in url_fields:
                 url = record.get(field)
@@ -314,6 +504,7 @@ def collect_sources(data):
                 ]
                 sources.append({
                     "category": category, "institution": name,
+                    "identity_terms": identity_terms,
                     "source_field": item["field"], "url": item["url"],
                     "source_role": item["source_role"],
                     "review_priority": item["review_priority"],
@@ -364,6 +555,47 @@ def decode_html(body, content_type):
         return body.decode("utf-8", errors="replace"), "utf-8-fallback"
 
 
+def discover_pdf_links(body, content_type, base_url):
+    """Return a small, same-host list of likely official report PDFs."""
+    decoded, _ = decode_html(body, content_type)
+    parser = DocumentLinkExtractor()
+    try:
+        parser.feed(decoded)
+        parser.close()
+    except Exception:
+        return []
+
+    base = urlparse(base_url)
+    keywords = (
+        "annual", "quarter", "financial", "earnings", "result",
+        "report", "disclosure", "공시", "경영", "분기", "사업보고서",
+        "실적", "재무", "정기", "연차"
+    )
+    ranked = []
+    seen = set()
+    for href, label in parser.links:
+        absolute = urljoin(base_url, href)
+        parsed = urlparse(absolute)
+        if parsed.scheme not in ("http", "https"):
+            continue
+        if (parsed.hostname or "").lower() != (base.hostname or "").lower():
+            continue
+        path = parsed.path.lower()
+        if not path.endswith(".pdf"):
+            continue
+        if absolute in seen:
+            continue
+        seen.add(absolute)
+        text = (label + " " + path).lower()
+        # Reward each relevant term so specific annual/financial reports
+        # outrank generic attachments when only a few PDFs can be fetched.
+        score = 2
+        score += sum(1 for word in keywords if word in text)
+        ranked.append((score, absolute))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    return [url for _, url in ranked[:MAX_LINKED_PDFS]]
+
+
 def extract_html_text(body, content_type):
     decoded, charset = decode_html(body, content_type)
     parser = TextExtractor()
@@ -412,7 +644,7 @@ def get_retry_after_seconds(http_error):
     try:
         return max(
             0,
-            min(float(value), MAX_RETRY_AFTER_SECONDS)
+            float(value)
         )
     except (TypeError, ValueError):
         pass
@@ -423,29 +655,32 @@ def get_retry_after_seconds(http_error):
             dt = dt.replace(tzinfo=timezone.utc)
 
         seconds = (dt - datetime.now(timezone.utc)).total_seconds()
-        return max(0, min(seconds, MAX_RETRY_AFTER_SECONDS))
+        return max(0, seconds)
     except Exception:
         return None
 
 
 def is_retryable_network_error(exc):
-    if isinstance(
-        exc,
-        (TimeoutError, socket.timeout, ConnectionError, ssl.SSLError)
-    ):
+    # Certificate validation and hostname errors are deterministic for an
+    # endpoint. Retrying cannot repair the remote certificate or configured
+    # hostname, and only delays the full source scan.
+    if isinstance(exc, ssl.SSLError):
+        message = str(exc).lower()
+        if any(marker in message for marker in (
+            "certificate verify failed",
+            "hostname mismatch",
+            "certificate is not valid",
+            "doesn't match",
+            "does not match",
+        )):
+            return False
         return True
 
     if isinstance(exc, URLError):
-        return isinstance(
-            exc.reason,
-            (
-                TimeoutError,
-                socket.timeout,
-                ConnectionError,
-                ssl.SSLError,
-                OSError
-            )
-        )
+        return is_retryable_network_error(exc.reason)
+
+    if isinstance(exc, (TimeoutError, socket.timeout, ConnectionError)):
+        return True
 
     return False
 
@@ -453,7 +688,7 @@ def is_retryable_network_error(exc):
 def retry_delay(attempt):
     return min(
         RETRY_BASE_SECONDS * (2 ** attempt),
-        MAX_RETRY_AFTER_SECONDS
+        MAX_INLINE_RETRY_AFTER_SECONDS
     )
 
 
@@ -508,17 +743,34 @@ def fetch_response(url):
 
         except HTTPError as exc:
             last_error = exc
+            if 300 <= exc.code < 400:
+                details = redirect_error_details(exc)
+                print(
+                    "  REDIRECT DIAGNOSTIC: "
+                    f"from={details.get('redirect_from_url')}; "
+                    f"location={details.get('redirect_location') or '<missing>'}"
+                )
 
-            if exc.code not in RETRYABLE_HTTP_CODES or attempt >= MAX_RETRIES:
+            # 403/404 and other non-transient responses are never retried.
+            # 429 gets one server-directed retry; other transient 5xx/408 responses
+            # get at most two retries with bounded backoff.
+            retry_limit = 1 if exc.code == 429 else MAX_RETRIES
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt >= retry_limit:
                 raise
 
             wait = get_retry_after_seconds(exc)
+            if wait is not None and wait > MAX_INLINE_RETRY_AFTER_SECONDS:
+                print(
+                    f"  DEFER: HTTP {exc.code}, server requested "
+                    f"{wait:.0f}s via Retry-After; retry on a later scan"
+                )
+                raise
             if wait is None:
-                wait = retry_delay(attempt)
+                wait = min(retry_delay(attempt), 15)
 
             print(
                 f"  RETRY: HTTP {exc.code}, "
-                f"attempt {attempt + 1}/{MAX_RETRIES + 1}, "
+                f"attempt {attempt + 1}/{retry_limit + 1}, "
                 f"waiting {wait:.1f}s"
             )
 
@@ -532,16 +784,18 @@ def fetch_response(url):
         except (URLError, TimeoutError, OSError) as exc:
             last_error = exc
 
+            # Network failures/timeouts are expensive across 151+ URLs.
+            # Retry once only, then move to the registered alternative.
             if (
                 not is_retryable_network_error(exc)
-                or attempt >= MAX_RETRIES
+                or attempt >= 1
             ):
                 raise
 
-            wait = retry_delay(attempt)
+            wait = min(retry_delay(attempt), 3)
             print(
                 f"  RETRY: Network error, "
-                f"attempt {attempt + 1}/{MAX_RETRIES + 1}, "
+                f"attempt {attempt + 1}/2, "
                 f"waiting {wait:.1f}s"
             )
             time.sleep(wait)
@@ -551,23 +805,131 @@ def fetch_response(url):
     )
 
 
+def extract_pdf_text(body):
+    """Extract searchable text from official PDF reports when possible."""
+    if PdfReader is None:
+        raise RuntimeError("PDF text extraction unavailable: install pypdf")
+    try:
+        reader = PdfReader(io.BytesIO(body), strict=False)
+        if reader.is_encrypted:
+            try:
+                reader.decrypt("")
+            except Exception as exc:
+                raise RuntimeError("PDF is encrypted and cannot be read") from exc
+        pages = []
+        for page in reader.pages[:MAX_PDF_PAGES]:
+            pages.append(page.extract_text() or "")
+        text = " ".join(" ".join(pages).split())
+        if not text:
+            raise RuntimeError("PDF contains no extractable text; OCR is required")
+        return text.encode("utf-8")
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        raise RuntimeError(f"PDF parsing failed: {exc}") from exc
+
+
 def fetch_fingerprint(url):
     response = fetch_response(url)
     body = response["body"]
     content_type = response["content_type"]
     charset = None
 
-    if is_html_response(content_type, body):
-        normalized, charset = extract_html_text(body, content_type)
-        extraction_status = "success"
-        fingerprint_basis = "normalized_html_text_or_metadata"
+    is_pdf = (
+        "application/pdf" in (content_type or "").lower()
+        or body[:5] == b"%PDF-"
+        or urlparse(response["final_url"]).path.lower().endswith(".pdf")
+    )
+    if is_pdf:
+        normalized = extract_pdf_text(body)
+        extraction_status = "pdf_text_extracted"
+        fingerprint_basis = "normalized_pdf_text"
+    elif is_html_response(content_type, body):
+        linked_documents = []
+        document_parts = []
+        try:
+            normalized, charset = extract_html_text(body, content_type)
+        except RuntimeError:
+            normalized, charset = b"", None
+        for document_url in discover_pdf_links(
+            body, content_type, response["final_url"]
+        ):
+            try:
+                document_response = fetch_response(document_url)
+                document_body = document_response["body"]
+                document_is_pdf = (
+                    "application/pdf" in
+                    (document_response["content_type"] or "").lower()
+                    or document_body[:5] == b"%PDF-"
+                    or urlparse(document_response["final_url"]).path.lower().endswith(".pdf")
+                )
+                if not document_is_pdf:
+                    continue
+                document_text = extract_pdf_text(document_body)
+                document_parts.append(
+                    (document_url + " " + document_text.decode("utf-8"))
+                )
+                linked_documents.append({
+                    "url": document_url,
+                    "final_url": document_response["final_url"],
+                    "status": "pdf_text_extracted",
+                    "bytes": len(document_body)
+                })
+            except Exception as document_exc:
+                linked_documents.append({
+                    "url": document_url,
+                    "status": "failed",
+                    "error_type": classify_error(document_exc),
+                    "error": str(document_exc)[:300]
+                })
+        if document_parts:
+            normalized += b" " + " ".join(document_parts).encode("utf-8")
+        elif not normalized:
+            raise RuntimeError(
+                "HTML page had no extractable text and no usable linked PDF; "
+                "direct document URL or browser rendering is required"
+            )
+        extraction_status = (
+            "html_and_linked_pdf_text_extracted"
+            if document_parts else "success"
+        )
+        fingerprint_basis = (
+            "normalized_html_plus_linked_pdf_text"
+            if document_parts else "normalized_html_text_or_metadata"
+        )
     else:
+        linked_documents = [];
         normalized = body
         extraction_status = "raw_binary"
         fingerprint_basis = "raw_response_body"
 
     if not normalized:
-        raise RuntimeError("Fingerprint input is empty")
+        raise RuntimeError(
+            "HTML page had no extractable text and no usable linked PDF "
+            "was found; browser rendering or a direct document URL is required"
+        )
+
+    if "linked_documents" in locals():
+        found_docs = [
+            item for item in linked_documents
+            if item.get("status") == "pdf_text_extracted"
+        ]
+        failed_docs = [
+            item for item in linked_documents
+            if item.get("status") != "pdf_text_extracted"
+        ]
+        if found_docs:
+            print(
+                f"  LINKED PDF TEXT EXTRACTED: {len(found_docs)} "
+                f"(failed: {len(failed_docs)})"
+            )
+        elif linked_documents:
+            print(
+                f"  LINKED PDF DISCOVERY: {len(linked_documents)} found, "
+                "but none yielded extractable text"
+            )
+        else:
+            print("  LINKED PDF DISCOVERY: no same-host PDF links found")
 
     digest = hashlib.sha256(normalized).hexdigest()
 
@@ -582,10 +944,15 @@ def fetch_fingerprint(url):
         "content_type": content_type,
         "final_url": response["final_url"],
         "bytes": len(body),
+        "document_type": "pdf" if is_pdf else "html" if is_html_response(content_type, body) else "binary",
         "attempts": response["attempts"],
         "extraction_status": extraction_status,
         "fingerprint_basis": fingerprint_basis,
         "charset": charset,
+        "linked_documents": linked_documents if "linked_documents" in locals() else [],
+        # Kept only in memory for fallback identity checks; callers remove it
+        # before persisting monitoring JSON.
+        "_content_sample": normalized[:10000].decode("utf-8", errors="ignore"),
         "last_checked_at": utc_now(),
         "last_error": None
     }
@@ -658,19 +1025,40 @@ def classify_error(exc):
 
     message = str(exc).lower()
 
+    # Separate content extraction failures from network/access failures.
     if (
-        "extraction returned no visible text" in message
+        "html page had no extractable text" in message
+        or "extraction returned no visible text" in message
         or "no visible text or useful metadata" in message
+        or "browser rendering is required" in message
     ):
         return "html_extraction_empty"
     if "html parsing failed" in message:
         return "html_parsing_error"
+    if "pdf contains no extractable text" in message or "pdf parsing failed" in message:
+        return "pdf_extraction_error"
+    if "pdf is encrypted" in message:
+        return "pdf_encrypted"
+    if "pdf text extraction unavailable" in message:
+        return "pdf_dependency_missing"
     if "exceeds size limit" in message:
         return "response_too_large"
     if "body is empty" in message:
         return "empty_response"
 
     return "other_error"
+
+
+def redirect_error_details(exc):
+    """Capture the server's redirect target when urllib cannot follow it."""
+    if not isinstance(exc, HTTPError) or not 300 <= exc.code < 400:
+        return {}
+    headers = getattr(exc, "headers", None)
+    location = headers.get("Location") if headers else None
+    return {
+        "redirect_from_url": exc.geturl(),
+        "redirect_location": location,
+    }
 
 
 def update_error_record(checksum_map, url, previous, source, exc):
@@ -692,7 +1080,8 @@ def update_error_record(checksum_map, url, previous, source, exc):
         "error_group": error_group,
         "last_checked_at": utc_now(),
         "last_error": str(exc),
-        "last_error_type": error_type
+        "last_error_type": error_type,
+        **redirect_error_details(exc),
     }
 
     if previous.get("sha256") == EMPTY_SHA256:
@@ -708,7 +1097,7 @@ def main():
 
     print("Loading GP/LP dashboard records...")
     data = load_dashboard_data()
-    sources = collect_sources(data)
+    sources = apply_registered_fallbacks(collect_sources(data))
 
     print(
         f"GP: {len(data.get('gps', []))}, "
@@ -761,11 +1150,19 @@ def main():
     unchanged = 0
     candidates = 0
     retry_success = 0
+    fallback_attempts = 0
+    fallback_successes = 0
+    fallback_failures = 0
 
     http_errors = 0
     network_errors = 0
     extraction_errors = 0
     error_counts = {}
+    # Shared fallback URLs must be requested only once per run. Several
+    # monitored rows for one institution can point to the same homepage/IR
+    # fallback; repeating a blocked or rate-limited URL only amplifies errors.
+    source_results = {}
+    monitored_source_urls = {item["url"] for item in sources}
 
     for index, source in enumerate(sources, 1):
         url = source["url"]
@@ -780,7 +1177,15 @@ def main():
             previous = {}
 
         try:
-            result = fetch_fingerprint(url)
+            cached_source = source_results.get(url)
+            if cached_source and cached_source.get("ok"):
+                result = cached_source["result"]
+                print("  REUSED: source response already fetched as a fallback")
+            elif cached_source:
+                raise cached_source["error"]
+            else:
+                result = fetch_fingerprint(url)
+                source_results[url] = {"ok": True, "result": result}
             success += 1
 
             if result["attempts"] > 1:
@@ -796,6 +1201,7 @@ def main():
                 "institution": source["institution"],
                 "source_field": source["source_field"]
             }
+            current.pop("_content_sample", None)
 
             if not valid_old:
                 checksum_map[url] = current
@@ -892,13 +1298,13 @@ def main():
                         "observed in a later successful check"
                     )
 
-                updated = {
+                updated = clear_stale_error_metadata({
                     **previous,
                     **result,
                     "category": source["category"],
                     "institution": source["institution"],
                     "source_field": source["source_field"]
-                }
+                })
 
                 if updated != previous:
                     checksum_map[url] = updated
@@ -907,28 +1313,168 @@ def main():
                 print("  No content change")
 
         except Exception as exc:
-            errors += 1
-
-            error_type = update_error_record(
-                checksum_map,
-                url,
-                previous,
-                source,
-                exc
-            )
+            source_results[url] = {"ok": False, "error": exc}
+            error_type = classify_error(exc)
+            update_error_record(checksum_map, url, previous, source, exc)
             manifest_changed = True
-            error_counts[error_type] = (
-                error_counts.get(error_type, 0) + 1
-            )
+            fallback_ok = False
+            fallback_errors = []
+            fallback_success_url = None
 
-            if error_type.startswith("http_"):
-                http_errors += 1
-            elif error_type.startswith(("network_", "ssl_")):
-                network_errors += 1
-            elif error_type.startswith("html_"):
-                extraction_errors += 1
+            # Use every registered official route, including URLs that are
+            # independently monitored. Cached results prevent duplicate HTTP
+            # requests and let the later primary row reuse an early fallback.
+            alternatives = select_fallback_alternatives(source)
+            for alternative in alternatives:
+                alt_url = alternative.get("url")
+                alt_previous = checksum_map.get(alt_url, {})
+                if not isinstance(alt_previous, dict):
+                    alt_previous = {}
+                fallback_attempts += 1
+                try:
+                    cached_alternative = source_results.get(alt_url)
+                    if cached_alternative:
+                        if not cached_alternative.get("ok"):
+                            raise cached_alternative["error"]
+                        alt_result = cached_alternative["result"]
+                    else:
+                        alt_result = fetch_fingerprint(alt_url)
+                        source_results[alt_url] = {
+                            "ok": True, "result": alt_result
+                        }
 
-            print(f"  SOURCE ERROR [{error_type}]: {exc}")
+                    if not fallback_identity_matches(
+                        source, url, alternative, alt_result
+                    ):
+                        raise RuntimeError(
+                            "fallback_identity_mismatch: extracted content "
+                            "does not identify the monitored institution"
+                        )
+
+                    alt_current = clear_stale_error_metadata({
+                        **alt_previous,
+                        **alt_result,
+                        "category": source["category"],
+                        "institution": source["institution"],
+                        "source_field": alternative.get("source_field", "alternative"),
+                        "last_error": None,
+                        "last_error_type": None
+                    })
+                    alt_current.update({
+                        "fallback_for_url": url,
+                        "fallback_status": "success"
+                    })
+                    alt_current.pop("_content_sample", None)
+                    checksum_map[alt_url] = alt_current
+                    manifest_changed = True
+
+                    # Compare fallback content only with the prior fingerprint
+                    # of that same alternative URL; never compare it with the
+                    # failed primary page's hash.
+                    alt_old_hash = alt_previous.get("sha256")
+                    alt_new_hash = alt_result["sha256"]
+                    if is_valid_digest(alt_old_hash) and alt_old_hash != alt_new_hash:
+                        alt_candidate_id = make_candidate_id(
+                            source["category"], source["institution"],
+                            alt_url, alt_new_hash
+                        )
+                        if alt_candidate_id not in known_ids:
+                            queue_items.append({
+                                "candidate_id": alt_candidate_id,
+                                "status": "pending_review",
+                                "detected_at": now,
+                                "stability_check_count": 1,
+                                "stability_confirmed_at": None,
+                                "review_confidence": "awaiting_second_successful_check",
+                                "category": source["category"],
+                                "institution": source["institution"],
+                                "source_field": alternative.get("source_field", "alternative"),
+                                "source_role": alternative.get("source_role", "other"),
+                                "review_priority": "medium",
+                                "review_bucket": "awaiting_recheck",
+                                "source_url": alt_url,
+                                "fallback_for_url": url,
+                                "final_url": alt_result["final_url"],
+                                "previous_sha256": alt_old_hash,
+                                "current_sha256": alt_new_hash,
+                                "content_type": alt_result["content_type"],
+                                "http_status": alt_result["status"],
+                                "extraction_status": alt_result["extraction_status"],
+                                "alternative_sources": source.get("alternative_sources", []),
+                                "review_instructions": [
+                                    "Open the successful official alternative source URL.",
+                                    "Confirm the publication date and source identity.",
+                                    "Identify the actual changed facts.",
+                                    "Verify the new value and its unit.",
+                                    "Update the master record only after approval."
+                                ],
+                                "approved_changes": [],
+                                "reviewed_by": None,
+                                "reviewed_at": None
+                            })
+                            known_ids.add(alt_candidate_id)
+                            candidates += 1
+                            queue_changed = True
+                            print("  FALLBACK CONTENT CHANGE: review candidate added")
+
+                    fallback_ok = True
+                    fallback_successes += 1
+                    fallback_success_url = alt_url
+                    if alt_url not in monitored_source_urls:
+                        success += 1
+                    if alt_result["attempts"] > 1:
+                        retry_success += 1
+                    print(
+                        f"  ALTERNATIVE SOURCE OK: {alt_url} "
+                        f"(HTTP {alt_result['status']})"
+                    )
+                    break
+                except Exception as alt_exc:
+                    if alt_url not in source_results:
+                        source_results[alt_url] = {
+                            "ok": False, "error": alt_exc
+                        }
+                    alt_type = classify_error(alt_exc)
+                    fallback_errors.append({
+                        "url": alt_url,
+                        "error_type": alt_type,
+                        "error": str(alt_exc)
+                    })
+                    print(
+                        f"  ALTERNATIVE SOURCE FAILED [{alt_type}]: "
+                        f"{alt_url} - {alt_exc}"
+                    )
+
+            current_error = checksum_map.get(url, {})
+            if isinstance(current_error, dict):
+                current_error["fallback_attempted"] = bool(alternatives)
+                current_error["fallback_status"] = (
+                    "success" if fallback_ok
+                    else "all_alternatives_failed" if alternatives
+                    else "no_alternatives_registered"
+                )
+                current_error["fallback_errors"] = fallback_errors
+                current_error["fallback_success_url"] = fallback_success_url
+                checksum_map[url] = current_error
+                manifest_changed = True
+
+            if not fallback_ok:
+                if alternatives:
+                    fallback_failures += 1
+                errors += 1
+                error_counts[error_type] = error_counts.get(error_type, 0) + 1
+                if error_type.startswith("http_"):
+                    http_errors += 1
+                elif error_type.startswith(("network_", "ssl_")):
+                    network_errors += 1
+                elif error_type.startswith("html_"):
+                    extraction_errors += 1
+                print(f"  SOURCE ERROR [{error_type}]: {exc}")
+            else:
+                print(
+                    f"  PRIMARY SOURCE FAILED [{error_type}], "
+                    "but a registered alternative was verified"
+                )
 
         time.sleep(REQUEST_DELAY)
 
@@ -967,6 +1513,9 @@ def main():
     print(f"Total sources: {len(sources)}")
     print(f"Successful checks: {success}")
     print(f"Successful after retry: {retry_success}")
+    print(f"Fallback attempts: {fallback_attempts}")
+    print(f"Fallback successes: {fallback_successes}")
+    print(f"Fallback unresolved: {fallback_failures}")
     print(f"Unchanged sources: {unchanged}")
     print(f"New baselines: {baselines}")
     print(f"Errors: {errors}")

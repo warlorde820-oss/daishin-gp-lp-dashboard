@@ -1,0 +1,327 @@
+"""Unit tests for source-monitor error classification and PDF discovery."""
+
+import unittest
+from pathlib import Path
+from email.message import Message
+from urllib.error import HTTPError
+from unittest.mock import patch
+
+from scripts.weekly_gp_lp_review import (
+    classify_error,
+    clear_stale_error_metadata,
+    collect_sources,
+    apply_registered_fallbacks,
+    discover_pdf_links,
+    fallback_identity_matches,
+    fetch_response,
+    get_retry_after_seconds,
+    select_fallback_alternatives,
+    redirect_error_details,
+)
+
+
+class SourceMonitorTests(unittest.TestCase):
+    def test_primary_report_can_use_explicitly_labelled_secondary_news_fallback(self):
+        source = {
+            "source_role": "primary_report",
+            "alternative_sources": [{
+                "url": "https://www.einfomax.co.kr/news/example",
+                "source_role": "secondary_news",
+                "source_type": "reputable_news_article",
+            }],
+        }
+
+        selected = select_fallback_alternatives(source)
+
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["source_role"], "secondary_news")
+        self.assertEqual(selected[0]["source_type"], "reputable_news_article")
+
+    def test_registered_official_fallbacks_are_attached_without_overwriting_master_data(self):
+        sources = [{
+            "institution": "Blackstone",
+            "url": "https://www.sec.gov/blocked",
+            "identity_terms": [],
+            "alternative_sources": [],
+        }]
+        registry = {
+            "Blackstone": {
+                "identity_terms": ["Blackstone"],
+                "sources": [{
+                    "url": "https://www.blackstone.com/news/press/q3-2026/",
+                    "source_role": "official_source",
+                    "source_type": "issuer_press_release",
+                    "published_at": "2026-10-22",
+                }],
+            }
+        }
+
+        result = apply_registered_fallbacks(sources, registry)
+
+        self.assertEqual(result[0]["url"], "https://www.sec.gov/blocked")
+        self.assertIn("Blackstone", result[0]["identity_terms"])
+        self.assertEqual(
+            result[0]["alternative_sources"][0]["source_type"],
+            "issuer_press_release",
+        )
+
+    def test_registered_official_fallbacks_skip_duplicate_and_invalid_urls(self):
+        sources = [{
+            "institution": "TPG",
+            "url": "https://example.com/report",
+            "identity_terms": [],
+            "alternative_sources": [{
+                "url": "https://tpg.example/ir",
+                "source_role": "official_source",
+            }],
+        }]
+        registry = {
+            "TPG": {
+                "sources": [
+                    {"url": "https://tpg.example/ir"},
+                    {"url": "javascript:alert(1)"},
+                ]
+            }
+        }
+
+        result = apply_registered_fallbacks(sources, registry)
+
+        self.assertEqual(len(result[0]["alternative_sources"]), 1)
+
+    def test_retry_after_seconds_are_not_shortened(self):
+        headers = Message()
+        headers["Retry-After"] = "60"
+        error = HTTPError(
+            "https://example.com", 429, "Too Many Requests", headers, None
+        )
+        self.assertEqual(get_retry_after_seconds(error), 60.0)
+
+    def test_long_retry_after_defers_request_instead_of_retrying_early(self):
+        headers = Message()
+        headers["Retry-After"] = "120"
+        error = HTTPError(
+            "https://example.com", 429, "Too Many Requests", headers, None
+        )
+        with patch("scripts.weekly_gp_lp_review.urlopen", side_effect=error) as mocked:
+            with self.assertRaises(HTTPError):
+                fetch_response("https://example.com")
+        self.assertEqual(mocked.call_count, 1)
+
+    def test_307_redirect_diagnostics_preserve_location_header(self):
+        headers = Message()
+        headers["Location"] = "https://www.example.com/canonical"
+        error = HTTPError(
+            "https://example.com/old", 307, "Temporary Redirect", headers, None
+        )
+
+        details = redirect_error_details(error)
+
+        self.assertEqual(details["redirect_from_url"], "https://example.com/old")
+        self.assertEqual(
+            details["redirect_location"], "https://www.example.com/canonical"
+        )
+
+    def test_non_redirect_errors_have_no_redirect_diagnostics(self):
+        error = HTTPError("https://example.com", 403, "Forbidden", Message(), None)
+        self.assertEqual(redirect_error_details(error), {})
+
+    def test_successful_check_clears_stale_error_metadata(self):
+        record = {
+            "institution": "Example GP",
+            "sha256": "abc123",
+            "last_error": "HTTP Error 403: Forbidden",
+            "last_error_type": "http_403_forbidden",
+            "error_group": "http",
+            "fallback_attempted": True,
+            "fallback_status": "all_alternatives_failed",
+            "fallback_errors": [{"error": "timeout"}],
+            "fallback_success_url": None,
+            "fallback_for_url": "https://example.com/old",
+        }
+
+        cleaned = clear_stale_error_metadata(record)
+
+        self.assertEqual(cleaned["institution"], "Example GP")
+        self.assertEqual(cleaned["sha256"], "abc123")
+        for key in (
+            "last_error",
+            "last_error_type",
+            "error_group",
+            "fallback_attempted",
+            "fallback_status",
+            "fallback_errors",
+            "fallback_success_url",
+            "fallback_for_url",
+        ):
+            self.assertNotIn(key, cleaned)
+
+    def test_textless_html_is_counted_as_extraction_error(self):
+        exc = RuntimeError(
+            "HTML page had no extractable text and no usable linked PDF; "
+            "direct document URL or browser rendering is required"
+        )
+        self.assertEqual(classify_error(exc), "html_extraction_empty")
+
+    def test_pdf_without_text_is_classified_separately(self):
+        exc = RuntimeError(
+            "PDF contains no extractable text; OCR is required"
+        )
+        self.assertEqual(classify_error(exc), "pdf_extraction_error")
+
+    def test_encrypted_pdf_has_its_own_classification(self):
+        exc = RuntimeError("PDF is encrypted and cannot be read")
+        self.assertEqual(classify_error(exc), "pdf_encrypted")
+
+    def test_certificate_verification_failure_is_not_retried(self):
+        from urllib.error import URLError
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        error = URLError(ssl.SSLCertVerificationError(
+            "CERTIFICATE_VERIFY_FAILED: certificate verify failed"
+        ))
+        self.assertFalse(is_retryable_network_error(error))
+
+    def test_hostname_mismatch_is_not_retried(self):
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        error = ssl.SSLError(
+            "certificate verify failed: Hostname mismatch"
+        )
+        self.assertFalse(is_retryable_network_error(error))
+
+    def test_transient_tls_eof_remains_retryable(self):
+        import ssl
+        from scripts.weekly_gp_lp_review import is_retryable_network_error
+
+        self.assertTrue(is_retryable_network_error(
+            ssl.SSLError("TLS/SSL connection has been closed (EOF)")
+        ))
+
+    def test_registered_alternative_is_eligible_even_if_monitored_separately(self):
+        source = {
+            "url": "https://example.com/annual-report",
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "source_field": "Source",
+                    "source_role": "official_source",
+                    "url": "https://example.com/investor-relations",
+                },
+                {
+                    "source_field": "Homepage",
+                    "source_role": "homepage",
+                    "url": "https://example.com",
+                },
+            ],
+        }
+
+        alternatives = select_fallback_alternatives(source)
+
+        self.assertEqual(
+            [item["url"] for item in alternatives],
+            ["https://example.com/investor-relations"],
+        )
+
+    def test_primary_report_does_not_downgrade_to_homepage(self):
+        source = {
+            "url": "https://example.com/report",
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "source_field": "Homepage",
+                    "source_role": "homepage",
+                    "url": "https://example.com",
+                }
+            ],
+        }
+        self.assertEqual(select_fallback_alternatives(source), [])
+
+    def test_cross_host_fallback_requires_institution_identity(self):
+        source = {"institution": "Ares Management"}
+        alternative = {"url": "https://ir.example.net/reports"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Ares Management quarterly results"},
+        ))
+        self.assertFalse(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Example Holdings quarterly results"},
+        ))
+
+    def test_same_host_fallback_does_not_require_repeated_brand_text(self):
+        source = {"institution": "Ares Management"}
+        alternative = {"url": "https://www.aresmgmt.com/contact"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.aresmgmt.com/investors",
+            alternative,
+            {"_content_sample": "Investor relations contact"},
+        ))
+
+    def test_cross_host_fallback_accepts_local_language_identity_alias(self):
+        source = {
+            "institution": "Korea Hydro & Nuclear Power",
+            "identity_terms": ["한국수력원자력"],
+        }
+        alternative = {"url": "https://disclosure.example.kr/khnp"}
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.khnp.co.kr/investors",
+            alternative,
+            {"_content_sample": "한국수력원자력 경영공시 안내"},
+        ))
+
+    def test_collect_sources_preserves_korean_institution_name_for_identity(self):
+        sources = collect_sources({
+            "gps": [],
+            "lps": [{
+                "LP Name (EN)": "Korea Hydro & Nuclear Power",
+                "LP Name (KR)": "한국수력원자력",
+                "Latest LP Report URL": "https://www.khnp.co.kr/report",
+            }],
+        })
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["identity_terms"], ["한국수력원자력"])
+
+    def test_pdf_discovery_keeps_same_host_only_and_limits_results(self):
+        html = """
+        <html><body>
+          <a href="/reports/annual-report.pdf">Annual report</a>
+          <a href="https://cdn.example.net/quarterly.pdf">Quarterly report</a>
+          <a href="/files/other.pdf">Other attachment</a>
+          <a href="/files/financial-results.pdf">Financial results</a>
+          <a href="/files/disclosure.pdf">Disclosure</a>
+          <a href="/files/extra.pdf">Extra report</a>
+        </body></html>
+        """
+        links = discover_pdf_links(
+            html.encode("utf-8"),
+            "text/html; charset=utf-8",
+            "https://example.com/investors/"
+        )
+        self.assertLessEqual(len(links), 3)
+        self.assertTrue(all(url.startswith("https://example.com/") for url in links))
+        self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
+        self.assertIn("https://example.com/reports/annual-report.pdf", links)
+
+    def test_workflow_uses_latest_monitoring_state_and_guards_concurrent_updates(self):
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / ".github" / "workflows" / "weekly-gp-lp-review.yml"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn('git diff --name-only "${GITHUB_SHA}" "${remote_sha}"', workflow)
+        self.assertIn('git reset --hard "${remote_sha}"', workflow)
+        self.assertIn('echo "SCAN_BASE_SHA=${remote_sha}"', workflow)
+        self.assertIn('if [ "${remote_sha}" != "${SCAN_BASE_SHA}" ]; then', workflow)
+        self.assertIn("Branch advanced during this scan; skipping stale monitoring-state commit.", workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()

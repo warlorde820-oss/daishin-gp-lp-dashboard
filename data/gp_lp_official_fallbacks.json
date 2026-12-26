@@ -1,0 +1,859 @@
+{
+  "Blackstone": {
+    "identity_terms": [
+      "Blackstone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
+        "source_field": "Issuer Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-10-22",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Blackstone Q3 2026 earnings release, dated October 22, 2026; the release links to full results."
+      }
+    ]
+  },
+  "TPG": {
+    "identity_terms": [
+      "TPG Inc.",
+      "TPG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1880661/000188066126000054/tpg3q26earningsrelease.htm",
+        "source_field": "Issuer Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "SEC Exhibit 99.1 filed by TPG Inc.; Q3 2026 financial results, dated October 29, 2026."
+      },
+      {
+        "url": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+        "source_field": "TPG issuer Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "TPG Investor Relations release dated 29-Oct-2026; issuer page reports Q3 2026 results."
+      }
+    ]
+  },
+  "Ares Management": {
+    "identity_terms": [
+      "Ares Management Corporation",
+      "Ares"
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm",
+        "source_field": "Issuer-distributed Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "SEC Exhibit 99.1, Ares Management Corporation Q3 2026 results; official issuer filing dated October 29, 2026."
+      },
+      {
+        "url": "https://ir.ares.com/media/document/0891ddd8-a21f-40b0-8d47-a55e5e2cc5f5/assets/Q3-26_Earnings_Presentation_Website90.pdf?disposition=inline",
+        "source_field": "Ares Q3 2026 earnings presentation PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_earnings_presentation",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Ares IR PDF; this exact PDF returned HTTP 200 in live source scan #52."
+      }
+    ]
+  },
+  "The Carlyle Group": {
+    "identity_terms": [
+      "Carlyle"
+    ],
+    "sources": [
+      {
+        "url": "https://carlyle.gcs-web.com/news-releases/news-release-details/carlyle-reports-third-quarter-2026-financial-results",
+        "source_field": "Issuer Q3 2026 earnings release index",
+        "source_role": "official_source",
+        "source_type": "issuer_investor_relations",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Carlyle Q3 2026 financial results release dated November 5, 2026."
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+        "source_field": "Carlyle Q3 2026 SEC 8-K earnings exhibit",
+        "source_role": "official_source",
+        "source_type": "official_regulatory_filing",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-26",
+        "verification_note": "SEC EDGAR 8-K exhibit dated 05-Nov-2026 contains Carlyle's Q3 2026 results and AUM USD 479bn as of 30-Sep-2026."
+      },
+      {
+        "url": "https://www.reuters.com/legal/transactional/carlyles-third-quarter-profit-tops-estimates-pick-up-deals-2026-11-05/",
+        "source_field": "Carlyle Q3 2026 results Reuters coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-26",
+        "verification_note": "Reuters 05-Nov-2026 reports Q3 distributable earnings, AUM USD 479bn and uninvested capital USD 94bn; secondary cross-check to SEC filing."
+      }
+    ]
+  },
+  "Bain Capital": {
+    "identity_terms": [
+      "Bain Capital",
+      "Bain Capital Credit"
+    ],
+    "sources": [
+      {
+        "url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+        "source_field": "Bain Capital H1 2026 private credit release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-08-27",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Bain Capital press release dated 27-Aug-2026; reports first-half financing investments."
+      },
+      {
+        "url": "https://www.baincapitalcredit.com/",
+        "source_field": "Bain Capital Credit official news index",
+        "source_role": "official_source",
+        "source_type": "official_issuer_news_index",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page."
+      },
+      {
+        "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+        "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-08-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release."
+      }
+    ]
+  },
+  "Neuberger Berman Private Markets": {
+    "identity_terms": [
+      "Neuberger"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nb.com/en/insights/article-neuberger-private-markets-q3-2026-preliminary-valuation-summary-analysis",
+        "source_field": "Neuberger Private Markets Q3 2026 valuation analysis",
+        "source_role": "official_source",
+        "source_type": "issuer_market_report",
+        "published_at": "2026-12-02",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Neuberger Private Markets analysis dated 02-Dec-2026; reports preliminary Q3 2026 valuation trends."
+      },
+      {
+        "url": "https://www.nb.com/handlers/documents.ashx?id=f4443c28-f9d9-4b84-bb1c-54eb6e0e16a0&name=Q3+2026+Private+Markets+Valuation+Analysis.pdf",
+        "source_field": "Neuberger Private Markets Q3 2026 valuation analysis PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_market_report_pdf",
+        "published_at": "2026-12-02",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Neuberger-hosted PDF; reports Q3 2026 preliminary valuation changes based on 339 reporting funds out of 478 in the sample. Buyout average +1.9%, venture average +2.6% in USD. PDF endpoint provides an alternative to the 429-prone HTML insights page."
+      }
+    ]
+  },
+  "GTCR": {
+    "identity_terms": [
+      "GTCR"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/",
+        "source_field": "GTCR Fund XV final-close release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-11-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official GTCR release dated 30-Nov-2026; reports Fund XV final close at USD 15.7bn."
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/gtcr-announces-15-7-billion-fund-xv-302952170.html",
+        "source_field": "GTCR issuer-distributed Fund XV final-close release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-11-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "PR Newswire explicitly identifies GTCR as the news provider; release dated 30-Nov-2026 states Fund XV final close at approximately USD 15.7bn and GTCR currently manages approximately USD 60bn in equity capital."
+      }
+    ]
+  },
+  "Warburg Pincus": {
+    "identity_terms": [
+      "Warburg Pincus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i-302969638.html",
+        "source_field": "Warburg Pincus Dec 2026 issuer-distributed release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-12-17",
+        "verified_at": "2026-12-26",
+        "verification_note": "PR Newswire identifies Warburg Pincus as the news provider/source; direct release dated 17-Dec-2026."
+      }
+    ]
+  },
+  "Clearlake Capital": {
+    "identity_terms": [
+      "Clearlake",
+      "Clearlake Capital Group"
+    ],
+    "sources": [
+      {
+        "url": "https://clearlake.com/news/clearlake-capital-to-make-strategic-growth-investment-in-troon-the-global-leader-in-golf-and-club-hospitality/",
+        "source_field": "Clearlake Dec 2026 official press release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-12-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Clearlake release dated 09-Dec-2026."
+      },
+      {
+        "url": "https://www.publicnow.com/view/4397BAE3847783FBC6BB5C9D0E752239F16F6C01",
+        "source_field": "Clearlake issuer-distributed syndicated release",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-12-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "Publicnow labels this as a Clearlake Capital Group LP news release distributed 09-Dec-2026; secondary copy, not the issuer website."
+      },
+      {
+        "url": "https://www.businesswire.com/news/home/20261209694327/en/Clearlake-Capital-to-Make-Strategic-Growth-Investment-in-Troon-the-Global-Leader-in-Golf-and-Club-Hospitality",
+        "source_field": "Clearlake issuer-distributed Troon investment release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-12-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "Business Wire release sourced to Clearlake Capital Group dated 09-Dec-2026; confirms the Troon strategic growth investment and says financial terms were not disclosed."
+      },
+      {
+        "url": "https://www.streetinsider.com/Business%2BWire/Clearlake%2BCapital%2Bto%2BMake%2BStrategic%2BGrowth%2BInvestment%2Bin%2BTroon%2C%2Bthe%2BGlobal%2BLeader%2Bin%2BGolf%2Band%2BClub%2BHospitality/27454938.html",
+        "source_field": "Clearlake Troon investment syndicated release mirror",
+        "source_role": "secondary_news",
+        "source_type": "syndicated_press_release_mirror",
+        "published_at": "2026-12-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "StreetInsider republishes the 09-Dec-2026 Business Wire release; secondary mirror for the same issuer announcement."
+      }
+    ]
+  },
+  "Ardian": {
+    "identity_terms": [
+      "Ardian"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ardian.com/sites/default/files/2026-12/20261216%20Press%20release%20Trioworld_1.pdf",
+        "source_field": "Ardian Dec 2026 press release PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release_pdf",
+        "published_at": "2026-12-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Ardian-hosted press release PDF dated 16-Dec-2026."
+      }
+    ]
+  },
+  "Adamantem Capital": {
+    "identity_terms": [
+      "Adamantem"
+    ],
+    "sources": [
+      {
+        "url": "https://adamantem.com.au/insights/",
+        "source_field": "Adamantem official insights and report index",
+        "source_role": "official_source",
+        "source_type": "issuer_report_index",
+        "published_at": "2026-10-01",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official firm insights page; provides an HTML route alongside the 2026 Sustainability Report PDF."
+      }
+    ]
+  },
+  "Kyobo Life Insurance": {
+    "identity_terms": [
+      "교보생명"
+    ],
+    "sources": [
+      {
+        "url": "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+        "source_field": "Kyobo Life FY2026 Q3 results release",
+        "source_role": "official_source",
+        "source_type": "issuer_results_release",
+        "published_at": "2026-11-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Kyobo newsroom report dated 16-Nov-2026; includes 1-9M net income, insurance result and CSM figures."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20261116164900002",
+        "source_field": "Kyobo Life Q3 2026 results Yonhap coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-11-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "Yonhap 16-Nov-2026 reports 9M net income KRW 708.2bn, Q3 insurance profit KRW 185.1bn and 30-Sep CSM KRW 7.0587tn; cross-checks the 403-returning issuer newsroom page."
+      }
+    ]
+  },
+  "National Pension Service (NPS)": {
+    "identity_terms": [
+      "국민연금",
+      "국민연금공단"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000000792",
+        "source_field": "NPS 2026 domestic VC GP selection release",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_release",
+        "published_at": "2026-07-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official NPS notice names six selected GPs and states the 2026 domestic VC allocation ceiling."
+      }
+    ]
+  },
+  "Government Employees Pension Service (GEPS)": {
+    "identity_terms": [
+      "공무원연금공단"
+    ],
+    "sources": [
+      {
+        "url": "https://www.geps.or.kr/bizInformation_financialAsset_financialCondition_tradingInstitution_selectionCmc",
+        "source_field": "GEPS entrusted manager selection results",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_page",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official GEPS manager selection results page; includes 2026 mandate selection information."
+      }
+    ]
+  },
+  "Export-Import Bank of Korea": {
+    "identity_terms": [
+      "한국수출입은행",
+      "수출입은행"
+    ],
+    "sources": [
+      {
+        "url": "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1",
+        "source_field": "KEXIM 2026 H2 LP and blind-fund manager selection notices",
+        "source_role": "official_source",
+        "source_type": "official_notice_board",
+        "published_at": "2026-11-11",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official KEXIM notice board lists 2026 LP Growth Fund Track 1 manager results (11-Nov) and H2 blind-fund manager results (09-Nov)."
+      },
+      {
+        "url": "https://www.investchosun.com/m/article.html?contid=2026111180077",
+        "source_field": "KEXIM 2026 LP Growth Fund manager-selection news",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-11-11",
+        "verified_at": "2026-12-26",
+        "verification_note": "Invest Chosun 11-Nov-2026 reports KEXIM selected Now IB Capital and Smilegate Investment for the defence/supply-chain LP Growth Fund track; total KEXIM/partners commitments KRW 82.5bn, target fund size KRW 112.5bn. Article is paywalled; headline and summary are searchable."
+      }
+    ]
+  },
+  "Korea Post": {
+    "identity_terms": [
+      "우정사업본부",
+      "우체국금융"
+    ],
+    "sources": [
+      {
+        "url": "https://www.kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=409&mid=a10510000000&nPage=1&tag=",
+        "source_field": "Korea Post 2026 domestic blind PEF GP preferred-bidder result",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_release",
+        "published_at": "2026-10-23",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Korea Post Asset Management System result dated 23-Oct-2026; lists three general-league and three rookie-league preferred bidders."
+      }
+    ]
+  },
+  "Korea Police Mutual Aid Association": {
+    "identity_terms": [
+      "경찰공제회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pmaa.or.kr/www/1461131407276/content.do",
+        "source_field": "Police Mutual Aid Association investment status",
+        "source_role": "official_source",
+        "source_type": "official_investment_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official association investment status page with 2025 year-end asset allocation."
+      },
+      {
+        "url": "https://www.pmaa.or.kr/www/1461131418076/content.do",
+        "source_field": "Police Mutual Aid Association manager selection criteria",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_page",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official association disclosure page describes entrusted manager selection criteria and process."
+      },
+      {
+        "url": "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
+        "source_field": "Police Mutual Aid 2026 investment allocation news",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "verified_at": "2026-12-26",
+        "verification_note": "IB Tomato article published 10-Dec-2026; reports the association's 2026 domestic-equity allocation target of KRW 314.7bn, compared with KRW 241.5bn at 2025 year-end. This is a secondary report on an allocation target, not realized H2 performance."
+      }
+    ]
+  },
+  "The-K Teachers' Credit Union (KTCU)": {
+    "identity_terms": [
+      "한국교직원공제회",
+      "교직원공제회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+        "source_field": "KTCU management disclosure schedule",
+        "source_role": "official_source",
+        "source_type": "official_disclosure_guide",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official KTCU disclosure schedule; identifies semiannual investment and capital allocation disclosures."
+      },
+      {
+        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+        "source_field": "KTCU 2026 Q3 investment performance report",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-11-19",
+        "verified_at": "2026-12-26",
+        "verification_note": "Yonhap Infomax report quoting KTCU: 9-month 2026 fund return 8.9%, AUM KRW 91.1395tn, as of 30-Sep-2026."
+      }
+    ]
+  },
+  "Military Mutual Aid Association (MMAA)": {
+    "identity_terms": [
+      "군인공제회"
+    ],
+    "sources": [
+      {
+        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4439437",
+        "source_field": "MMAA 2026 domestic PE/VC GP selection result",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-10-15",
+        "verified_at": "2026-12-26",
+        "verification_note": "Yonhap Infomax report dated 15-Oct-2026; states 18 selected PE/VC managers and KRW 300bn allocation."
+      },
+      {
+        "url": "https://www.hankyung.com/article/202608275822r",
+        "source_field": "MMAA 2026 H1 operating results",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-08-27",
+        "verified_at": "2026-12-26",
+        "verification_note": "Korea Economic Daily report quoting MMAA: H1 2026 net income KRW 343.1bn and total assets KRW 24.9433tn as of 30-Jun-2026."
+      }
+    ]
+  },
+  "Hanwha Life Insurance": {
+    "identity_terms": [
+      "한화생명"
+    ],
+    "sources": [
+      {
+        "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16438",
+        "source_field": "Hanwha Life 2026 Q3 results release",
+        "source_role": "official_source",
+        "source_type": "issuer_results_release",
+        "published_at": "2026-11-12",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Hanwha newsroom release dated 12-Nov-2026; reports 9M 2026 consolidated results and CSM."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
+      }
+    ]
+  },
+  "KB Insurance": {
+    "identity_terms": [
+      "KB손해보험"
+    ],
+    "sources": [
+      {
+        "url": "https://www.kbinsure.co.kr/CG801010001.ec?mdmn=0104",
+        "source_field": "KB Insurance 2026 Q3 regular management disclosure",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-11-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official KB Insurance disclosure page lists 2026 Q3 review reports and management disclosure dated 30-Nov-2026."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+      },
+      {
+        "url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+        "source_field": "KB Insurance 2026 Q3 results analysis",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-12-11",
+        "verified_at": "2026-12-26",
+        "verification_note": "Korea Financial News 11-Dec-2026 analysis of 2026 Q3 management disclosures: KB Insurance 9M net income KRW 681.1bn; 9M insurance profit KRW 742.1bn."
+      }
+    ]
+  },
+  "NH NongHyup Life Insurance": {
+    "identity_terms": [
+      "NH농협생명"
+    ],
+    "sources": [
+      {
+        "url": "https://www.news1.kr/finance/insurance-card/6335066",
+        "source_field": "NH NongHyup Life 2026 Q3 results coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-10-28",
+        "verified_at": "2026-12-26",
+        "verification_note": "News1 report dated 28-Oct-2026 quoting NH NongHyup Life's announced 9M 2026 results; secondary source."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
+      }
+    ]
+  },
+  "MetLife Korea": {
+    "identity_terms": [
+      "메트라이프생명"
+    ],
+    "sources": [
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association management disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal for company-specific management disclosures; used as an accessible alternative for life-insurer disclosures."
+      }
+    ]
+  },
+  "LINA Life Insurance": {
+    "identity_terms": [
+      "라이나생명"
+    ],
+    "sources": [
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association management disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal for company-specific management disclosures; used as an accessible alternative for life-insurer disclosures."
+      }
+    ]
+  },
+  "Korea Federation of Community Credit Cooperatives (KFCC)": {
+    "identity_terms": [
+      "신협중앙회",
+      "신협"
+    ],
+    "sources": [
+      {
+        "url": "https://cu.co.kr/cu/ad/disclosureNCUFOK.do?mi=200760",
+        "source_field": "KFCC central association management disclosure",
+        "source_role": "official_source",
+        "source_type": "official_management_disclosure",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official KFCC central association disclosure page; applies to the central association, not individual member cooperatives."
+      }
+    ]
+  },
+  "Heungkuk Fire & Marine Insurance": {
+    "identity_terms": [
+      "흥국화재"
+    ],
+    "sources": [
+      {
+        "url": "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do",
+        "source_field": "Heungkuk Fire 2026 Q3 regular management disclosure",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-11-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Heungkuk Fire page lists 2026 3/4-quarter management disclosure."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+      },
+      {
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002174",
+        "source_field": "Heungkuk Fire 2026 Q3 DART quarterly filing",
+        "source_role": "official_source",
+        "source_type": "official_regulatory_filing",
+        "verified_at": "2026-12-26",
+        "verification_note": "DART filing receipt 20261116002174 dated 16-Nov-2026 for Heungkuk Fire's 2026 Q3 report; official filing endpoint."
+      },
+      {
+        "url": "https://cdn.financialreports.eu/financialreports/media/filings/17268/2026/RNS/17268_rns_2026-11-16_bd6aaf56-545f-44f6-9ddd-c71688f4d002.html",
+        "source_field": "Heungkuk Fire 2026 Q3 report mirrored filing",
+        "source_role": "secondary_news",
+        "source_type": "regulatory_filing_mirror",
+        "published_at": "2026-11-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "FinancialReports.eu mirror of the 16-Nov-2026 Q3 filing: 9M net loss KRW 42.7bn, insurance profit KRW 99.9bn, investment loss KRW 156.4bn, managed assets KRW 10.4213tn at 30-Sep-2026."
+      },
+      {
+        "url": "https://www.popcornnews.net/news/articleView.html?idxno=140278",
+        "source_field": "Heungkuk Fire Q3 2026 earnings news coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-11-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "Popcorn News 16-Nov-2026 reports 9M net loss KRW 42.7bn and 9M insurance profit KRW 99.9bn, citing DART."
+      }
+    ]
+  },
+  "AIG Korea": {
+    "identity_terms": [
+      "AIG손해보험",
+      "AIG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.aig.co.kr/wo/dpwom012.html?menuId=MS709",
+        "source_field": "AIG Korea regular management disclosure page",
+        "source_role": "official_source",
+        "source_type": "official_management_disclosure",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official AIG Korea regular disclosure page; alternative to the TLS-failing route."
+      },
+      {
+        "url": "https://www.aig.co.kr/wo/dpwom014.html",
+        "source_field": "AIG Korea ad hoc management disclosure page",
+        "source_role": "official_source",
+        "source_type": "official_management_disclosure",
+        "published_at": "2026-12-26",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official AIG Korea ad hoc disclosure page; search index lists Q3 2026 shareholder-related disclosure."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+      },
+      {
+        "url": "https://www.metroseoul.co.kr/article/20260906500005",
+        "source_field": "AIG Korea H1 2026 financial results news coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-09-06",
+        "verified_at": "2026-12-26",
+        "verification_note": "Metro Seoul 06-Sep-2026 reports AIG Korea H1 net income KRW 59.5bn, total assets KRW 1.0672tn and insurance profit KRW 65.5bn; H1 data only, not Q3 results."
+      }
+    ]
+  },
+  "NH NongHyup Property & Casualty Insurance": {
+    "identity_terms": [
+      "NH농협손해보험",
+      "농협손보",
+      "농협손해보험"
+    ],
+    "sources": [
+      {
+        "url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+        "source_field": "NH NongHyup P&C 2026 Q3 results coverage",
+        "source_role": "secondary_news",
+        "source_type": "reputable_news_article",
+        "published_at": "2026-12-11",
+        "verified_at": "2026-12-26",
+        "verification_note": "Korea Financial Times analysis dated 11-Dec-2026 based on insurers' 2026 Q3 management disclosures; secondary source."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+      }
+    ]
+  },
+  "Korea Asset Management Corporation": {
+    "identity_terms": [
+      "한국자산관리공사",
+      "캠코"
+    ],
+    "sources": [
+      {
+        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=3160",
+        "source_field": "KAMCO 2026 Q3 investment execution report",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-10-14",
+        "verified_at": "2026-12-26",
+        "verification_note": "Verified ALIO report for Korea Asset Management Corporation: 2026 Q3 investment execution, reference date 30-Sep-2026 and submission date 14-Oct-2026."
+      }
+    ]
+  },
+  "Korea Workers' Compensation & Welfare Service": {
+    "identity_terms": [
+      "근로복지공단"
+    ],
+    "sources": [
+      {
+        "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0035",
+        "source_field": "COMWEL 2026 Q3 institution disclosure page",
+        "source_role": "official_source",
+        "source_type": "official_institution_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "ALIO identifies institution code C0035 as Korea Workers' Compensation & Welfare Service and lists the 2026 Q3 institution report."
+      },
+      {
+        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0035&disclosureNo=&reportFormRootNo=2020",
+        "source_field": "COMWEL 2026 Q3 employee-count disclosure",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-Q3",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official ALIO item-level 2026 Q3 disclosure page explicitly names 근로복지공단 and contains its employee-count data; used to correct the identity-mismatched generic institution page. It is institutional data, not investment performance."
+      }
+    ]
+  },
+  "Firefighters Mutual Aid Association": {
+    "identity_terms": [
+      "대한소방공제회",
+      "소방공제회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.focu.or.kr/main.do",
+        "source_field": "Corrected official homepage (replaces erroneous fma.or.kr domain)",
+        "source_role": "official_source",
+        "source_type": "issuer_homepage",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official 대한소방공제회 homepage; verified domain focu.or.kr, replacing the DNS-failing fma.or.kr URL."
+      },
+      {
+        "url": "https://www.focu.or.kr/about/asset/committee.do",
+        "source_field": "Asset management committee and investment governance",
+        "source_role": "official_source",
+        "source_type": "official_asset_governance_page",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official page describing asset-management committee, asset allocation decisions, benchmark and investment governance."
+      },
+      {
+        "url": "https://www.thebell.co.kr/front/newsview.asp?code=0103&key=202605271501296840105532",
+        "source_field": "Firefighters Mutual Aid 2025 year-end assets and returns",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-05-27",
+        "verified_at": "2026-12-26",
+        "verification_note": "TheBell 27-May-2026 report: total assets KRW 3.0098tn at 31-Dec-2025 and 2025 investment return above 10%."
+      },
+      {
+        "url": "https://www.newstomato.com/ReadNews.aspx?no=1324511",
+        "source_field": "Firefighters Mutual Aid Dec 2026 benefit-rate and funding update",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-12-18",
+        "verified_at": "2026-12-26",
+        "verification_note": "IB Tomato 18-Dec-2026 report: 2025 year-end total assets KRW 3.0098tn; 2026-07 member-benefit balance KRW 2.7433tn; 2027 benefit-rate change announced."
+      }
+    ]
+  },
+  "Korea Federation of SMEs Mutual Aid": {
+    "identity_terms": [
+      "노란우산",
+      "중소기업중앙회",
+      "노란우산공제"
+    ],
+    "sources": [
+      {
+        "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+        "source_field": "Yellow Umbrella 2026 asset-management plan and performance",
+        "source_role": "official_source",
+        "source_type": "official_asset_management_report",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Yellow Umbrella platform: 2026 annual investment plan KRW 34.6012tn; 2025 year-end assets KRW 32.2062tn; 2025 investment return 9.36%."
+      },
+      {
+        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+        "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-06-24",
+        "verified_at": "2026-12-26",
+        "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+      }
+    ]
+  },
+  "National Forestry Cooperative Federation": {
+    "identity_terms": [
+      "산림조합중앙회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html",
+        "source_field": "Central Federation 2025 management disclosure and financial statements",
+        "source_role": "official_source",
+        "source_type": "official_annual_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official central federation management disclosure page shows 2025 business performance and downloadable 2025 balance sheet, income statement and audit report."
+      }
+    ]
+  },
+  "Hana Life Insurance": {
+    "identity_terms": [
+      "하나생명"
+    ],
+    "sources": [
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; used as alternative route for company-specific Hana Life management disclosures."
+      }
+    ]
+  }
+}
