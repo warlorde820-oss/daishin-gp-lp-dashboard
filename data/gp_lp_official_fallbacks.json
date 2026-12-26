@@ -297,7 +297,6 @@
         "source_field": "Police Mutual Aid Association investment status",
         "source_role": "official_source",
         "source_type": "official_investment_disclosure",
-        "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "Official association investment status page with 2025 year-end asset allocation."
       },
@@ -306,7 +305,6 @@
         "source_field": "Police Mutual Aid Association manager selection criteria",
         "source_role": "official_source",
         "source_type": "official_manager_selection_page",
-        "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "Official association disclosure page describes entrusted manager selection criteria and process."
       },
@@ -553,7 +551,6 @@
         "source_field": "COMWEL 2026 Q3 institution disclosure page",
         "source_role": "official_source",
         "source_type": "official_institution_disclosure",
-        "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "ALIO identifies institution code C0035 as Korea Workers' Compensation & Welfare Service and lists the 2026 Q3 institution report."
       }
