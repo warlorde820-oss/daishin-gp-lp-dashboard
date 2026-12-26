@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from email.message import Message
 from urllib.error import HTTPError
+from unittest.mock import patch
 
 from scripts.weekly_gp_lp_review import (
     classify_error,
@@ -11,12 +12,33 @@ from scripts.weekly_gp_lp_review import (
     collect_sources,
     discover_pdf_links,
     fallback_identity_matches,
+    fetch_response,
+    get_retry_after_seconds,
     select_fallback_alternatives,
     redirect_error_details,
 )
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_retry_after_seconds_are_not_shortened(self):
+        headers = Message()
+        headers["Retry-After"] = "60"
+        error = HTTPError(
+            "https://example.com", 429, "Too Many Requests", headers, None
+        )
+        self.assertEqual(get_retry_after_seconds(error), 60.0)
+
+    def test_long_retry_after_defers_request_instead_of_retrying_early(self):
+        headers = Message()
+        headers["Retry-After"] = "600"
+        error = HTTPError(
+            "https://example.com", 429, "Too Many Requests", headers, None
+        )
+        with patch("scripts.weekly_gp_lp_review.urlopen", side_effect=error) as mocked:
+            with self.assertRaises(HTTPError):
+                fetch_response("https://example.com")
+        self.assertEqual(mocked.call_count, 1)
+
     def test_307_redirect_diagnostics_preserve_location_header(self):
         headers = Message()
         headers["Location"] = "https://www.example.com/canonical"
