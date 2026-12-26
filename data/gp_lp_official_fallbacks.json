@@ -112,6 +112,15 @@
         "published_at": "2026-12-02",
         "verified_at": "2026-12-26",
         "verification_note": "Official Neuberger Private Markets analysis dated 02-Dec-2026; reports preliminary Q3 2026 valuation trends."
+      },
+      {
+        "url": "https://www.nb.com/handlers/documents.ashx?id=f4443c28-f9d9-4b84-bb1c-54eb6e0e16a0&name=Q3+2026+Private+Markets+Valuation+Analysis.pdf",
+        "source_field": "Neuberger Private Markets Q3 2026 valuation analysis PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_market_report_pdf",
+        "published_at": "2026-12-02",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Neuberger-hosted PDF; reports Q3 2026 preliminary valuation changes based on 339 reporting funds out of 478 in the sample. Buyout average +1.9%, venture average +2.6% in USD. PDF endpoint provides an alternative to the 429-prone HTML insights page."
       }
     ]
   },
@@ -128,6 +137,15 @@
         "published_at": "2026-11-30",
         "verified_at": "2026-12-26",
         "verification_note": "Official GTCR release dated 30-Nov-2026; reports Fund XV final close at USD 15.7bn."
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/gtcr-announces-15-7-billion-fund-xv-302952170.html",
+        "source_field": "GTCR issuer-distributed Fund XV final-close release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-11-30",
+        "verified_at": "2026-12-26",
+        "verification_note": "PR Newswire explicitly identifies GTCR as the news provider; release dated 30-Nov-2026 states Fund XV final close at approximately USD 15.7bn and GTCR currently manages approximately USD 60bn in equity capital."
       }
     ]
   },
@@ -328,7 +346,8 @@
   },
   "The-K Teachers' Credit Union (KTCU)": {
     "identity_terms": [
-      "한국교직원공제회"
+      "한국교직원공제회",
+      "교직원공제회"
     ],
     "sources": [
       {
@@ -624,7 +643,8 @@
   },
   "Firefighters Mutual Aid Association": {
     "identity_terms": [
-      "대한소방공제회"
+      "대한소방공제회",
+      "소방공제회"
     ],
     "sources": [
       {
@@ -666,7 +686,8 @@
   "Korea Federation of SMEs Mutual Aid": {
     "identity_terms": [
       "노란우산",
-      "중소기업중앙회"
+      "중소기업중앙회",
+      "노란우산공제"
     ],
     "sources": [
       {
