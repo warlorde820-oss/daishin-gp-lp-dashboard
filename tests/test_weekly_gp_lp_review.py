@@ -10,6 +10,7 @@ from scripts.weekly_gp_lp_review import (
     classify_error,
     clear_stale_error_metadata,
     collect_sources,
+    apply_registered_fallbacks,
     discover_pdf_links,
     fallback_identity_matches,
     fetch_response,
@@ -20,6 +21,57 @@ from scripts.weekly_gp_lp_review import (
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_registered_official_fallbacks_are_attached_without_overwriting_master_data(self):
+        sources = [{
+            "institution": "Blackstone",
+            "url": "https://www.sec.gov/blocked",
+            "identity_terms": [],
+            "alternative_sources": [],
+        }]
+        registry = {
+            "Blackstone": {
+                "identity_terms": ["Blackstone"],
+                "sources": [{
+                    "url": "https://www.blackstone.com/news/press/q3-2026/",
+                    "source_role": "official_source",
+                    "source_type": "issuer_press_release",
+                    "published_at": "2026-10-22",
+                }],
+            }
+        }
+
+        result = apply_registered_fallbacks(sources, registry)
+
+        self.assertEqual(result[0]["url"], "https://www.sec.gov/blocked")
+        self.assertIn("Blackstone", result[0]["identity_terms"])
+        self.assertEqual(
+            result[0]["alternative_sources"][0]["source_type"],
+            "issuer_press_release",
+        )
+
+    def test_registered_official_fallbacks_skip_duplicate_and_invalid_urls(self):
+        sources = [{
+            "institution": "TPG",
+            "url": "https://example.com/report",
+            "identity_terms": [],
+            "alternative_sources": [{
+                "url": "https://tpg.example/ir",
+                "source_role": "official_source",
+            }],
+        }]
+        registry = {
+            "TPG": {
+                "sources": [
+                    {"url": "https://tpg.example/ir"},
+                    {"url": "javascript:alert(1)"},
+                ]
+            }
+        }
+
+        result = apply_registered_fallbacks(sources, registry)
+
+        self.assertEqual(len(result[0]["alternative_sources"]), 1)
+
     def test_retry_after_seconds_are_not_shortened(self):
         headers = Message()
         headers["Retry-After"] = "60"
