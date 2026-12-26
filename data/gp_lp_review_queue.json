@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:35:50.403639+00:00",
+  "updated_at": "2026-12-26T08:24:12.778250+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -6215,6 +6215,204 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "71d74b7283585a6a645878d4f326e58c7c6738aa9fd52269565d83f5f76a0767",
       "current_sha256": "ab436566558a75c2cc5694bb6252f524f0474071e7b8c068022061b727b30a2e",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "1b559f75676548abe6fd",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T08:24:12.778250+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1880661/000188066126000054/tpg3q26earningsrelease.htm",
+          "source_field": "Issuer Q3 2026 earnings release",
+          "source_role": "official_source",
+          "source_type": "issuer_press_release",
+          "published_at": "2026-10-29",
+          "verified_at": "2026-12-26",
+          "verification_note": "SEC Exhibit 99.1 filed by TPG Inc.; Q3 2026 financial results, dated October 29, 2026."
+        }
+      ],
+      "source_url": "https://www.tpg.com/news/",
+      "final_url": "https://www.tpg.com/news/",
+      "previous_sha256": "4940c1a632bbf964d76fb97458555fd8941b5fd21699b2ad6efa9ee25921a918",
+      "current_sha256": "f4f40965805d2383221c08347c98154c23c7b81e293fe80fdf79f2609223e4f0",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "0e2252e08904120dbac4",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T08:24:12.778250+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "f29e508f05c65826812575eb2e64752500f041fff69dc4a8747124fb59816154",
+      "current_sha256": "d8596760275a7c42bcf42aa306819ce6f466a079782a334c5260a14661c91a02",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "7d1877eab5ee808fd8a0",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T08:24:12.778250+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.macquarie.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.macquarie.com/au/en/investors.html",
+      "final_url": "https://www.macquarie.com/au/en/investors.html",
+      "previous_sha256": "133834839d81d1616d6c137cdc52ce2be91b6510a540fb81a282ae3e05d376b8",
+      "current_sha256": "2ee0555f264a978792e613533afffd33a6a505ebffd12807fd01216f2e4b1515",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "65ecef248ea22e089c67",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T08:24:12.778250+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.macquarie.com/au/en/investors.html",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.macquarie.com",
+      "final_url": "https://www.macquarie.com/us/en.html",
+      "previous_sha256": "76a49c9bcfe099b2579a73ab4ad28c51f0c737a13f6b4375f9abc5cd488bae06",
+      "current_sha256": "7cdf09298290b25e7aad1c6e14d4cd8fd20d01a426f3921c8ed205bb49796f52",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "9179dda93b4d55aa3104",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T08:24:12.778250+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "ab436566558a75c2cc5694bb6252f524f0474071e7b8c068022061b727b30a2e",
+      "current_sha256": "1d9fc3f5b0e028a4c03229d7c224b48b0a04df15b2926531a0377435707fdbcf",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
