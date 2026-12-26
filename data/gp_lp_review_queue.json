@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:12:38.346107+00:00",
+  "updated_at": "2026-12-26T03:53:57.912143+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -5800,15 +5800,15 @@
       "candidate_id": "4c2d8d609138676c0de3",
       "status": "pending_review",
       "detected_at": "2026-12-26T00:12:38.346107+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-26T03:53:57.912143+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Advent International",
       "source_field": "Latest GP Report URL",
       "source_role": "primary_report",
       "review_priority": "high",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Homepage",
@@ -5960,6 +5960,114 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "537c3fff7b1106d4f7a90901d4f2b77078d09a74ef9802227f83096875728df3",
       "current_sha256": "1f86803a164419aa6e44f27b8d4b7a84e46c14cbd3f9b8c861788216768ce139",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "ee7f6be124fa5cd26ffb",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T03:53:57.912143+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "d2c264a4e4ad8e17afe6d885f92fdc83456eaa6f6faaaf9880ee0bfb14b9a59c",
+      "current_sha256": "ccaa98a22a0f6fd485f2ec6e05280cc4b4fc1f204195dfbeeeed5580d97de660",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "0b912773ce1224b97ceb",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T03:53:57.912143+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.macquarie.com/au/en/investors.html",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.macquarie.com",
+      "final_url": "https://www.macquarie.com/us/en.html",
+      "previous_sha256": "6371c43beef3374ebc538bfe757c74d8d505d7b726369e58a524ae8bb6c2944d",
+      "current_sha256": "82b5f4d2ddd68a2dcac900904958f8876f9d34fbc584ae533d2d39dfe8ac39b4",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "a94598e030751d29c767",
+      "status": "pending_review",
+      "detected_at": "2026-12-26T03:53:57.912143+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "1f86803a164419aa6e44f27b8d4b7a84e46c14cbd3f9b8c861788216768ce139",
+      "current_sha256": "71d74b7283585a6a645878d4f326e58c7c6738aa9fd52269565d83f5f76a0767",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
