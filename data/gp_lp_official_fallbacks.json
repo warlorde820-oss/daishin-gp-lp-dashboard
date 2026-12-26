@@ -1,0 +1,179 @@
+{
+  "Blackstone": {
+    "identity_terms": [
+      "Blackstone"
+    ],
+    "sources": [
+      {
+        "url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
+        "source_field": "Issuer Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-10-22",
+        "verified_at": "2026-12-26",
+        "verification_note": "Blackstone official press release confirms Q3 2026 results and links to full report."
+      }
+    ]
+  },
+  "TPG": {
+    "identity_terms": [
+      "TPG Inc."
+    ],
+    "sources": [
+      {
+        "url": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+        "source_field": "Issuer Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "TPG Investor Relations news release; includes quarter end date and results summary."
+      }
+    ]
+  },
+  "Ares Management": {
+    "identity_terms": [
+      "Ares Management Corporation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/ares-management-corporation-reports-third-quarter-2026-results-302922978.html",
+        "source_field": "Issuer-distributed Q3 2026 earnings release",
+        "source_role": "official_source",
+        "source_type": "issuer_distributed_press_release",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-26",
+        "verification_note": "PR Newswire release identifies Ares Management Corporation as the source; use as company-issued syndicated release, not an independently authored article."
+      }
+    ]
+  },
+  "The Carlyle Group": {
+    "identity_terms": [
+      "Carlyle"
+    ],
+    "sources": [
+      {
+        "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+        "source_field": "Issuer Q3 2026 earnings release index",
+        "source_role": "official_source",
+        "source_type": "issuer_investor_relations",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-26",
+        "verification_note": "Carlyle Investor Relations Q3 2026 section links to the earnings release, financial supplement PDF/XLSX and transcript."
+      }
+    ]
+  },
+  "Kyobo Life Insurance": {
+    "identity_terms": [
+      "교보생명"
+    ],
+    "sources": [
+      {
+        "url": "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+        "source_field": "Issuer Q3 2026 performance release",
+        "source_role": "official_source",
+        "source_type": "issuer_newsroom_report",
+        "published_at": "2026-11-16",
+        "verified_at": "2026-12-26",
+        "verification_note": "Kyobo official newsroom Q3 2026 results article with cumulative net income and CSM figures."
+      }
+    ]
+  },
+  "National Pension Service (NPS)": {
+    "identity_terms": [
+      "국민연금",
+      "국민연금공단"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000000792",
+        "source_field": "2026 domestic venture fund GP selection release",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_release",
+        "published_at": "2026-07-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "NPS official release names six selected GPs and states an allocation ceiling of KRW 400 billion."
+      }
+    ]
+  },
+  "Government Employees Pension Service (GEPS)": {
+    "identity_terms": [
+      "공무원연금공단"
+    ],
+    "sources": [
+      {
+        "url": "https://www.geps.or.kr/bizInformation_financialAsset_financialCondition_tradingInstitution_selectionCmc",
+        "source_field": "Entrusted manager selection results",
+        "source_role": "official_source",
+        "source_type": "official_manager_selection_page",
+        "verified_at": "2026-12-26",
+        "verification_note": "GEPS official manager-selection results page; lists 2026 overseas active equity and bond mandates and existing alternatives managers."
+      }
+    ]
+  },
+  "Export-Import Bank of Korea": {
+    "identity_terms": [
+      "한국수출입은행",
+      "수출입은행"
+    ],
+    "sources": [
+      {
+        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0223&disclosureNo=&reportFormRootNo=3160",
+        "source_field": "2026 Q3 investment execution disclosure",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-10-01",
+        "verified_at": "2026-12-26",
+        "verification_note": "ALIO official public-institution disclosure for KEXIM, reporting 2026 Q3 investment execution; this is institutional execution data, not a GP fund performance report."
+      }
+    ]
+  },
+  "Korea Asset Management Corporation": {
+    "identity_terms": [
+      "한국자산관리공사",
+      "캠코"
+    ],
+    "sources": [
+      {
+        "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=32603",
+        "source_field": "2026 Q3 mid-term financial management plan disclosure",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "published_at": "2026-10-14",
+        "verified_at": "2026-12-26",
+        "verification_note": "ALIO official disclosure for KAMCO 2026-2030 medium-term financial management plan, reference period 2026 Q3."
+      }
+    ]
+  },
+  "Korea Workers' Compensation & Welfare Service": {
+    "identity_terms": [
+      "근로복지공단"
+    ],
+    "sources": [
+      {
+        "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0035",
+        "source_field": "2026 Q3 institution disclosure page",
+        "source_role": "official_source",
+        "source_type": "official_quarterly_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "ALIO official institution disclosure page; 2026 Q3 regular disclosures are listed by institution."
+      }
+    ]
+  },
+  "Korea Federation of Community Credit Cooperatives (KFCC)": {
+    "identity_terms": [
+      "신협중앙회",
+      "신협"
+    ],
+    "sources": [
+      {
+        "url": "https://cu.co.kr/cu/ad/disclosureNCUFOK.do?mi=200760",
+        "source_field": "Central association management disclosure page",
+        "source_role": "official_source",
+        "source_type": "official_management_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "KFCC official central association management disclosure listing; use only for central association disclosures, not individual member cooperatives."
+      }
+    ]
+  }
+}
