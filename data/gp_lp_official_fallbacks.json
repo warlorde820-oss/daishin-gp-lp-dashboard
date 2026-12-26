@@ -217,6 +217,14 @@
         "published_at": "2026-11-16",
         "verified_at": "2026-12-26",
         "verification_note": "Official Kyobo newsroom report dated 16-Nov-2026; includes 1-9M net income, insurance result and CSM figures."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
       }
     ]
   },
@@ -314,7 +322,7 @@
         "source_role": "secondary_news",
         "source_type": "reputable_financial_news_article",
         "verified_at": "2026-12-26",
-        "verification_note": "IB Tomato article published in December 2026; reports domestic equity holdings and allocation as of May 2026. It is secondary news, not an official association report."
+        "verification_note": "IB Tomato article published 10-Dec-2026; reports the association's 2026 domestic-equity allocation target of KRW 314.7bn, compared with KRW 241.5bn at 2025 year-end. This is a secondary report on an allocation target, not realized H2 performance."
       }
     ]
   },
@@ -381,6 +389,14 @@
         "published_at": "2026-11-12",
         "verified_at": "2026-12-26",
         "verification_note": "Official Hanwha newsroom release dated 12-Nov-2026; reports 9M 2026 consolidated results and CSM."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
       }
     ]
   },
@@ -397,6 +413,23 @@
         "published_at": "2026-11-30",
         "verified_at": "2026-12-26",
         "verification_note": "Official KB Insurance disclosure page lists 2026 Q3 review reports and management disclosure dated 30-Nov-2026."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+      },
+      {
+        "url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+        "source_field": "KB Insurance 2026 Q3 results analysis",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-12-11",
+        "verified_at": "2026-12-26",
+        "verification_note": "Korea Financial News 11-Dec-2026 analysis of 2026 Q3 management disclosures: KB Insurance 9M net income KRW 681.1bn; 9M insurance profit KRW 742.1bn."
       }
     ]
   },
@@ -413,6 +446,14 @@
         "published_at": "2026-10-28",
         "verified_at": "2026-12-26",
         "verification_note": "News1 report dated 28-Oct-2026 quoting NH NongHyup Life's announced 9M 2026 results; secondary source."
+      },
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; company-specific insurer disclosure listings."
       }
     ]
   },
@@ -478,6 +519,14 @@
         "published_at": "2026-11-30",
         "verified_at": "2026-12-26",
         "verification_note": "Official Heungkuk Fire page lists 2026 3/4-quarter management disclosure."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
       }
     ]
   },
@@ -504,13 +553,22 @@
         "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "Official AIG Korea ad hoc disclosure page; search index lists Q3 2026 shareholder-related disclosure."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
       }
     ]
   },
   "NH NongHyup Property & Casualty Insurance": {
     "identity_terms": [
       "NH농협손해보험",
-      "농협손보"
+      "농협손보",
+      "농협손해보험"
     ],
     "sources": [
       {
@@ -521,6 +579,14 @@
         "published_at": "2026-12-11",
         "verified_at": "2026-12-26",
         "verification_note": "Korea Financial Times analysis dated 11-Dec-2026 based on insurers' 2026 Q3 management disclosures; secondary source."
+      },
+      {
+        "url": "http://kpub.knia.or.kr",
+        "source_field": "Korea Non-Life Insurance Association disclosure portal",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
       }
     ]
   },
@@ -553,6 +619,102 @@
         "source_type": "official_institution_disclosure",
         "verified_at": "2026-12-26",
         "verification_note": "ALIO identifies institution code C0035 as Korea Workers' Compensation & Welfare Service and lists the 2026 Q3 institution report."
+      }
+    ]
+  },
+  "Firefighters Mutual Aid Association": {
+    "identity_terms": [
+      "대한소방공제회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.focu.or.kr/main.do",
+        "source_field": "Corrected official homepage (replaces erroneous fma.or.kr domain)",
+        "source_role": "official_source",
+        "source_type": "issuer_homepage",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official 대한소방공제회 homepage; verified domain focu.or.kr, replacing the DNS-failing fma.or.kr URL."
+      },
+      {
+        "url": "https://www.focu.or.kr/about/asset/committee.do",
+        "source_field": "Asset management committee and investment governance",
+        "source_role": "official_source",
+        "source_type": "official_asset_governance_page",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official page describing asset-management committee, asset allocation decisions, benchmark and investment governance."
+      },
+      {
+        "url": "https://www.thebell.co.kr/front/newsview.asp?code=0103&key=202605271501296840105532",
+        "source_field": "Firefighters Mutual Aid 2025 year-end assets and returns",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-05-27",
+        "verified_at": "2026-12-26",
+        "verification_note": "TheBell 27-May-2026 report: total assets KRW 3.0098tn at 31-Dec-2025 and 2025 investment return above 10%."
+      },
+      {
+        "url": "https://www.newstomato.com/ReadNews.aspx?no=1324511",
+        "source_field": "Firefighters Mutual Aid Dec 2026 benefit-rate and funding update",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-12-18",
+        "verified_at": "2026-12-26",
+        "verification_note": "IB Tomato 18-Dec-2026 report: 2025 year-end total assets KRW 3.0098tn; 2026-07 member-benefit balance KRW 2.7433tn; 2027 benefit-rate change announced."
+      }
+    ]
+  },
+  "Korea Federation of SMEs Mutual Aid": {
+    "identity_terms": [
+      "노란우산",
+      "중소기업중앙회"
+    ],
+    "sources": [
+      {
+        "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+        "source_field": "Yellow Umbrella 2026 asset-management plan and performance",
+        "source_role": "official_source",
+        "source_type": "official_asset_management_report",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Yellow Umbrella platform: 2026 annual investment plan KRW 34.6012tn; 2025 year-end assets KRW 32.2062tn; 2025 investment return 9.36%."
+      },
+      {
+        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+        "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+        "source_role": "secondary_news",
+        "source_type": "reputable_financial_news_article",
+        "published_at": "2026-06-24",
+        "verified_at": "2026-12-26",
+        "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+      }
+    ]
+  },
+  "National Forestry Cooperative Federation": {
+    "identity_terms": [
+      "산림조합중앙회"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html",
+        "source_field": "Central Federation 2025 management disclosure and financial statements",
+        "source_role": "official_source",
+        "source_type": "official_annual_disclosure",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official central federation management disclosure page shows 2025 business performance and downloadable 2025 balance sheet, income statement and audit report."
+      }
+    ]
+  },
+  "Hana Life Insurance": {
+    "identity_terms": [
+      "하나생명"
+    ],
+    "sources": [
+      {
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "source_field": "Life Insurance Association company-specific management disclosures",
+        "source_role": "official_source",
+        "source_type": "official_industry_disclosure_portal",
+        "verified_at": "2026-12-26",
+        "verification_note": "Official Life Insurance Association portal; used as alternative route for company-specific Hana Life management disclosures."
       }
     ]
   }
