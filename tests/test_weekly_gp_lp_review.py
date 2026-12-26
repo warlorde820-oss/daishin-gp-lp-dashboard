@@ -21,7 +21,7 @@ from scripts.weekly_gp_lp_review import (
 
 
 class SourceMonitorTests(unittest.TestCase):
-    def test_primary_report_can_use_explicitly_labelled_secondary_news_fallback(self):
+    def test_primary_report_never_uses_secondary_news_as_fallback(self):
         source = {
             "source_role": "primary_report",
             "alternative_sources": [{
@@ -31,11 +31,22 @@ class SourceMonitorTests(unittest.TestCase):
             }],
         }
 
+        self.assertEqual(select_fallback_alternatives(source), [])
+
+    def test_primary_report_uses_registered_official_source(self):
+        source = {
+            "source_role": "primary_report",
+            "alternative_sources": [{
+                "url": "https://issuer.example.com/investors/results",
+                "source_role": "official_source",
+                "source_type": "issuer_press_release",
+            }],
+        }
+
         selected = select_fallback_alternatives(source)
 
         self.assertEqual(len(selected), 1)
-        self.assertEqual(selected[0]["source_role"], "secondary_news")
-        self.assertEqual(selected[0]["source_type"], "reputable_news_article")
+        self.assertEqual(selected[0]["source_role"], "official_source")
 
     def test_registered_official_fallbacks_are_attached_without_overwriting_master_data(self):
         sources = [{
