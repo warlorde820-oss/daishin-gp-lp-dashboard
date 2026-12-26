@@ -38,7 +38,7 @@ REQUEST_TIMEOUT = 10
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
-MAX_RETRY_AFTER_SECONDS = 15
+MAX_INLINE_RETRY_AFTER_SECONDS = 15
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
 
@@ -598,7 +598,7 @@ def get_retry_after_seconds(http_error):
     try:
         return max(
             0,
-            min(float(value), MAX_RETRY_AFTER_SECONDS)
+            float(value)
         )
     except (TypeError, ValueError):
         pass
@@ -609,7 +609,7 @@ def get_retry_after_seconds(http_error):
             dt = dt.replace(tzinfo=timezone.utc)
 
         seconds = (dt - datetime.now(timezone.utc)).total_seconds()
-        return max(0, min(seconds, MAX_RETRY_AFTER_SECONDS))
+        return max(0, seconds)
     except Exception:
         return None
 
@@ -642,7 +642,7 @@ def is_retryable_network_error(exc):
 def retry_delay(attempt):
     return min(
         RETRY_BASE_SECONDS * (2 ** attempt),
-        MAX_RETRY_AFTER_SECONDS
+        MAX_INLINE_RETRY_AFTER_SECONDS
     )
 
 
@@ -713,10 +713,14 @@ def fetch_response(url):
                 raise
 
             wait = get_retry_after_seconds(exc)
+            if wait is not None and wait > MAX_INLINE_RETRY_AFTER_SECONDS:
+                print(
+                    f"  DEFER: HTTP {exc.code}, server requested "
+                    f"{wait:.0f}s via Retry-After; retry on a later scan"
+                )
+                raise
             if wait is None:
                 wait = min(retry_delay(attempt), 15)
-            elif exc.code == 429:
-                wait = min(wait, 15)
 
             print(
                 f"  RETRY: HTTP {exc.code}, "
