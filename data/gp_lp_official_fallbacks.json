@@ -175,5 +175,51 @@
         "verification_note": "KFCC official central association management disclosure listing; use only for central association disclosures, not individual member cooperatives."
       }
     ]
+  },
+  "Warburg Pincus": {
+    "identity_terms": [
+      "Warburg Pincus"
+    ],
+    "sources": [
+      {
+        "url": "https://warburgpincus.com/news/",
+        "source_field": "Issuer H2 2026 news releases index",
+        "source_role": "official_source",
+        "source_type": "issuer_news_index",
+        "verified_at": "2026-12-26",
+        "verification_note": "Warburg Pincus official news index lists dated H2 2026 releases, including Dec 17, Nov 13 and Oct 16."
+      }
+    ]
+  },
+  "Ardian": {
+    "identity_terms": [
+      "Ardian"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ardian.com/news-insights/press-releases",
+        "source_field": "Issuer H2 2026 press releases index",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release_index",
+        "verified_at": "2026-12-26",
+        "verification_note": "Ardian official press-release index lists Dec 16, Dec 8, Dec 2, Dec 1 and Nov 30 2026 releases."
+      }
+    ]
+  },
+  "Clearlake Capital": {
+    "identity_terms": [
+      "Clearlake"
+    ],
+    "sources": [
+      {
+        "url": "https://clearlake.com/news/clearlake-capital-to-make-strategic-growth-investment-in-troon-the-global-leader-in-golf-and-club-hospitality/",
+        "source_field": "Issuer Dec 2026 press release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-12-09",
+        "verified_at": "2026-12-26",
+        "verification_note": "Clearlake official Dec 9, 2026 release announcing a strategic growth investment in Troon."
+      }
+    ]
   }
 }
