@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T16:05:41.708829+00:00",
+  "updated_at": "2026-12-27T16:22:26.248071+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -9796,15 +9796,15 @@
       "candidate_id": "a5f7f12ac27e93dfe97d",
       "status": "pending_review",
       "detected_at": "2026-12-27T16:05:41.708829+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-27T16:22:26.248071+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "source_field": "Latest GP Report URL",
       "source_role": "primary_report",
       "review_priority": "high",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Homepage",
@@ -9834,15 +9834,15 @@
       "candidate_id": "f2bdee687f1722ac06a8",
       "status": "pending_review",
       "detected_at": "2026-12-27T16:05:41.708829+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-27T16:22:26.248071+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "source_field": "Homepage",
       "source_role": "homepage",
       "review_priority": "low",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Latest GP Report URL",
@@ -9981,6 +9981,82 @@
       "previous_sha256": "9870ba4a8e117b53a0c06120d09766868ae7283ee593b3bd3cedae8f8aa174cf",
       "current_sha256": "246cc95c78eceaef80f600b12c291ed48fc1a06003de18ef6a29f38d63674d5d",
       "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "3b8a0e6b8747f8cccd66",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:22:26.248071+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "feb1b7f9d37293dc2eead0db9f33aa468c660f0514503459e36b925f949c3532",
+      "current_sha256": "befc6120f5741d0a3f2186bc2788260e0f075887d18e1a967b42c61b9e42cc9e",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "b2cf4e5ec32448d08d6d",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:22:26.248071+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.macquarie.com/au/en/investors.html",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.macquarie.com",
+      "final_url": "https://www.macquarie.com/us/en.html",
+      "previous_sha256": "0f40220c8386f3a4d924e42df374b97f60862f771d39a0d06288b4795b127817",
+      "current_sha256": "e26583acc74c1b02d0f79cb870b3cbafb28676334e7336ccee41bd68cb083daf",
+      "content_type": "text/html; charset=UTF-8",
       "http_status": 200,
       "extraction_status": "success",
       "review_instructions": [
