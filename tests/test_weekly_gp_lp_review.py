@@ -300,6 +300,52 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "한국수력원자력 경영공시 안내"},
         ))
 
+    def test_registered_secondary_news_in_latest_report_field_is_not_primary(self):
+        news_url = "https://news.example.kr/manager-q3-results"
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [{
+                    "LP Name (EN)": "Example Mutual Association",
+                    "Latest LP Report URL": news_url,
+                }],
+            },
+            registry={
+                "Example Mutual Association": {
+                    "sources": [{
+                        "url": news_url,
+                        "source_role": "secondary_news",
+                    }]
+                }
+            },
+        )
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["source_role"], "secondary_news")
+        self.assertEqual(sources[0]["review_priority"], "low")
+
+    def test_registered_official_url_in_latest_report_field_remains_primary(self):
+        official_url = "https://disclosure.example.kr/reports/q3-2026.pdf"
+        sources = collect_sources(
+            {
+                "gps": [{
+                    "GP Name": "Example Capital",
+                    "Latest GP Report URL": official_url,
+                }],
+                "lps": [],
+            },
+            registry={
+                "Example Capital": {
+                    "sources": [{
+                        "url": official_url,
+                        "source_role": "official_source",
+                    }]
+                }
+            },
+        )
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["source_role"], "primary_report")
+        self.assertEqual(sources[0]["review_priority"], "high")
+
     def test_collect_sources_preserves_korean_institution_name_for_identity(self):
         sources = collect_sources({
             "gps": [],
