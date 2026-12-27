@@ -11,7 +11,19 @@
         "source_type": "issuer_press_release",
         "published_at": "2026-10-22",
         "verified_at": "2026-12-28",
-        "verification_note": "Official Blackstone press release dated 22-Oct-2026; primary issuer announcement for Q3 2026 results."
+        "verification_note": "Official Blackstone press release dated 22-Oct-2026; primary issuer announcement for Q3 2026 results.",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Blackstone issuer press release dated 22-Oct-2026; browser-accessible content links to the official Q3 PDF. Automated scanner returned HTTP 403."
+      },
+      {
+        "url": "https://www.blackstone.com/wp-content/uploads/sites/2/2026/10/Blackstone3Q26EarningsPressRelease.pdf",
+        "source_field": "Blackstone official Q3 2026 earnings release and presentation PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_quarterly_results_pdf",
+        "published_at": "2026-10-22",
+        "verified_at": "2026-12-28",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Blackstone-hosted 43-page Q3 2026 earnings release/presentation dated 22-Oct-2026. Reports total AUM USD 1,368.3bn, fee-earning AUM USD 989.7bn, and perpetual capital AUM USD 562.3bn; Q3 2026, quarter ended 30-Sep-2026; current-period figures preliminary and unaudited."
       }
     ]
   },
@@ -36,8 +48,10 @@
         "source_role": "official_source",
         "source_type": "issuer_press_release",
         "published_at": "2026-10-29",
-        "verified_at": "2026-12-26",
-        "verification_note": "TPG Investor Relations release dated 29-Oct-2026; issuer page reports Q3 2026 results."
+        "verified_at": "2026-12-28",
+        "verification_note": "TPG Investor Relations release dated 29-Oct-2026; issuer page reports Q3 2026 results.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official TPG Inc. Q3 2026 issuer IR release page, quarter ended 30-Sep-2026; automated scanner returned HTTP 403. The direct issuer-hosted earnings PDF is separately browser-verified and is the data source."
       },
       {
         "url": "https://shareholders.tpg.com/events/event-details/tpg-third-quarter-2026-earnings",
@@ -46,7 +60,19 @@
         "source_type": "issuer_investor_relations_event",
         "published_at": "2026-10-29",
         "verified_at": "2026-12-28",
-        "verification_note": "Official TPG Inc. investor-relations event page dated 29-Oct-2026; links the Q3 2026 earnings release, financial supplement, and transcript. Same issuer and reporting period as the SEC filing."
+        "verification_note": "Official TPG Inc. investor-relations event page dated 29-Oct-2026; links the Q3 2026 earnings release, financial supplement, and transcript. Same issuer and reporting period as the SEC filing.",
+        "access_mode": "browser_rendered_html",
+        "manual_verification_note": "Official TPG investor-relations Q3 2026 event listing; supporting materials are provided as issuer-hosted PDF. Treat the PDF as the authoritative financial document."
+      },
+      {
+        "url": "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f",
+        "source_field": "TPG official Q3 2026 earnings release and presentation PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_quarterly_results_pdf",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-28",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official TPG Inc. issuer-hosted 44-page Q3 2026 earnings PDF, quarter ended 30-Sep-2026. It reports AUM USD 345.7bn, fee-earning AUM USD 189.5bn, capital raised USD 15.2bn in Q3 and USD 41.6bn YTD, available capital USD 85.6bn. Current-period figures are preliminary and unaudited."
       }
     ]
   },
@@ -96,8 +122,10 @@
         "source_role": "official_source",
         "source_type": "official_regulatory_filing",
         "published_at": "2026-11-05",
-        "verified_at": "2026-12-26",
-        "verification_note": "SEC EDGAR 8-K exhibit dated 05-Nov-2026 contains Carlyle's Q3 2026 results and AUM USD 479bn as of 30-Sep-2026."
+        "verified_at": "2026-12-28",
+        "verification_note": "SEC EDGAR 8-K exhibit dated 05-Nov-2026 contains Carlyle's Q3 2026 results and AUM USD 479bn as of 30-Sep-2026.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official SEC Form 8-K Exhibit 99.1 for The Carlyle Group Inc., Q3 2026 ended 30-Sep-2026; automated scanner returned HTTP 403. Issuer-hosted static PDF alternatives are browser-verified."
       },
       {
         "url": "https://www.reuters.com/legal/transactional/carlyles-third-quarter-profit-tops-estimates-pick-up-deals-2026-11-05/",
@@ -115,7 +143,9 @@
         "source_type": "issuer_quarterly_results_pdf",
         "published_at": "2026-11-05",
         "verified_at": "2026-12-28",
-        "verification_note": "Official Carlyle investor-relations PDF for Q3 2026 results, dated 05-Nov-2026; reports the same issuer and period as the SEC 8-K exhibit."
+        "verification_note": "Official Carlyle investor-relations PDF for Q3 2026 results, dated 05-Nov-2026; reports the same issuer and period as the SEC 8-K exhibit.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official Carlyle IR Q3 2026 results PDF path; automated scanner returned HTTP 403. The direct static-files PDF is browser-verified and should be preferred."
       },
       {
         "url": "https://ir.carlyle.com/financial-information/quarterly-results",
@@ -124,6 +154,26 @@
         "source_type": "issuer_earnings_library",
         "verified_at": "2026-12-28",
         "verification_note": "Official Carlyle earnings releases library lists Q3 2026 results, financial data supplement PDF/XLS, and transcript; navigation/index source, not a substitute for the Q3 report itself."
+      },
+      {
+        "url": "https://ir.carlyle.com/static-files/7e5b2780-13de-454a-a2bb-63609082d828",
+        "source_field": "Carlyle official Q3 2026 results PDF, Exhibit 99.1",
+        "source_role": "official_source",
+        "source_type": "issuer_quarterly_results_pdf",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-28",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Carlyle investor-relations 43-page Q3 2026 Exhibit 99.1 PDF dated 05-Nov-2026; unaudited results for quarter ended 30-Sep-2026; confirms AUM USD 479bn as of 30-Sep-2026."
+      },
+      {
+        "url": "https://ir.carlyle.com/static-files/77d3cb80-f755-4d5e-98f1-cc1f7379bfbe",
+        "source_field": "Carlyle official Q3 2026 financial presentation PDF, Exhibit 99.2",
+        "source_role": "official_source",
+        "source_type": "issuer_quarterly_results_presentation_pdf",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-28",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Carlyle investor-relations 39-page Q3 2026 Exhibit 99.2 presentation dated 05-Nov-2026; quarter ended 30-Sep-2026; confirms AUM USD 479bn."
       }
     ]
   },
@@ -172,8 +222,10 @@
         "source_role": "official_source",
         "source_type": "issuer_market_report",
         "published_at": "2026-12-02",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official Neuberger Private Markets analysis dated 02-Dec-2026; reports preliminary Q3 2026 valuation trends."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Neuberger Private Markets analysis dated 02-Dec-2026; reports preliminary Q3 2026 valuation trends.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official Neuberger Berman issuer report and PDF URLs; automated scanner returned HTTP 429 rate limiting. The source is not replaced by news coverage; financial figures remain pending direct document extraction."
       },
       {
         "url": "https://www.nb.com/handlers/documents.ashx?id=f4443c28-f9d9-4b84-bb1c-54eb6e0e16a0&name=Q3+2026+Private+Markets+Valuation+Analysis.pdf",
@@ -181,8 +233,10 @@
         "source_role": "official_source",
         "source_type": "issuer_market_report_pdf",
         "published_at": "2026-12-02",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official Neuberger-hosted PDF; reports Q3 2026 preliminary valuation changes based on 339 reporting funds out of 478 in the sample. Buyout average +1.9%, venture average +2.6% in USD. PDF endpoint provides an alternative to the 429-prone HTML insights page."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Neuberger-hosted PDF; reports Q3 2026 preliminary valuation changes based on 339 reporting funds out of 478 in the sample. Buyout average +1.9%, venture average +2.6% in USD. PDF endpoint provides an alternative to the 429-prone HTML insights page.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official Neuberger Berman issuer report and PDF URLs; automated scanner returned HTTP 429 rate limiting. The source is not replaced by news coverage; financial figures remain pending direct document extraction."
       }
     ]
   },
@@ -197,8 +251,10 @@
         "source_role": "official_source",
         "source_type": "issuer_press_release",
         "published_at": "2026-11-30",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official GTCR release dated 30-Nov-2026; reports Fund XV final close at USD 15.7bn."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official GTCR release dated 30-Nov-2026; reports Fund XV final close at USD 15.7bn.",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official GTCR issuer release dated 30-Nov-2026; browser-verified. Fund XV commitments approximately USD 15.7bn and firmwide equity capital managed approximately USD 60bn. Automated scanner returned HTTP 307 without a usable Location header. PR Newswire is secondary only."
       },
       {
         "url": "https://www.prnewswire.com/news-releases/gtcr-announces-15-7-billion-fund-xv-302952170.html",
@@ -232,7 +288,9 @@
         "source_type": "issuer_press_release",
         "published_at": "2026-12-17",
         "verified_at": "2026-12-28",
-        "verification_note": "Official Warburg Pincus website release dated 17-Dec-2026; primary source for the strategic partnership and firmwide AUM statement."
+        "verification_note": "Official Warburg Pincus website release dated 17-Dec-2026; primary source for the strategic partnership and firmwide AUM statement.",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Warburg Pincus issuer release dated 17-Dec-2026; browser-verified. Firmwide AUM is stated as above USD 110bn and portfolio companies above 225; automated scanner returned HTTP 403. PR Newswire is secondary only."
       }
     ]
   },
@@ -248,8 +306,10 @@
         "source_role": "official_source",
         "source_type": "issuer_press_release",
         "published_at": "2026-12-09",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official Clearlake release dated 09-Dec-2026."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Clearlake release dated 09-Dec-2026.",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Clearlake issuer release dated 09-Dec-2026; browser-verified. It states firmwide AUM above USD 185bn; transaction financial terms were not disclosed. Automated scanner returned HTTP 403. Business Wire is secondary only."
       },
       {
         "url": "https://www.publicnow.com/view/4397BAE3847783FBC6BB5C9D0E752239F16F6C01",
@@ -309,6 +369,24 @@
         "published_at": "2026-10-01",
         "verified_at": "2026-12-26",
         "verification_note": "Official firm insights page; provides an HTML route alongside the 2026 Sustainability Report PDF."
+      },
+      {
+        "url": "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf",
+        "source_field": "Adamantem official 2026 Sustainability Report PDF",
+        "source_role": "primary_report",
+        "source_type": "issuer_sustainability_report_pdf",
+        "access_mode": "manual_official_url",
+        "verified_at": "2026-12-28",
+        "manual_verification_note": "Official Adamantem Capital 2026 Sustainability Report PDF on issuer domain. Automated fetch exceeds current response size limit; report text/financial metrics have not been extracted or verified. Treat as an official selected document URL, not a verified financial-data source."
+      },
+      {
+        "url": "https://adamantem.com.au/about-us/",
+        "source_field": "Adamantem official company profile",
+        "source_role": "contact_ir",
+        "source_type": "issuer_company_profile",
+        "verified_at": "2026-12-28",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Adamantem Capital company profile page; identity/context only, not a substitute for the sustainability report or financial data."
       }
     ]
   },
@@ -323,8 +401,10 @@
         "source_role": "official_source",
         "source_type": "issuer_results_release",
         "published_at": "2026-11-16",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official Kyobo newsroom report dated 16-Nov-2026; includes 1-9M net income, insurance result and CSM figures."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Kyobo newsroom report dated 16-Nov-2026; includes 1-9M net income, insurance result and CSM figures.",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official Kyobo Life newsroom release dated 16-Nov-2026; browser-verified. 1-9M consolidated net profit KRW 708.2bn (7,082억원, controlling owners); 1-9M insurance profit KRW 407.0bn; Q3 consolidated insurance profit KRW 185.1bn; 30-Sep separate CSM balance KRW 7.0587tn; Q3 new-business CSM KRW 421.3bn. CSM is not AUM. Yonhap is secondary corroboration only. Automated scanner returned HTTP 403."
       },
       {
         "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
@@ -399,8 +479,10 @@
         "source_role": "official_source",
         "source_type": "official_notice_board",
         "published_at": "2026-11-11",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official KEXIM notice board lists 2026 LP Growth Fund Track 1 manager results (11-Nov) and H2 blind-fund manager results (09-Nov)."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official KEXIM notice board lists 2026 LP Growth Fund Track 1 manager results (11-Nov) and H2 blind-fund manager results (09-Nov).",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official Export-Import Bank of Korea notice-board URLs; automated scanner returned TLS/SSL handshake errors. The 11-Nov-2026 LP Growth Fund Track 1 manager-selection notice is a notice, not a financial-statement metric; no news substitute accepted."
       },
       {
         "url": "https://www.investchosun.com/m/article.html?contid=2026111180077",
@@ -417,7 +499,9 @@
         "source_role": "official_source",
         "source_type": "official_notice_index",
         "verified_at": "2026-12-28",
-        "verification_note": "Official KEXIM notice-board listing; search-indexed item for the 11-Nov-2026 LP Growth Fund Track 1 manager-selection result. Item-specific detail/attachment not yet extracted."
+        "verification_note": "Official KEXIM notice-board listing; search-indexed item for the 11-Nov-2026 LP Growth Fund Track 1 manager-selection result. Item-specific detail/attachment not yet extracted.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official Export-Import Bank of Korea notice-board URLs; automated scanner returned TLS/SSL handshake errors. The 11-Nov-2026 LP Growth Fund Track 1 manager-selection notice is a notice, not a financial-statement metric; no news substitute accepted."
       }
     ]
   },
@@ -579,16 +663,20 @@
         "source_role": "official_source",
         "source_type": "official_quarterly_disclosure",
         "published_at": "2026-11-30",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official KB Insurance disclosure page lists 2026 Q3 review reports and management disclosure dated 30-Nov-2026."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official KB Insurance disclosure page lists 2026 Q3 review reports and management disclosure dated 30-Nov-2026.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official KB Insurance Q3 2026 disclosure page and KNIA industry disclosure portal; automated scanner timed out. The official URL is retained, but no financial values are accepted until the exact Q3 document and metric are extracted."
       },
       {
         "url": "http://kpub.knia.or.kr",
         "source_field": "Korea Non-Life Insurance Association disclosure portal",
         "source_role": "official_source",
         "source_type": "official_industry_disclosure_portal",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official KB Insurance Q3 2026 disclosure page and KNIA industry disclosure portal; automated scanner timed out. The official URL is retained, but no financial values are accepted until the exact Q3 document and metric are extracted."
       },
       {
         "url": "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
@@ -736,8 +824,10 @@
         "source_role": "official_source",
         "source_type": "official_management_disclosure",
         "published_at": "2026-12-26",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official AIG Korea regular disclosure page; alternative to the TLS-failing route."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official AIG Korea regular disclosure page; alternative to the TLS-failing route.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official AIG Korea management-disclosure URLs and KNIA portal are selected as institutional sources; automated scanner returned TLS/network errors. The H1 2026 figures in Metro Seoul remain secondary only and are not verified as official financial statements."
       },
       {
         "url": "https://www.aig.co.kr/wo/dpwom014.html",
@@ -745,16 +835,20 @@
         "source_role": "official_source",
         "source_type": "official_management_disclosure",
         "published_at": "2026-12-26",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official AIG Korea ad hoc disclosure page; search index lists Q3 2026 shareholder-related disclosure."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official AIG Korea ad hoc disclosure page; search index lists Q3 2026 shareholder-related disclosure.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official AIG Korea management-disclosure URLs and KNIA portal are selected as institutional sources; automated scanner returned TLS/network errors. The H1 2026 figures in Metro Seoul remain secondary only and are not verified as official financial statements."
       },
       {
         "url": "http://kpub.knia.or.kr",
         "source_field": "Korea Non-Life Insurance Association disclosure portal",
         "source_role": "official_source",
         "source_type": "official_industry_disclosure_portal",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official AIG Korea management-disclosure URLs and KNIA portal are selected as institutional sources; automated scanner returned TLS/network errors. The H1 2026 figures in Metro Seoul remain secondary only and are not verified as official financial statements."
       },
       {
         "url": "https://www.metroseoul.co.kr/article/20260906500005",
@@ -788,8 +882,10 @@
         "source_field": "Korea Non-Life Insurance Association disclosure portal",
         "source_role": "official_source",
         "source_type": "official_industry_disclosure_portal",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official non-life insurance association disclosure portal listed in the association's published insurer-disclosure guide.",
+        "access_mode": "manual_official_url",
+        "manual_verification_note": "Official KNIA non-life insurance disclosure portal is registered; automated scanner timed out. Institution-specific legal identity and Q3 2026 report match remain unverified; do not treat the portal as a verified replacement report."
       }
     ]
   },

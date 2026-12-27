@@ -313,6 +313,62 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "Investor relations contact"},
         ))
 
+    def test_pdf_response_limit_is_larger_than_html_limit(self):
+        class FakeResponse:
+            def __init__(self, body, content_type, url):
+                self.status = 200
+                self.headers = {"Content-Type": content_type}
+                self.body = body
+                self.url = url
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return self.url
+            def read(self, limit):
+                return self.body[:limit]
+
+        pdf_url = "https://example.com/quarterly-report.pdf"
+        pdf_body = b"%PDF-123456"
+        with patch("scripts.weekly_gp_lp_review.urlopen",
+                   side_effect=lambda request, timeout: FakeResponse(pdf_body, "application/pdf", pdf_url)), \
+             patch("scripts.weekly_gp_lp_review.MAX_BYTES", 4), \
+             patch("scripts.weekly_gp_lp_review.MAX_PDF_BYTES", 32):
+            response = fetch_response(pdf_url)
+        self.assertEqual(response["body"], pdf_body)
+        self.assertEqual(response["content_type"], "application/pdf")
+
+        html_url = "https://example.com/large-page"
+        html_body = b"<html>large</html>"
+        with patch("scripts.weekly_gp_lp_review.urlopen",
+                   side_effect=lambda request, timeout: FakeResponse(html_body, "text/html", html_url)), \
+             patch("scripts.weekly_gp_lp_review.MAX_BYTES", 4), \
+             patch("scripts.weekly_gp_lp_review.MAX_PDF_BYTES", 32):
+            with self.assertRaisesRegex(RuntimeError, "size limit") as caught:
+                fetch_response(html_url)
+        self.assertEqual(classify_error(caught.exception), "response_too_large")
+
+    def test_manual_official_access_metadata_is_propagated_to_scan_records(self):
+        registry = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" /
+             "gp_lp_official_fallbacks.json").read_text(encoding="utf-8")
+        )
+        sources = collect_sources(load_dashboard_data(), registry=registry)
+        by_url = {source["url"]: source for source in sources}
+        expected = {
+            "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/": "manual_browser_verified",
+            "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results": "manual_official_url",
+            "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm": "manual_official_url",
+            "https://warburgpincus.com/2026/12/17/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i/": "manual_browser_verified",
+            "https://clearlake.com/news/clearlake-capital-to-make-strategic-growth-investment-in-troon-the-global-leader-in-golf-and-club-hospitality/": "manual_browser_verified",
+            "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/": "manual_browser_verified",
+            "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/": "manual_browser_verified",
+            "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf": "manual_official_url",
+        }
+        for url, access_mode in expected.items():
+            self.assertEqual(by_url[url]["access_mode"], access_mode, url)
+
     def test_tpg_and_carlyle_use_official_same_period_ir_alternatives(self):
         registry = json.loads(
             (Path(__file__).resolve().parents[1] / "data" /
@@ -320,17 +376,22 @@ class SourceMonitorTests(unittest.TestCase):
         )
         expected = {
             "TPG": (
-                "https://shareholders.tpg.com/events/event-details/tpg-third-quarter-2026-earnings",
+                "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f",
                 "2026-10-29",
             ),
             "The Carlyle Group": (
-                "https://ir.carlyle.com/node/22001/pdf",
+                "https://ir.carlyle.com/static-files/7e5b2780-13de-454a-a2bb-63609082d828",
                 "2026-11-05",
+            ),
+            "Blackstone": (
+                "https://www.blackstone.com/wp-content/uploads/sites/2/2026/10/Blackstone3Q26EarningsPressRelease.pdf",
+                "2026-10-22",
             ),
         }
         primary_urls = {
             "TPG": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
             "The Carlyle Group": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+            "Blackstone": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
         }
         for institution, (url, published_at) in expected.items():
             entry = registry[institution]
@@ -390,6 +451,23 @@ class SourceMonitorTests(unittest.TestCase):
             "secondary_news",
         )
         self.assertEqual(select_fallback_alternatives(attached[0]), [])
+
+    def test_total_timeout_interrupts_cpu_bound_extraction(self):
+        import time
+
+        def busy_parse():
+            while True:
+                pass
+
+        started = time.monotonic()
+        with self.assertRaises(ExtractionTimeoutError):
+            run_with_total_timeout(
+                busy_parse,
+                0.05,
+                timeout_exception=ExtractionTimeoutError,
+                timeout_label="Source fingerprint",
+            )
+        self.assertLess(time.monotonic() - started, 0.5)
 
     def test_source_fingerprint_deadline_bounds_slow_pdf_or_html_extraction(self):
         import threading

@@ -6,6 +6,7 @@
 import gzip
 import io
 import queue
+import signal
 import threading
 import hashlib
 import json
@@ -35,6 +36,7 @@ QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 FALLBACK_REGISTRY_FILE = ROOT / "data" / "gp_lp_official_fallbacks.json"
 
 MAX_BYTES = 16 * 1024 * 1024
+MAX_PDF_BYTES = 64 * 1024 * 1024
 MAX_PDF_PAGES = 80
 MAX_LINKED_PDFS = 3
 REQUEST_TIMEOUT = 8
@@ -574,6 +576,11 @@ def collect_sources(data, registry=None):
                 item for item in available
                 if item["source_role"] != "secondary_news"
             ]
+            registry_entry = registry.get(name, {})
+            registry_sources = (
+                registry_entry.get("sources", [])
+                if isinstance(registry_entry, dict) else []
+            )
             for item in primary_available[:2]:
                 if item["url"] in seen:
                     continue
@@ -583,14 +590,28 @@ def collect_sources(data, registry=None):
                      "source_role": x["source_role"]}
                     for x in available if x["url"] != item["url"]
                 ]
-                sources.append({
+                registered = next(
+                    (
+                        entry for entry in registry_sources
+                        if isinstance(entry, dict) and entry.get("url") == item["url"]
+                    ),
+                    {},
+                )
+                source_record = {
                     "category": category, "institution": name,
                     "identity_terms": identity_terms,
                     "source_field": item["field"], "url": item["url"],
                     "source_role": item["source_role"],
                     "review_priority": item["review_priority"],
-                    "alternative_sources": alternatives
-                })
+                    "alternative_sources": alternatives,
+                }
+                for metadata_key in (
+                    "source_type", "access_mode", "verified_at", "published_at",
+                    "verification_note", "manual_verification_note",
+                ):
+                    if registered.get(metadata_key) is not None:
+                        source_record[metadata_key] = registered[metadata_key]
+                sources.append(source_record)
     return sources
 
 def is_html_response(content_type, body):
@@ -783,19 +804,68 @@ class ExtractionTimeoutError(RuntimeError):
     """Raised when HTML/PDF parsing exceeds its per-source wall-clock budget."""
 
 
+_TOTAL_DEADLINE_STACK = []
+
+
+def _total_deadline_signal_handler(signum, frame):
+    if not _TOTAL_DEADLINE_STACK:
+        raise TimeoutError("Source operation exceeded its wall-clock deadline")
+    exception_type, label, deadline, budget = _TOTAL_DEADLINE_STACK[-1]
+    raise exception_type(
+        f"{label} exceeded {budget:.1f}s total deadline"
+    )
+
+
 def run_with_total_timeout(
     callback,
     timeout_seconds,
     timeout_exception=TimeoutError,
     timeout_label="Source request",
 ):
-    """Bound DNS, connect, response-read and decompression time per request.
+    """Enforce a wall-clock deadline, interrupting CPU-bound parsing as well.
 
-    urllib's socket timeout does not impose a wall-clock deadline on DNS
-    resolution or a server that continually trickles bytes. A daemon worker
-    lets the scanner abandon such a request and continue to a registered
-    official alternative without blocking the whole scan.
+    On the scanner's main thread, SIGALRM interrupts DNS/socket waits and
+    Python HTML/PDF parsing. Nested request deadlines preserve the outer
+    per-source deadline. A daemon-thread fallback is retained for platforms
+    without setitimer or callers outside the main thread.
     """
+    if (
+        threading.current_thread() is threading.main_thread()
+        and hasattr(signal, "setitimer")
+        and hasattr(signal, "ITIMER_REAL")
+    ):
+        started = time.monotonic()
+        deadline = started + timeout_seconds
+        if _TOTAL_DEADLINE_STACK:
+            deadline = min(deadline, _TOTAL_DEADLINE_STACK[-1][2])
+        previous_handler = signal.getsignal(signal.SIGALRM)
+        previous_timer = signal.getitimer(signal.ITIMER_REAL)
+        _TOTAL_DEADLINE_STACK.append(
+            (timeout_exception, timeout_label, deadline, timeout_seconds)
+        )
+        signal.signal(signal.SIGALRM, _total_deadline_signal_handler)
+        signal.setitimer(
+            signal.ITIMER_REAL,
+            max(0.000001, deadline - time.monotonic()),
+        )
+        try:
+            return callback()
+        finally:
+            _TOTAL_DEADLINE_STACK.pop()
+            if _TOTAL_DEADLINE_STACK:
+                signal.signal(signal.SIGALRM, _total_deadline_signal_handler)
+                signal.setitimer(
+                    signal.ITIMER_REAL,
+                    max(0.000001, _TOTAL_DEADLINE_STACK[-1][2] - time.monotonic()),
+                )
+            else:
+                elapsed = time.monotonic() - started
+                remaining = max(0.0, previous_timer[0] - elapsed)
+                signal.setitimer(
+                    signal.ITIMER_REAL, remaining, previous_timer[1]
+                )
+                signal.signal(signal.SIGALRM, previous_handler)
+
     result_queue = queue.Queue(maxsize=1)
 
     def invoke():
@@ -807,12 +877,10 @@ def run_with_total_timeout(
     worker = threading.Thread(target=invoke, daemon=True)
     worker.start()
     worker.join(timeout_seconds)
-
     if worker.is_alive():
         raise timeout_exception(
             f"{timeout_label} exceeded {timeout_seconds:.1f}s total deadline"
         )
-
     succeeded, value = result_queue.get_nowait()
     if succeeded:
         return value
@@ -843,15 +911,21 @@ def fetch_response(url):
                 status = response.status
                 content_type = response.headers.get("Content-Type", "")
                 final_url = response.geturl()
-                body = response.read(MAX_BYTES + 1)
                 headers = dict(response.headers.items())
+                is_pdf = (
+                    "pdf" in (content_type or "").lower()
+                    or urlparse(final_url).path.lower().endswith(".pdf")
+                    or urlparse(url).path.lower().endswith(".pdf")
+                )
+                body_limit = MAX_PDF_BYTES if is_pdf else MAX_BYTES
+                body = response.read(body_limit + 1)
 
-            if len(body) > MAX_BYTES:
+            if len(body) > body_limit:
                 raise RuntimeError("Source response exceeds size limit")
 
             if headers.get("Content-Encoding", "").lower() == "gzip":
                 body = gzip.decompress(body)
-                if len(body) > MAX_BYTES:
+                if len(body) > body_limit:
                     raise RuntimeError(
                         "Decompressed source response exceeds size limit"
                     )
@@ -1468,6 +1542,13 @@ def main():
             alternatives = select_fallback_alternatives(source)
             for alternative in alternatives:
                 alt_url = alternative.get("url")
+                if alternative.get("access_mode"):
+                    print(
+                        "  ALTERNATIVE ACCESS PROVENANCE: "
+                        f"{alternative.get('access_mode')}; "
+                        f"verified_at={alternative.get('verified_at', 'not recorded')}; "
+                        f"{alternative.get('manual_verification_note', alternative.get('verification_note', ''))}"
+                    )
                 alt_previous = checksum_map.get(alt_url, {})
                 if not isinstance(alt_previous, dict):
                     alt_previous = {}
@@ -1616,6 +1697,18 @@ def main():
                 elif error_type.startswith("html_"):
                     extraction_errors += 1
                 print(f"  SOURCE ERROR [{error_type}]: {exc}")
+                access_mode = source.get("access_mode")
+                if access_mode:
+                    manual_note = (
+                        source.get("manual_verification_note")
+                        or source.get("verification_note")
+                        or "No additional manual verification note recorded."
+                    )
+                    print(
+                        "  SOURCE ACCESS PROVENANCE: "
+                        f"{access_mode}; verified_at={source.get('verified_at', 'not recorded')}; "
+                        f"{manual_note}"
+                    )
             else:
                 print(
                     f"  PRIMARY SOURCE FAILED [{error_type}], "
@@ -1662,6 +1755,18 @@ def main():
     print(f"Fallback attempts: {fallback_attempts}")
     print(f"Fallback reachable (identity match; data not verified): {fallback_reachable}")
     print(f"Fallback unresolved: {fallback_failures}")
+    registered_urls = {
+        item.get("url"): item
+        for source in sources
+        for item in [source, *source.get("alternative_sources", [])]
+        if item.get("url")
+    }
+    print(
+        "Manual official URL records: "
+        f"{sum(1 for item in registered_urls.values() if item.get('access_mode') == 'manual_browser_verified')} browser-verified; "
+        f"{sum(1 for item in registered_urls.values() if item.get('access_mode') == 'manual_official_url')} selected but content not verified; "
+        f"{sum(1 for item in registered_urls.values() if item.get('access_mode') == 'browser_rendered_html')} browser-rendered HTML."
+    )
     print("Fallback metrics applied to dashboard: 0 (monitor does not edit master DATA)")
     print(f"Unchanged sources: {unchanged}")
     print(f"New baselines: {baselines}")
