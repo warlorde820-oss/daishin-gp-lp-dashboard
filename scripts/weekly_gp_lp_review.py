@@ -513,8 +513,15 @@ def collect_sources(data, registry=None):
                         available.append({"field": field, "url": url,
                                           "source_role": role,
                                           "review_priority": priority})
-            # Preserve the existing two-URL check limit; record other URLs as alternatives.
-            for item in available[:2]:
+            # News coverage is corroboration context, never a primary
+            # monitored source. Filter it before applying the two-URL limit so
+            # a news link in a report field cannot displace an official IR,
+            # disclosure, contact, or homepage URL from the monitored set.
+            primary_available = [
+                item for item in available
+                if item["source_role"] != "secondary_news"
+            ]
+            for item in primary_available[:2]:
                 if item["url"] in seen:
                     continue
                 seen.add(item["url"])

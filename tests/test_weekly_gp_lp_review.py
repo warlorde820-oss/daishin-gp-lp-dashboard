@@ -319,9 +319,45 @@ class SourceMonitorTests(unittest.TestCase):
                 }
             },
         )
-        self.assertEqual(len(sources), 1)
-        self.assertEqual(sources[0]["source_role"], "secondary_news")
-        self.assertEqual(sources[0]["review_priority"], "low")
+        # A news-only report field must not enter the official source scan.
+        self.assertEqual(sources, [])
+
+    def test_secondary_news_does_not_consume_two_source_limit(self):
+        news_url = "https://news.example.kr/manager-q3-results"
+        official_url = "https://issuer.example.kr/disclosures/q3-2026"
+        homepage_url = "https://issuer.example.kr"
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [{
+                    "LP Name (EN)": "Example Mutual Association",
+                    "Latest LP Report URL": news_url,
+                    "Source": official_url,
+                    "Homepage": homepage_url,
+                }],
+            },
+            registry={
+                "Example Mutual Association": {
+                    "sources": [{
+                        "url": news_url,
+                        "source_role": "secondary_news",
+                    }]
+                }
+            },
+        )
+        self.assertEqual(
+            [item["url"] for item in sources],
+            [official_url, homepage_url],
+        )
+        self.assertTrue(all(
+            item["source_role"] != "secondary_news" for item in sources
+        ))
+        self.assertTrue(all(
+            any(alt["url"] == news_url and
+                alt["source_role"] == "secondary_news"
+                for alt in item["alternative_sources"])
+            for item in sources
+        ))
 
     def test_registered_official_url_in_latest_report_field_remains_primary(self):
         official_url = "https://disclosure.example.kr/reports/q3-2026.pdf"
