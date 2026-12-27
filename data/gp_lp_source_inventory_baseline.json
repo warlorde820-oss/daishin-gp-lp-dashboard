@@ -1,0 +1,919 @@
+{
+  "baseline_commit": "07b9f750785182e838c770cdfae2276571a63dfc",
+  "source_count": 152,
+  "description": "Historical intended source inventory extracted from index.html at the stated commit using the collector's field order, two-URL-per-record limit, and global URL deduplication. Comparison baseline only; current sources are never truncated to match it.",
+  "sources": [
+    {
+      "category": "GP",
+      "institution": "KKR",
+      "source_field": "Latest GP Report URL",
+      "url": "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6"
+    },
+    {
+      "category": "GP",
+      "institution": "KKR",
+      "source_field": "Source",
+      "url": "https://ir.kkr.com/media/document/50014dfc-8afd-4c2e-9a8c-61ea903acfc5/assets/KKR%20-%20Ex%2032.1.pdf"
+    },
+    {
+      "category": "GP",
+      "institution": "EQT",
+      "source_field": "Latest GP Report URL",
+      "url": "https://eqtgroup.com/shareholders/financial-calendar/quarterly-announcement-july-september-2026"
+    },
+    {
+      "category": "GP",
+      "institution": "EQT",
+      "source_field": "Source",
+      "url": "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15"
+    },
+    {
+      "category": "GP",
+      "institution": "Blackstone",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/"
+    },
+    {
+      "category": "GP",
+      "institution": "Blackstone",
+      "source_field": "Source",
+      "url": "https://ir.blackstone.com/overview/default.aspx"
+    },
+    {
+      "category": "GP",
+      "institution": "Thoma Bravo",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.thomabravo.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Thoma Bravo",
+      "source_field": "Homepage",
+      "url": "https://www.thomabravo.com"
+    },
+    {
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results"
+    },
+    {
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Source",
+      "url": "https://www.tpg.com/news/"
+    },
+    {
+      "category": "GP",
+      "institution": "CVC Capital Partners",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.cvc.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "CVC Capital Partners",
+      "source_field": "Homepage",
+      "url": "https://www.cvc.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Hg",
+      "source_field": "Latest GP Report URL",
+      "url": "https://hgcapital.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Hg",
+      "source_field": "Homepage",
+      "url": "https://hgcapital.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Hellman & Friedman",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.hf.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Hellman & Friedman",
+      "source_field": "Homepage",
+      "url": "https://www.hf.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Clayton Dubilier & Rice",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.cdr-inc.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Clayton Dubilier & Rice",
+      "source_field": "Homepage",
+      "url": "https://www.cdr-inc.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Insight Partners",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.insightpartners.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Insight Partners",
+      "source_field": "Homepage",
+      "url": "https://www.insightpartners.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.adventinternational.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Homepage",
+      "url": "https://www.adventinternational.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Apollo Global Management",
+      "source_field": "Latest GP Report URL",
+      "url": "https://ir.apollo.com/_assets/_4d78ea0278c7eff425a87b0d289155f8/apollo/news/2026-11-03_Apollo_Reports_Third_Quarter_2026_658.pdf#page=12"
+    },
+    {
+      "category": "GP",
+      "institution": "Apollo Global Management",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.apollo.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Ares Management",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6"
+    },
+    {
+      "category": "GP",
+      "institution": "Ares Management",
+      "source_field": "Source",
+      "url": "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm"
+    },
+    {
+      "category": "GP",
+      "institution": "Brookfield Asset Management",
+      "source_field": "Latest GP Report URL",
+      "url": "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports"
+    },
+    {
+      "category": "GP",
+      "institution": "Brookfield Asset Management",
+      "source_field": "Homepage",
+      "url": "https://www.brookfield.com"
+    },
+    {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm"
+    },
+    {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "source_field": "Source",
+      "url": "https://ir.carlyle.com/quarterly-results"
+    },
+    {
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.baincapital.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Homepage",
+      "url": "https://www.baincapital.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Warburg Pincus",
+      "source_field": "Latest GP Report URL",
+      "url": "https://warburgpincus.com/2026/01/07/warburg-pincus-closes-on-3-0-billion-financial-services-fund/"
+    },
+    {
+      "category": "GP",
+      "institution": "Warburg Pincus",
+      "source_field": "Source",
+      "url": "https://warburgpincus.com/firm/funds/"
+    },
+    {
+      "category": "GP",
+      "institution": "General Atlantic",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.generalatlantic.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "General Atlantic",
+      "source_field": "Homepage",
+      "url": "https://www.generalatlantic.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Source",
+      "url": "https://www.silverlake.com/connect/"
+    },
+    {
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "url": "https://www.silverlake.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Vista Equity Partners",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.vistaequitypartners.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Vista Equity Partners",
+      "source_field": "Homepage",
+      "url": "https://www.vistaequitypartners.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Partners Group",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.partnersgroup.com/shareholders"
+    },
+    {
+      "category": "GP",
+      "institution": "Partners Group",
+      "source_field": "Homepage",
+      "url": "https://www.partnersgroup.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Source",
+      "url": "https://www.ardian.com/investors/investor-relations"
+    },
+    {
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Homepage",
+      "url": "https://www.ardian.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Neuberger Berman Private Markets",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.nb.com/aligned-for-excellence"
+    },
+    {
+      "category": "GP",
+      "institution": "Neuberger Berman Private Markets",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.nb.com/what-we-do/private-markets-and-alternatives"
+    },
+    {
+      "category": "GP",
+      "institution": "Blue Owl Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://ir.blueowl.com/overview/default.aspx"
+    },
+    {
+      "category": "GP",
+      "institution": "Blue Owl Capital",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.blueowl.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Clearlake Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://clearlake.com/news/clearlake-capital-closes-on-148-billion-to-capitalize-on-ai-driven-transformation-and-continue-sector-focused-investment-strategy/"
+    },
+    {
+      "category": "GP",
+      "institution": "Clearlake Capital",
+      "source_field": "Source",
+      "url": "https://clearlake.com/news/clearlake-completes-strategic-acquisition-of-pathway-capital-management/"
+    },
+    {
+      "category": "GP",
+      "institution": "Audax Group",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.audaxgroup.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Audax Group",
+      "source_field": "Homepage",
+      "url": "https://www.audaxgroup.com"
+    },
+    {
+      "category": "GP",
+      "institution": "H.I.G. Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://hig.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "H.I.G. Capital",
+      "source_field": "Homepage",
+      "url": "https://hig.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Genstar Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.gencap.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "Genstar Capital",
+      "source_field": "Homepage",
+      "url": "https://www.gencap.com"
+    },
+    {
+      "category": "GP",
+      "institution": "New Mountain Capital",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.newmountaincapital.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "New Mountain Capital",
+      "source_field": "Homepage",
+      "url": "https://www.newmountaincapital.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Platinum Equity",
+      "source_field": "Source",
+      "url": "https://www.platinumequity.com/contact-us/"
+    },
+    {
+      "category": "GP",
+      "institution": "Platinum Equity",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.platinumequity.com/investor-portal/"
+    },
+    {
+      "category": "GP",
+      "institution": "GTCR",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/"
+    },
+    {
+      "category": "GP",
+      "institution": "GTCR",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.gtcr.com/"
+    },
+    {
+      "category": "GP",
+      "institution": "TA Associates",
+      "source_field": "Source",
+      "url": "https://www.ta.com/about/"
+    },
+    {
+      "category": "GP",
+      "institution": "TA Associates",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://www.ta.com/global-offices/"
+    },
+    {
+      "category": "GP",
+      "institution": "PAG",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.pag.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "PAG",
+      "source_field": "Homepage",
+      "url": "https://www.pag.com"
+    },
+    {
+      "category": "GP",
+      "institution": "MBK Partners",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.mbkpartnerslp.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "MBK Partners",
+      "source_field": "Homepage",
+      "url": "https://www.mbkpartnerslp.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Hillhouse Investment",
+      "source_field": "Source",
+      "url": "https://www.hillhouseinvestment.com/news/"
+    },
+    {
+      "category": "GP",
+      "institution": "Hillhouse Investment",
+      "source_field": "Homepage",
+      "url": "https://www.hillhousecap.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Baring Private Equity Asia / EQT Asia",
+      "source_field": "Public Contact / IR Page",
+      "url": "https://eqtgroup.com/shareholders"
+    },
+    {
+      "category": "GP",
+      "institution": "Quadrant Private Equity",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.quadrantpe.com.au/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Quadrant Private Equity",
+      "source_field": "Homepage",
+      "url": "https://www.quadrantpe.com.au"
+    },
+    {
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.pep.com.au/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Homepage",
+      "url": "https://www.pep.com.au"
+    },
+    {
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.macquarie.com/au/en/investors.html"
+    },
+    {
+      "category": "GP",
+      "institution": "Macquarie Asset Management",
+      "source_field": "Homepage",
+      "url": "https://www.macquarie.com"
+    },
+    {
+      "category": "GP",
+      "institution": "IFM Investors",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.ifminvestors.com/contact/"
+    },
+    {
+      "category": "GP",
+      "institution": "IFM Investors",
+      "source_field": "Homepage",
+      "url": "https://www.ifminvestors.com"
+    },
+    {
+      "category": "GP",
+      "institution": "QIC",
+      "source_field": "Latest GP Report URL",
+      "url": "https://www.qic.com/contact"
+    },
+    {
+      "category": "GP",
+      "institution": "QIC",
+      "source_field": "Homepage",
+      "url": "https://www.qic.com"
+    },
+    {
+      "category": "GP",
+      "institution": "Adamantem Capital",
+      "source_field": "Source",
+      "url": "https://adamantem.com.au/insights/"
+    },
+    {
+      "category": "GP",
+      "institution": "Adamantem Capital",
+      "source_field": "Homepage",
+      "url": "https://www.adamantem.com.au"
+    },
+    {
+      "category": "LP",
+      "institution": "National Pension Service (NPS)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656"
+    },
+    {
+      "category": "LP",
+      "institution": "National Pension Service (NPS)",
+      "source_field": "Source / Contact Page",
+      "url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0002M0.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Investment Corporation (KIC)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kic.kr/annual-report/2025/en/"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Investment Corporation (KIC)",
+      "source_field": "Source",
+      "url": "https://www.kic.kr/en/investment/portfolio/management-status"
+    },
+    {
+      "category": "LP",
+      "institution": "The-K Teachers' Credit Union (KTCU)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.ktcu.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Public Officials Benefit Association (POBA)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.poba.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Military Mutual Aid Association (MMAA)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.mmaa.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Scientists & Engineers Mutual Aid Association (SEMA)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.sema.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Police Mutual Aid Association",
+      "source_field": "Source",
+      "url": "https://www.pmaa.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Construction Workers Mutual Aid Association",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.cw.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Firefighters Mutual Aid Association",
+      "source_field": "Source",
+      "url": "https://www.fma.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Local Finance Association",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.lofa.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Teachers' Pension (TP)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.tp.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Government Employees Pension Service (GEPS)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.geps.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Samsung Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.samsunglife.com"
+    },
+    {
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear"
+    },
+    {
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "source_field": "Source",
+      "url": "https://www.kyobo.com/dgt/web/notice-management/information"
+    },
+    {
+      "category": "LP",
+      "institution": "Hanwha Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.hanwhalife.com/main/disclosure/management/occasionalmanagement/DF_MDRM000_P10000.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Hanwha Life Insurance",
+      "source_field": "Source / Contact Page",
+      "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Mirae Asset Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://life.miraeasset.com"
+    },
+    {
+      "category": "LP",
+      "institution": "Samsung Fire & Marine Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.samsungfire.com"
+    },
+    {
+      "category": "LP",
+      "institution": "DB Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.idbins.com/pc/bizxpress/contentTemplet/pb/mp/rg/list.jsp"
+    },
+    {
+      "category": "LP",
+      "institution": "DB Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.idbins.com"
+    },
+    {
+      "category": "LP",
+      "institution": "Hyundai Marine & Fire Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M"
+    },
+    {
+      "category": "LP",
+      "institution": "Hyundai Marine & Fire Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.hi.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "KB Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kbinsure.co.kr/CG801010001.ec?mdmn=0104"
+    },
+    {
+      "category": "LP",
+      "institution": "KB Insurance",
+      "source_field": "Source / Contact Page",
+      "url": "https://www.kbinsure.co.kr/CG801010002.ec"
+    },
+    {
+      "category": "LP",
+      "institution": "Meritz Fire & Marine Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.meritzfire.com"
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.nhlife.co.kr/ho/on/HOON0001M00.nhl"
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Life Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.nhlife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Post",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.koreapost.go.kr/eng/subIndex/4388.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Post",
+      "source_field": "Homepage",
+      "url": "https://www.koreapost.go.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kfcc.co.kr/corporateDisclosure/corporateDisclosureList.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
+      "source_field": "Homepage",
+      "url": "https://www.kfcc.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "National Agricultural Cooperative Federation / NH Financial Group",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.nonghyup.com"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Development Bank",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kdb.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Export-Import Bank of Korea",
+      "source_field": "Latest LP Report URL",
+      "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0223"
+    },
+    {
+      "category": "LP",
+      "institution": "Export-Import Bank of Korea",
+      "source_field": "Homepage",
+      "url": "https://www.koreaexim.go.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Trade Insurance Corporation",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.ksure.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Workers' Compensation & Welfare Service",
+      "source_field": "Latest LP Report URL",
+      "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Workers' Compensation & Welfare Service",
+      "source_field": "Homepage",
+      "url": "https://www.comwel.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.8899.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of Fisheries Cooperatives",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.suhyup.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "National Forestry Cooperative Federation",
+      "source_field": "Source",
+      "url": "https://www.nfcf.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "SGI Seoul Guarantee Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.sgic.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Deposit Insurance Corporation",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kdic.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Asset Management Corporation",
+      "source_field": "Latest LP Report URL",
+      "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0240"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Asset Management Corporation",
+      "source_field": "Homepage",
+      "url": "https://www.kamco.or.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Hydro & Nuclear Power",
+      "source_field": "Latest LP Report URL",
+      "url": "https://khnp.co.kr/main/contents.do?key=177"
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Hydro & Nuclear Power",
+      "source_field": "Source / Contact Page",
+      "url": "https://with.khnp.co.kr/main/contents.do?key=176"
+    },
+    {
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kdblife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Heungkuk Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.heungkuklife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Shinhan Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.shinhanlife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Hana Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.hanalife.co.kr/home/publicAnn/listPublicAnn.do?gubun=F"
+    },
+    {
+      "category": "LP",
+      "institution": "Hana Life Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.hanalife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "ABL Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.abllife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "MetLife Korea",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.metlife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "LINA Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.linaone.com/front/pc/footer/pubAnnounce"
+    },
+    {
+      "category": "LP",
+      "institution": "LINA Life Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.lina.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Tongyang Life Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.myangel.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "KB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.kblife.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Property & Casualty Insurance",
+      "source_field": "Source",
+      "url": "https://www.nhfngroup.com/user/indexSub.do?codyMenuSeq=884094394&siteId=nhfngroup"
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Property & Casualty Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.nhfire.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Lotte Non-Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.lotteins.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Heungkuk Fire & Marine Insurance",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do"
+    },
+    {
+      "category": "LP",
+      "institution": "Heungkuk Fire & Marine Insurance",
+      "source_field": "Source / Contact Page",
+      "url": "https://www.heungkukfire.co.kr/FRW/companyIntro/introIR.do"
+    },
+    {
+      "category": "LP",
+      "institution": "AIG Korea",
+      "source_field": "Latest LP Report URL",
+      "url": "https://www.aig.co.kr/wo/dpwom012.html?menuId=MS709"
+    },
+    {
+      "category": "LP",
+      "institution": "AIG Korea",
+      "source_field": "Homepage",
+      "url": "https://www.aig.co.kr"
+    },
+    {
+      "category": "LP",
+      "institution": "Fubon Hyundai Life Insurance",
+      "source_field": "Homepage",
+      "url": "https://www.fubonhyundai.com"
+    }
+  ]
+}

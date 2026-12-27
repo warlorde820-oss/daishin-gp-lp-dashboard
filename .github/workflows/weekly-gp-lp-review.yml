@@ -7,6 +7,7 @@ on:
     paths-ignore:
       - "data/gp_lp_source_checksums.json"
       - "data/gp_lp_review_queue.json"
+      - "data/gp_lp_source_inventory_reconciliation.json"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -36,7 +37,7 @@ jobs:
           remote_sha="$(git rev-parse FETCH_HEAD)"
           if [ "${remote_sha}" != "${GITHUB_SHA}" ]; then
             changed_paths="$(git diff --name-only "${GITHUB_SHA}" "${remote_sha}")"
-            unexpected_paths="$(printf '%s\n' "${changed_paths}" | grep -Ev '^(data/gp_lp_source_checksums\.json|data/gp_lp_review_queue\.json)$' || true)"
+            unexpected_paths="$(printf '%s\n' "${changed_paths}" | grep -Ev '^(data/gp_lp_source_checksums\.json|data/gp_lp_review_queue\.json|data/gp_lp_source_inventory_reconciliation\.json)$' || true)"
             if [ -n "${unexpected_paths}" ]; then
               echo "Branch advanced with code or workflow changes; refusing stale scan."
               printf '%s\n' "${unexpected_paths}"
@@ -58,6 +59,12 @@ jobs:
       - name: Run source-monitor unit tests
         run: python -m unittest discover -s tests -v
 
+      - name: Validate dashboard HTML and JavaScript
+        run: python scripts/validate_dashboard.py
+
+      - name: Reconcile historical source inventory
+        run: python scripts/reconcile_gp_lp_inventory.py
+
       - name: Check GP and LP sources
         run: python scripts/weekly_gp_lp_review.py
 
@@ -66,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gp_lp_source_checksums.json data/gp_lp_review_queue.json
+          git add data/gp_lp_source_checksums.json data/gp_lp_review_queue.json data/gp_lp_source_inventory_reconciliation.json
           if git diff --cached --quiet; then
             echo "No monitoring data changes to commit."
             exit 0

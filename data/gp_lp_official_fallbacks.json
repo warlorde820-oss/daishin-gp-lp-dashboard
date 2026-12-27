@@ -6,12 +6,12 @@
     "sources": [
       {
         "url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
-        "source_field": "Issuer Q3 2026 earnings release",
+        "source_field": "Blackstone official Q3 2026 earnings release",
         "source_role": "official_source",
         "source_type": "issuer_press_release",
         "published_at": "2026-10-22",
-        "verified_at": "2026-12-26",
-        "verification_note": "Official Blackstone Q3 2026 earnings release, dated October 22, 2026; the release links to full results."
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Blackstone press release dated 22-Oct-2026; primary issuer announcement for Q3 2026 results."
       }
     ]
   },
@@ -177,11 +177,11 @@
       {
         "url": "https://www.prnewswire.com/news-releases/gtcr-announces-15-7-billion-fund-xv-302952170.html",
         "source_field": "GTCR issuer-distributed Fund XV final-close release",
-        "source_role": "official_source",
-        "source_type": "issuer_distributed_press_release",
+        "source_role": "secondary_news",
+        "source_type": "syndicated_press_release_mirror",
         "published_at": "2026-11-30",
-        "verified_at": "2026-12-26",
-        "verification_note": "PR Newswire explicitly identifies GTCR as the news provider; release dated 30-Nov-2026 states Fund XV final close at approximately USD 15.7bn and GTCR currently manages approximately USD 60bn in equity capital."
+        "verified_at": "2026-12-28",
+        "verification_note": "PR Newswire syndication copy; official GTCR issuer page is the primary source."
       }
     ]
   },
@@ -193,11 +193,20 @@
       {
         "url": "https://www.prnewswire.com/news-releases/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i-302969638.html",
         "source_field": "Warburg Pincus Dec 2026 issuer-distributed release",
-        "source_role": "official_source",
-        "source_type": "issuer_distributed_press_release",
+        "source_role": "secondary_news",
+        "source_type": "syndicated_press_release_mirror",
         "published_at": "2026-12-17",
-        "verified_at": "2026-12-26",
-        "verification_note": "PR Newswire identifies Warburg Pincus as the news provider/source; direct release dated 17-Dec-2026."
+        "verified_at": "2026-12-28",
+        "verification_note": "PR Newswire syndication copy; official Warburg Pincus issuer page is the primary source."
+      },
+      {
+        "url": "https://warburgpincus.com/2026/12/17/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i/",
+        "source_field": "Warburg Pincus official Volume I issuer release",
+        "source_role": "official_source",
+        "source_type": "issuer_press_release",
+        "published_at": "2026-12-17",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Warburg Pincus website release dated 17-Dec-2026; primary source for the strategic partnership and firmwide AUM statement."
       }
     ]
   },
@@ -228,11 +237,11 @@
       {
         "url": "https://www.businesswire.com/news/home/20261209694327/en/Clearlake-Capital-to-Make-Strategic-Growth-Investment-in-Troon-the-Global-Leader-in-Golf-and-Club-Hospitality",
         "source_field": "Clearlake issuer-distributed Troon investment release",
-        "source_role": "official_source",
-        "source_type": "issuer_distributed_press_release",
+        "source_role": "secondary_news",
+        "source_type": "syndicated_press_release_mirror",
         "published_at": "2026-12-09",
-        "verified_at": "2026-12-26",
-        "verification_note": "Business Wire release sourced to Clearlake Capital Group dated 09-Dec-2026; confirms the Troon strategic growth investment and says financial terms were not disclosed."
+        "verified_at": "2026-12-28",
+        "verification_note": "Business Wire syndication copy; official Clearlake issuer page is the primary source."
       },
       {
         "url": "https://www.streetinsider.com/Business%2BWire/Clearlake%2BCapital%2Bto%2BMake%2BStrategic%2BGrowth%2BInvestment%2Bin%2BTroon%2C%2Bthe%2BGlobal%2BLeader%2Bin%2BGolf%2Band%2BClub%2BHospitality/27454938.html",
@@ -340,6 +349,15 @@
         "published_at": "2026-12-26",
         "verified_at": "2026-12-26",
         "verification_note": "Official GEPS manager selection results page; includes 2026 mandate selection information."
+      },
+      {
+        "url": "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc",
+        "source_field": "GEPS official entrusted-manager selection results",
+        "source_role": "official_source",
+        "source_type": "institutional_investment_disclosure",
+        "published_at": "2026-07-01",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official GEPS management-disclosure route; page reports 2026 entrusted-manager selection results. Different path from the business-information route that timed out."
       }
     ]
   },
@@ -366,6 +384,14 @@
         "published_at": "2026-11-11",
         "verified_at": "2026-12-26",
         "verification_note": "Invest Chosun 11-Nov-2026 reports KEXIM selected Now IB Capital and Smilegate Investment for the defence/supply-chain LP Growth Fund track; total KEXIM/partners commitments KRW 82.5bn, target fund size KRW 112.5bn. Article is paywalled; headline and summary are searchable."
+      },
+      {
+        "url": "https://www.koreaexim.go.kr/HPHKBI039M01",
+        "source_field": "KEXIM official notice-board listing",
+        "source_role": "official_source",
+        "source_type": "official_notice_index",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official KEXIM notice-board listing; search-indexed item for the 11-Nov-2026 LP Growth Fund Track 1 manager-selection result. Item-specific detail/attachment not yet extracted."
       }
     ]
   },
@@ -383,6 +409,14 @@
         "published_at": "2026-10-23",
         "verified_at": "2026-12-26",
         "verification_note": "Official Korea Post Asset Management System result dated 23-Oct-2026; lists three general-league and three rookie-league preferred bidders."
+      },
+      {
+        "url": "https://www.koreapost.go.kr/kpost/subIndex/322.do",
+        "source_field": "Korea Post official deposit-fund detailed management status",
+        "source_role": "official_source",
+        "source_type": "institutional_investment_disclosure",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Korea Post page reports deposit-fund portfolio and performance through 2026 Q2; period must remain labelled Q2, not Q3."
       }
     ]
   },
@@ -414,6 +448,14 @@
         "source_type": "reputable_financial_news_article",
         "verified_at": "2026-12-26",
         "verification_note": "IB Tomato article published 10-Dec-2026; reports the association's 2026 domestic-equity allocation target of KRW 314.7bn, compared with KRW 241.5bn at 2025 year-end. This is a secondary report on an allocation target, not realized H2 performance."
+      },
+      {
+        "url": "https://www.pmaa.or.kr/www/1461131080634/content.do",
+        "source_field": "Police Mutual Aid Association official fund status",
+        "source_role": "official_source",
+        "source_type": "institutional_investment_disclosure",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official fund-status page; reports 2025 year-end assets and investment-asset breakdown. Historical period, not 2026 realized performance."
       }
     ]
   },
@@ -440,6 +482,14 @@
         "published_at": "2026-11-19",
         "verified_at": "2026-12-26",
         "verification_note": "Yonhap Infomax report quoting KTCU: 9-month 2026 fund return 8.9%, AUM KRW 91.1395tn, as of 30-Sep-2026."
+      },
+      {
+        "url": "https://www.ktcu.or.kr/IN/IPW-IND-100101",
+        "source_field": "KTCU official management disclosure overview",
+        "source_role": "official_source",
+        "source_type": "institutional_disclosure_overview",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official KTCU management disclosure overview links financial statements, investment execution, investment and equity holdings, and asset-management disclosures; not a specific Q3 report."
       }
     ]
   },
@@ -853,6 +903,21 @@
         "source_type": "official_industry_disclosure_portal",
         "verified_at": "2026-12-26",
         "verification_note": "Official Life Insurance Association portal; used as alternative route for company-specific Hana Life management disclosures."
+      }
+    ]
+  },
+  "Genstar Capital": {
+    "identity_terms": [
+      "Genstar Capital"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gencap.com/contact-new/",
+        "source_field": "Genstar official contact page alternate",
+        "source_role": "contact_ir",
+        "source_type": "official_contact_page",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Genstar Capital contact page, independently indexed; contact/IR information only, not financial data."
       }
     ]
   }

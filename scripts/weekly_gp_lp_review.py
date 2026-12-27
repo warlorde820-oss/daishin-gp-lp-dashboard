@@ -34,11 +34,11 @@ CHECKSUM_FILE = ROOT / "data" / "gp_lp_source_checksums.json"
 QUEUE_FILE = ROOT / "data" / "gp_lp_review_queue.json"
 FALLBACK_REGISTRY_FILE = ROOT / "data" / "gp_lp_official_fallbacks.json"
 
-MAX_BYTES = 8 * 1024 * 1024
+MAX_BYTES = 16 * 1024 * 1024
 MAX_PDF_PAGES = 80
 MAX_LINKED_PDFS = 3
-REQUEST_TIMEOUT = 10
-MAX_TOTAL_REQUEST_SECONDS = 15
+REQUEST_TIMEOUT = 8
+MAX_TOTAL_REQUEST_SECONDS = 10
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
@@ -322,6 +322,11 @@ def clear_stale_error_metadata(record):
 
 
 def source_role(field, url=None, institution=None, registry=None):
+    # Syndication and news-media hosts remain secondary even if a registry
+    # entry or dashboard field labels the link as an issuer release.
+    if url and is_secondary_news_url(url):
+        return "secondary_news", "low"
+
     # The dashboard field label is not proof of the URL publisher. A URL
     # explicitly registered as secondary news must retain that provenance
     # even when it appears in a "Latest ... Report URL" or "Source" field.
@@ -363,6 +368,15 @@ IDENTITY_STOPWORDS = {
     "fire", "marine", "bank", "mutual", "fund", "funds",
     "korea", "of", "a", "an"
 }
+SECONDARY_NEWS_HOSTS = (
+    "prnewswire.com", "businesswire.com", "globenewswire.com",
+    "accesswire.com", "newswire.ca", "publicnow.com",
+    "streetinsider.com", "financialreports.eu", "reuters.com",
+    "investchosun.com", "metroseoul.co.kr", "fntimes.com",
+    "news1.kr", "yna.co.kr", "einfomax.co.kr", "hankyung.com",
+    "ibtomato.com", "newstomato.com", "thebell.co.kr",
+    "abfjournal.com", "popcornnews.net", "edaily.co.kr",
+)
 SHARED_DISCLOSURE_HOSTS = (
     "sec.gov",
     "alio.go.kr",
@@ -371,6 +385,14 @@ SHARED_DISCLOSURE_HOSTS = (
     "insure.or.kr",
     "knia.or.kr",
 )
+
+
+def is_secondary_news_url(url):
+    host = (urlparse(url).hostname or "").lower().rstrip(".") if url else ""
+    return any(
+        host == domain or host.endswith("." + domain)
+        for domain in SECONDARY_NEWS_HOSTS
+    )
 
 
 def is_shared_disclosure_host(host):
@@ -403,7 +425,7 @@ def select_fallback_alternatives(source):
         # Secondary news is discovery/corroboration context only. It must
         # never be fetched as an automatic fallback for any monitored field,
         # including a homepage/contact URL with a lower source rank.
-        if alternative_role == "secondary_news":
+        if alternative_role == "secondary_news" or is_secondary_news_url(url):
             continue
         # A primary report may fall back only to a registered official
         # source. Generic contact pages and homepages remain ineligible.
@@ -492,7 +514,11 @@ def apply_registered_fallbacks(sources, registry=None):
             if not valid_http_url(url) or url == source.get("url") or url in seen:
                 continue
             alternative.setdefault("source_field", "Registered official alternative")
-            alternative.setdefault("source_role", "official_source")
+            if is_secondary_news_url(url):
+                alternative["source_role"] = "secondary_news"
+                alternative.setdefault("source_type", "secondary_news_syndication")
+            else:
+                alternative.setdefault("source_role", "official_source")
             alternatives.append(alternative)
             seen.add(url)
 
@@ -717,7 +743,8 @@ def get_retry_after_seconds(http_error):
 def is_retryable_network_error(exc):
     # A total-deadline timeout is already the bounded retry decision. Do not
     # start another worker against an endpoint that exceeded its hard limit.
-    if isinstance(exc, TimeoutError) and "total deadline" in str(exc).lower():
+    reason = getattr(exc, "reason", None)
+    if isinstance(exc, TimeoutError) or isinstance(reason, TimeoutError):
         return False
 
     # Certificate validation and hostname errors are deterministic for an

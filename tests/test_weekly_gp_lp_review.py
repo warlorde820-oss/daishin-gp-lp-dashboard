@@ -1,5 +1,8 @@
 """Unit tests for source-monitor error classification and PDF discovery."""
 
+import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from email.message import Message
@@ -14,6 +17,9 @@ from scripts.weekly_gp_lp_review import (
     discover_pdf_links,
     fallback_identity_matches,
     fetch_response,
+    apply_registered_fallbacks,
+    select_fallback_alternatives,
+    source_role,
     load_dashboard_data,
     get_retry_after_seconds,
     select_fallback_alternatives,
@@ -304,6 +310,55 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "Investor relations contact"},
         ))
 
+    def test_news_media_hosts_are_secondary_even_if_registry_says_official(self):
+        news_url = "https://www.prnewswire.com/news-releases/example-issuer-release-302000001.html"
+        official_url = "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/"
+        registry = {
+            "GTCR": {
+                "sources": [{
+                    "url": news_url,
+                    "source_role": "official_source",
+                    "source_type": "issuer_distributed_press_release",
+                }]
+            }
+        }
+        sources = collect_sources(
+            {"gps": [{
+                "GP Name": "GTCR",
+                "Latest GP Report URL": news_url,
+                "Source": official_url,
+            }], "lps": []},
+            registry=registry,
+        )
+        self.assertEqual([item["url"] for item in sources], [official_url])
+        self.assertEqual(
+            source_role("Latest GP Report URL", news_url, "GTCR", registry),
+            ("secondary_news", "low"),
+        )
+        attached = apply_registered_fallbacks(
+            [{
+                "institution": "GTCR",
+                "url": official_url,
+                "source_role": "primary_report",
+                "alternative_sources": [],
+            }],
+            registry=registry,
+        )
+        self.assertEqual(
+            attached[0]["alternative_sources"][0]["source_role"],
+            "secondary_news",
+        )
+        self.assertEqual(select_fallback_alternatives(attached[0]), [])
+
+    def test_socket_timeout_is_not_retried_before_using_official_alternative(self):
+        with patch(
+            "scripts.weekly_gp_lp_review.urlopen",
+            side_effect=TimeoutError("The read operation timed out"),
+        ) as mocked, patch("scripts.weekly_gp_lp_review.MAX_RETRIES", 2):
+            with self.assertRaises(TimeoutError):
+                fetch_response("https://slow.example.com/report")
+        self.assertEqual(mocked.call_count, 1)
+
     def test_shared_disclosure_host_requires_exact_institution_identity(self):
         source = {"institution": "Ares Management"}
         alternative = {
@@ -450,6 +505,30 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
         self.assertIn("https://example.com/reports/annual-report.pdf", links)
 
+    def test_dashboard_separates_gp_news_syndication_from_official_release(self):
+        data = load_dashboard_data()
+        expected = {
+            "Warburg Pincus": (
+                "https://www.prnewswire.com/news-releases/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i-302969638.html",
+                "https://warburgpincus.com/2026/12/17/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i/",
+            ),
+            "Clearlake Capital": (
+                "https://www.businesswire.com/news/home/20261209694327/en/Clearlake-Capital-to-Make-Strategic-Growth-Investment-in-Troon-the-Global-Leader-in-Golf-and-Club-Hospitality",
+                "https://clearlake.com/news/clearlake-capital-to-make-strategic-growth-investment-in-troon-the-global-leader-in-golf-and-club-hospitality/",
+            ),
+            "GTCR": (
+                "https://www.prnewswire.com/news-releases/gtcr-announces-15-7-billion-fund-xv-302952170.html",
+                "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/",
+            ),
+        }
+        rows = {row.get("GP Name"): row for row in data.get("gps", [])}
+        for institution, (news_url, official_url) in expected.items():
+            row = rows[institution]
+            self.assertEqual(row.get("Secondary News / Corroboration URL"), news_url)
+            self.assertEqual(row.get("Latest GP Report URL"), official_url)
+            self.assertEqual(row.get("Source"), official_url)
+            self.assertNotEqual(row.get("Latest GP Report URL"), news_url)
+
     def test_dashboard_separates_secondary_news_from_official_sources(self):
         data = load_dashboard_data()
         expected = {
@@ -509,6 +588,34 @@ class SourceMonitorTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("Secondary News / Corroboration URL", html)
+
+    def test_dashboard_static_validation_script(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "validate_dashboard.py")],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_inventory_reconciliation_reports_full_diff_without_truncation(self):
+        from scripts.reconcile_gp_lp_inventory import build_report
+        report = build_report()
+        current = collect_sources(load_dashboard_data())
+        self.assertEqual(report["baseline_count"], 152)
+        self.assertEqual(report["current_count"], len(current))
+        self.assertEqual(report["unchanged_url_count"] + report["baseline_only_count"], 152)
+        self.assertEqual(report["unchanged_url_count"] + report["current_only_count"], len(current))
+        self.assertIn(report["status"], {"aligned", "scope_review_required"})
+        self.assertIn("No source is deleted", report["policy"])
+
+    def test_historical_source_inventory_baseline_is_exactly_152(self):
+        baseline = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" /
+             "gp_lp_source_inventory_baseline.json").read_text(encoding="utf-8")
+        )
+        urls = [item["url"] for item in baseline["sources"]]
+        self.assertEqual(baseline["source_count"], 152)
+        self.assertEqual(len(urls), 152)
+        self.assertEqual(len(set(urls)), 152)
 
     def test_workflow_uses_latest_monitoring_state_and_guards_concurrent_updates(self):
         workflow = (
