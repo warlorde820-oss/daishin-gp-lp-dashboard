@@ -1172,7 +1172,7 @@ def main():
     candidates = 0
     retry_success = 0
     fallback_attempts = 0
-    fallback_successes = 0
+    fallback_reachable = 0
     fallback_failures = 0
 
     http_errors = 0
@@ -1439,7 +1439,7 @@ def main():
                             print("  FALLBACK CONTENT CHANGE: review candidate added")
 
                     fallback_ok = True
-                    fallback_successes += 1
+                    fallback_reachable += 1
                     fallback_success_url = alt_url
                     if alt_url not in monitored_source_urls:
                         success += 1
@@ -1470,7 +1470,7 @@ def main():
             if isinstance(current_error, dict):
                 current_error["fallback_attempted"] = bool(alternatives)
                 current_error["fallback_status"] = (
-                    "success" if fallback_ok
+                    "reachable_pending_manual_verification" if fallback_ok
                     else "all_alternatives_failed" if alternatives
                     else "no_alternatives_registered"
                 )
@@ -1535,8 +1535,9 @@ def main():
     print(f"Successful checks: {success}")
     print(f"Successful after retry: {retry_success}")
     print(f"Fallback attempts: {fallback_attempts}")
-    print(f"Fallback successes: {fallback_successes}")
+    print(f"Fallback reachable (identity match; data not verified): {fallback_reachable}")
     print(f"Fallback unresolved: {fallback_failures}")
+    print("Fallback metrics applied to dashboard: 0 (monitor does not edit master DATA)")
     print(f"Unchanged sources: {unchanged}")
     print(f"New baselines: {baselines}")
     print(f"Errors: {errors}")
