@@ -5,6 +5,8 @@
 
 import gzip
 import io
+import queue
+import threading
 import hashlib
 import json
 import re
@@ -36,6 +38,7 @@ MAX_BYTES = 8 * 1024 * 1024
 MAX_PDF_PAGES = 80
 MAX_LINKED_PDFS = 3
 REQUEST_TIMEOUT = 10
+MAX_TOTAL_REQUEST_SECONDS = 15
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
@@ -360,6 +363,23 @@ IDENTITY_STOPWORDS = {
     "fire", "marine", "bank", "mutual", "fund", "funds",
     "korea", "of", "a", "an"
 }
+SHARED_DISCLOSURE_HOSTS = (
+    "sec.gov",
+    "alio.go.kr",
+    "dart.fss.or.kr",
+    "fss.or.kr",
+    "insure.or.kr",
+    "knia.or.kr",
+)
+
+
+def is_shared_disclosure_host(host):
+    host = (host or "").lower().rstrip(".")
+    return any(
+        host == domain or host.endswith("." + domain)
+        for domain in SHARED_DISCLOSURE_HOSTS
+    )
+
 
 
 def select_fallback_alternatives(source):
@@ -409,7 +429,13 @@ def fallback_identity_matches(source, primary_url, alternative, result):
     alternative_url = alternative.get("url", "")
     primary_host = (urlparse(primary_url).hostname or "").lower()
     alternative_host = (urlparse(alternative_url).hostname or "").lower()
-    if primary_host and primary_host == alternative_host:
+    # Shared regulatory/industry portals host records for many unrelated
+    # institutions. Same-host alone is not proof of legal-entity identity.
+    if (
+        primary_host
+        and primary_host == alternative_host
+        and not is_shared_disclosure_host(primary_host)
+    ):
         return True
 
     sample = str(result.get("_content_sample", "")).casefold()
@@ -689,6 +715,11 @@ def get_retry_after_seconds(http_error):
 
 
 def is_retryable_network_error(exc):
+    # A total-deadline timeout is already the bounded retry decision. Do not
+    # start another worker against an endpoint that exceeded its hard limit.
+    if isinstance(exc, TimeoutError) and "total deadline" in str(exc).lower():
+        return False
+
     # Certificate validation and hostname errors are deterministic for an
     # endpoint. Retrying cannot repair the remote certificate or configured
     # hostname, and only delays the full source scan.
@@ -720,6 +751,37 @@ def retry_delay(attempt):
     )
 
 
+def run_with_total_timeout(callback, timeout_seconds):
+    """Bound DNS, connect, response-read and decompression time per request.
+
+    urllib's socket timeout does not impose a wall-clock deadline on DNS
+    resolution or a server that continually trickles bytes. A daemon worker
+    lets the scanner abandon such a request and continue to a registered
+    official alternative without blocking the whole scan.
+    """
+    result_queue = queue.Queue(maxsize=1)
+
+    def invoke():
+        try:
+            result_queue.put((True, callback()))
+        except BaseException as exc:
+            result_queue.put((False, exc))
+
+    worker = threading.Thread(target=invoke, daemon=True)
+    worker.start()
+    worker.join(timeout_seconds)
+
+    if worker.is_alive():
+        raise TimeoutError(
+            f"Source request exceeded {timeout_seconds:.1f}s total deadline"
+        )
+
+    succeeded, value = result_queue.get_nowait()
+    if succeeded:
+        return value
+    raise value
+
+
 def fetch_response(url):
     last_error = None
 
@@ -739,7 +801,7 @@ def fetch_response(url):
             method="GET"
         )
 
-        try:
+        def request_once():
             with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
                 status = response.status
                 content_type = response.headers.get("Content-Type", "")
@@ -768,6 +830,11 @@ def fetch_response(url):
                 "headers": headers,
                 "attempts": attempt + 1
             }
+
+        try:
+            return run_with_total_timeout(
+                request_once, MAX_TOTAL_REQUEST_SECONDS
+            )
 
         except HTTPError as exc:
             last_error = exc
@@ -813,7 +880,8 @@ def fetch_response(url):
             last_error = exc
 
             # Network failures/timeouts are expensive across 151+ URLs.
-            # Retry once only, then move to the registered alternative.
+            # Retry transient failures once, but a hard deadline moves directly
+            # to the registered alternative instead of spawning another worker.
             if (
                 not is_retryable_network_error(exc)
                 or attempt >= 1

@@ -14,6 +14,7 @@ from scripts.weekly_gp_lp_review import (
     discover_pdf_links,
     fallback_identity_matches,
     fetch_response,
+    load_dashboard_data,
     get_retry_after_seconds,
     select_fallback_alternatives,
     redirect_error_details,
@@ -110,6 +111,22 @@ class SourceMonitorTests(unittest.TestCase):
         result = apply_registered_fallbacks(sources, registry)
 
         self.assertEqual(len(result[0]["alternative_sources"]), 1)
+
+    def test_total_request_deadline_bounds_stalled_request(self):
+        import time
+
+        def stalled_open(*args, **kwargs):
+            time.sleep(0.2)
+            return None
+
+        with patch("scripts.weekly_gp_lp_review.urlopen", side_effect=stalled_open), \
+             patch("scripts.weekly_gp_lp_review.MAX_TOTAL_REQUEST_SECONDS", 0.02), \
+             patch("scripts.weekly_gp_lp_review.MAX_RETRIES", 0), \
+             patch("scripts.weekly_gp_lp_review.time.sleep"):
+            started = time.monotonic()
+            with self.assertRaises(TimeoutError):
+                fetch_response("https://slow.example.com/report")
+            self.assertLess(time.monotonic() - started, 0.15)
 
     def test_retry_after_seconds_are_not_shortened(self):
         headers = Message()
@@ -287,6 +304,24 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "Investor relations contact"},
         ))
 
+    def test_shared_disclosure_host_requires_exact_institution_identity(self):
+        source = {"institution": "Ares Management"}
+        alternative = {
+            "url": "https://www.sec.gov/Archives/edgar/data/1176948/report.htm"
+        }
+        self.assertFalse(fallback_identity_matches(
+            source,
+            "https://www.sec.gov/Archives/edgar/data/1176948/primary.htm",
+            alternative,
+            {"_content_sample": "Quarterly financial results and disclosures"},
+        ))
+        self.assertTrue(fallback_identity_matches(
+            source,
+            "https://www.sec.gov/Archives/edgar/data/1176948/primary.htm",
+            alternative,
+            {"_content_sample": "Ares Management Corporation quarterly results"},
+        ))
+
     def test_cross_host_fallback_accepts_local_language_identity_alias(self):
         source = {
             "institution": "Korea Hydro & Nuclear Power",
@@ -415,6 +450,66 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
         self.assertIn("https://example.com/reports/annual-report.pdf", links)
 
+    def test_dashboard_separates_secondary_news_from_official_sources(self):
+        data = load_dashboard_data()
+        expected = {
+            "The-K Teachers' Credit Union (KTCU)": (
+                "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+                "https://www.ktcu.or.kr/IN/IPW-IND-100301", "",
+            ),
+            "Military Mutual Aid Association (MMAA)": (
+                "https://www.hankyung.com/article/202608275822r",
+                "https://www.mmaa.or.kr", "",
+            ),
+            "Korea Police Mutual Aid Association": (
+                "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
+                "https://www.pmaa.or.kr/www/1461131407276/content.do", "",
+            ),
+            "Firefighters Mutual Aid Association": (
+                "https://www.newstomato.com/ReadNews.aspx?no=1324511",
+                "https://www.focu.or.kr/about/asset/committee.do", "",
+            ),
+            "Kyobo Life Insurance": (
+                "https://www.yna.co.kr/view/AKR20261116164900002",
+                "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+                "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+            ),
+            "NH NongHyup Life Insurance": (
+                "https://www.news1.kr/finance/insurance-card/6335066",
+                "https://pub.insure.or.kr/mngtDis/mngtDis/list.do", "",
+            ),
+            "Export-Import Bank of Korea": (
+                "https://www.investchosun.com/m/article.html?contid=2026111180077",
+                "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1",
+                "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1",
+            ),
+            "NH NongHyup Property & Casualty Insurance": (
+                "https://www.fntimes.com/html/view.php?ud=2026121115460111769efc5ce4ae_18",
+                "http://kpub.knia.or.kr", "",
+            ),
+            "AIG Korea": (
+                "https://www.metroseoul.co.kr/article/20260906500005",
+                "https://www.aig.co.kr/wo/dpwom014.html",
+                "https://www.aig.co.kr/wo/dpwom014.html",
+            ),
+        }
+        rows = {
+            row.get("LP Name (EN)") or row.get("LP Name"): row
+            for row in data.get("lps", [])
+        }
+        for institution, (news_url, official_source, report_url) in expected.items():
+            row = rows[institution]
+            self.assertEqual(row.get("Secondary News / Corroboration URL"), news_url)
+            self.assertEqual(row.get("Source"), official_source)
+            self.assertEqual(row.get("Latest LP Report URL", ""), report_url)
+            self.assertNotEqual(row.get("Source"), news_url)
+            self.assertNotEqual(row.get("Latest LP Report URL"), news_url)
+
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Secondary News / Corroboration URL", html)
+
     def test_workflow_uses_latest_monitoring_state_and_guards_concurrent_updates(self):
         workflow = (
             Path(__file__).resolve().parents[1]
@@ -426,6 +521,7 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertIn('echo "SCAN_BASE_SHA=${remote_sha}"', workflow)
         self.assertIn('if [ "${remote_sha}" != "${SCAN_BASE_SHA}" ]; then', workflow)
         self.assertIn("Branch advanced during this scan; skipping stale monitoring-state commit.", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: weekly-gp-lp-source-review
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   review-sources:
