@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:50:25.967883+00:00",
+  "updated_at": "2026-12-27T16:05:41.708829+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -9518,15 +9518,15 @@
       "candidate_id": "447ce011c2fc07ee92de",
       "status": "pending_review",
       "detected_at": "2026-12-27T15:50:25.967883+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-27T16:05:41.708829+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "source_field": "Homepage",
       "source_role": "homepage",
       "review_priority": "low",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Latest GP Report URL",
@@ -9664,6 +9664,322 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "d9b38eb1790beb0b29c76bd8637cf4922079f496dd75d9073b8c91ab44d453fb",
       "current_sha256": "9870ba4a8e117b53a0c06120d09766868ae7283ee593b3bd3cedae8f8aa174cf",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "fa86c826a8c272acdab3",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.adventinternational.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.adventinternational.com/contact/",
+      "final_url": "https://www.adventinternational.com/contact-us/",
+      "previous_sha256": "a73e81a6530b97acf8569e0404fe54a2c2f706860f642f7757fb3ea11a7a0034",
+      "current_sha256": "df6ec0a5f934b45ad2bd71f0207346625ae0a36bace7b20d01434d09792164d3",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "9e775f5959b339fef189",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.adventinternational.com/contact/",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.adventinternational.com",
+      "final_url": "https://www.adventinternational.com",
+      "previous_sha256": "818ce80eebb3e109254b2d312701b2f0df71c16f3be9fa92734668ca398e74c3",
+      "current_sha256": "7c1416424aeb71699cab5af3c65e0f92fac320ace9fb1535c24a617a56ef3b73",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "34336ba73a15061ad119",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "f330c5d346a00da46246dc44eb00c1405a441ff843b58260559468e9d15326a0",
+      "current_sha256": "feb1b7f9d37293dc2eead0db9f33aa468c660f0514503459e36b925f949c3532",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "a5f7f12ac27e93dfe97d",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.pep.com.au",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.pep.com.au/contact",
+      "final_url": "https://www.pep.com.au/contact/",
+      "previous_sha256": "53b158da9c4953920f08e5ba02c0d1e242a8a3af3b054361e6834cdd64d901fe",
+      "current_sha256": "e401fbecdec82b7dfdde995129a654b781879a7cdad296b9a6e2d46252206c1f",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "f2bdee687f1722ac06a8",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.pep.com.au/contact",
+          "source_role": "primary_report"
+        }
+      ],
+      "source_url": "https://www.pep.com.au",
+      "final_url": "https://www.pep.com.au",
+      "previous_sha256": "45461e2658e901ee9ce004404e8cee3958eb9124e35e3ce28a45b8f3ce77b19c",
+      "current_sha256": "03da39eb276b474569825c385969bbf59f1e7ef99bb796d32a2c664a51f57edb",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "dcfbc911ae1ac521d83e",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "aa3a6f082064d5cb6bc330ad63ab1e40ab17abb578e7c900502f4e8c0892cd70",
+      "current_sha256": "eef3834c8a76aace4f555282e47658ade5db45666eab7decead87341c99cacbb",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "36192e893bad527dbc5d",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "primary_report"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "ba52686432f3c086f480931ddee7b75588de5edc62826e8fd5be02ff82cecfd3",
+      "current_sha256": "df91a17a51155a8afcf13b607a6c57d0fa6089290db933a56dedd0464db27ef0",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "cc29ea50d6f5de97a5da",
+      "status": "pending_review",
+      "detected_at": "2026-12-27T16:05:41.708829+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "9870ba4a8e117b53a0c06120d09766868ae7283ee593b3bd3cedae8f8aa174cf",
+      "current_sha256": "246cc95c78eceaef80f600b12c291ed48fc1a06003de18ef6a29f38d63674d5d",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
