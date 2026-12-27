@@ -39,6 +39,7 @@ MAX_PDF_PAGES = 80
 MAX_LINKED_PDFS = 3
 REQUEST_TIMEOUT = 8
 MAX_TOTAL_REQUEST_SECONDS = 10
+MAX_TOTAL_SOURCE_SECONDS = 20
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
@@ -778,7 +779,16 @@ def retry_delay(attempt):
     )
 
 
-def run_with_total_timeout(callback, timeout_seconds):
+class ExtractionTimeoutError(RuntimeError):
+    """Raised when HTML/PDF parsing exceeds its per-source wall-clock budget."""
+
+
+def run_with_total_timeout(
+    callback,
+    timeout_seconds,
+    timeout_exception=TimeoutError,
+    timeout_label="Source request",
+):
     """Bound DNS, connect, response-read and decompression time per request.
 
     urllib's socket timeout does not impose a wall-clock deadline on DNS
@@ -799,8 +809,8 @@ def run_with_total_timeout(callback, timeout_seconds):
     worker.join(timeout_seconds)
 
     if worker.is_alive():
-        raise TimeoutError(
-            f"Source request exceeded {timeout_seconds:.1f}s total deadline"
+        raise timeout_exception(
+            f"{timeout_label} exceeded {timeout_seconds:.1f}s total deadline"
         )
 
     succeeded, value = result_queue.get_nowait()
@@ -1113,6 +1123,9 @@ def validate_queue(value):
 
 
 def classify_error(exc):
+    if isinstance(exc, ExtractionTimeoutError):
+        return "extraction_timeout"
+
     if isinstance(exc, HTTPError):
         code = exc.code
 
@@ -1307,7 +1320,12 @@ def main():
             elif cached_source:
                 raise cached_source["error"]
             else:
-                result = fetch_fingerprint(url)
+                result = run_with_total_timeout(
+                    lambda: fetch_fingerprint(url),
+                    MAX_TOTAL_SOURCE_SECONDS,
+                    timeout_exception=ExtractionTimeoutError,
+                    timeout_label="Source fingerprint",
+                )
                 source_results[url] = {"ok": True, "result": result}
             success += 1
 
@@ -1461,7 +1479,12 @@ def main():
                             raise cached_alternative["error"]
                         alt_result = cached_alternative["result"]
                     else:
-                        alt_result = fetch_fingerprint(alt_url)
+                        alt_result = run_with_total_timeout(
+                            lambda: fetch_fingerprint(alt_url),
+                            MAX_TOTAL_SOURCE_SECONDS,
+                            timeout_exception=ExtractionTimeoutError,
+                            timeout_label="Alternative source fingerprint",
+                        )
                         source_results[alt_url] = {
                             "ok": True, "result": alt_result
                         }

@@ -17,6 +17,9 @@ from scripts.weekly_gp_lp_review import (
     discover_pdf_links,
     fallback_identity_matches,
     fetch_response,
+    ExtractionTimeoutError,
+    run_with_total_timeout,
+    classify_error,
     apply_registered_fallbacks,
     select_fallback_alternatives,
     source_role,
@@ -349,6 +352,21 @@ class SourceMonitorTests(unittest.TestCase):
             "secondary_news",
         )
         self.assertEqual(select_fallback_alternatives(attached[0]), [])
+
+    def test_source_fingerprint_deadline_bounds_slow_pdf_or_html_extraction(self):
+        import threading
+        import time
+
+        started = time.monotonic()
+        with self.assertRaises(ExtractionTimeoutError) as caught:
+            run_with_total_timeout(
+                lambda: threading.Event().wait(0.2),
+                0.02,
+                timeout_exception=ExtractionTimeoutError,
+                timeout_label="Source fingerprint",
+            )
+        self.assertEqual(classify_error(caught.exception), "extraction_timeout")
+        self.assertLess(time.monotonic() - started, 0.15)
 
     def test_socket_timeout_is_not_retried_before_using_official_alternative(self):
         with patch(
