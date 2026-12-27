@@ -113,16 +113,16 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(len(result[0]["alternative_sources"]), 1)
 
     def test_total_request_deadline_bounds_stalled_request(self):
+        import threading
         import time
 
         def stalled_open(*args, **kwargs):
-            time.sleep(0.2)
+            threading.Event().wait(0.2)
             return None
 
         with patch("scripts.weekly_gp_lp_review.urlopen", side_effect=stalled_open), \
              patch("scripts.weekly_gp_lp_review.MAX_TOTAL_REQUEST_SECONDS", 0.02), \
-             patch("scripts.weekly_gp_lp_review.MAX_RETRIES", 0), \
-             patch("scripts.weekly_gp_lp_review.time.sleep"):
+             patch("scripts.weekly_gp_lp_review.MAX_RETRIES", 0):
             started = time.monotonic()
             with self.assertRaises(TimeoutError):
                 fetch_response("https://slow.example.com/report")
