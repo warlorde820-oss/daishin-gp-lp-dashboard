@@ -318,7 +318,21 @@ def clear_stale_error_metadata(record):
     return record
 
 
-def source_role(field):
+def source_role(field, url=None, institution=None, registry=None):
+    # The dashboard field label is not proof of the URL publisher. A URL
+    # explicitly registered as secondary news must retain that provenance
+    # even when it appears in a "Latest ... Report URL" or "Source" field.
+    if url and institution and isinstance(registry, dict):
+        entry = registry.get(institution, {})
+        if isinstance(entry, dict):
+            for item in entry.get("sources", []):
+                if (
+                    isinstance(item, dict)
+                    and item.get("url") == url
+                    and item.get("source_role") == "secondary_news"
+                ):
+                    return "secondary_news", "low"
+
     if field in ("Latest GP Report URL", "Latest LP Report URL"):
         return "primary_report", "high"
     if field == "Source":
@@ -459,7 +473,9 @@ def apply_registered_fallbacks(sources, registry=None):
     return sources
 
 
-def collect_sources(data):
+def collect_sources(data, registry=None):
+    if registry is None:
+        registry = read_json(FALLBACK_REGISTRY_FILE, {})
     sources = []
     seen = set()
     groups = [
@@ -491,7 +507,9 @@ def collect_sources(data):
                 if valid_http_url(url):
                     url = url.strip()
                     if not any(x["url"] == url for x in available):
-                        role, priority = source_role(field)
+                        role, priority = source_role(
+                            field, url=url, institution=name, registry=registry
+                        )
                         available.append({"field": field, "url": url,
                                           "source_role": role,
                                           "review_priority": priority})
