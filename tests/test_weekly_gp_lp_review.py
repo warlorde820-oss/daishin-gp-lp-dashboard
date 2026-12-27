@@ -313,6 +313,44 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "Investor relations contact"},
         ))
 
+    def test_tpg_and_carlyle_use_official_same_period_ir_alternatives(self):
+        registry = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" /
+             "gp_lp_official_fallbacks.json").read_text(encoding="utf-8")
+        )
+        expected = {
+            "TPG": (
+                "https://shareholders.tpg.com/events/event-details/tpg-third-quarter-2026-earnings",
+                "2026-10-29",
+            ),
+            "The Carlyle Group": (
+                "https://ir.carlyle.com/node/22001/pdf",
+                "2026-11-05",
+            ),
+        }
+        primary_urls = {
+            "TPG": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+            "The Carlyle Group": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+        }
+        for institution, (url, published_at) in expected.items():
+            entry = registry[institution]
+            alternative = next(item for item in entry["sources"] if item["url"] == url)
+            self.assertEqual(alternative["source_role"], "official_source")
+            self.assertEqual(alternative["published_at"], published_at)
+            attached = apply_registered_fallbacks(
+                [{
+                    "institution": institution,
+                    "url": primary_urls[institution],
+                    "source_role": "primary_report",
+                    "alternative_sources": [],
+                }],
+                registry=registry,
+            )
+            selected_urls = {
+                item["url"] for item in select_fallback_alternatives(attached[0])
+            }
+            self.assertIn(url, selected_urls)
+
     def test_news_media_hosts_are_secondary_even_if_registry_says_official(self):
         news_url = "https://www.prnewswire.com/news-releases/example-issuer-release-302000001.html"
         official_url = "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/"

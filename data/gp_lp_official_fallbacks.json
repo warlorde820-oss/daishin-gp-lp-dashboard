@@ -38,6 +38,15 @@
         "published_at": "2026-10-29",
         "verified_at": "2026-12-26",
         "verification_note": "TPG Investor Relations release dated 29-Oct-2026; issuer page reports Q3 2026 results."
+      },
+      {
+        "url": "https://shareholders.tpg.com/events/event-details/tpg-third-quarter-2026-earnings",
+        "source_field": "TPG official Q3 2026 IR event and supporting materials",
+        "source_role": "official_source",
+        "source_type": "issuer_investor_relations_event",
+        "published_at": "2026-10-29",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official TPG Inc. investor-relations event page dated 29-Oct-2026; links the Q3 2026 earnings release, financial supplement, and transcript. Same issuer and reporting period as the SEC filing."
       }
     ]
   },
@@ -98,6 +107,23 @@
         "published_at": "2026-11-05",
         "verified_at": "2026-12-26",
         "verification_note": "Reuters 05-Nov-2026 reports Q3 distributable earnings, AUM USD 479bn and uninvested capital USD 94bn; secondary cross-check to SEC filing."
+      },
+      {
+        "url": "https://ir.carlyle.com/node/22001/pdf",
+        "source_field": "Carlyle official Q3 2026 results PDF",
+        "source_role": "official_source",
+        "source_type": "issuer_quarterly_results_pdf",
+        "published_at": "2026-11-05",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Carlyle investor-relations PDF for Q3 2026 results, dated 05-Nov-2026; reports the same issuer and period as the SEC 8-K exhibit."
+      },
+      {
+        "url": "https://ir.carlyle.com/financial-information/quarterly-results",
+        "source_field": "Carlyle official quarterly-results library",
+        "source_role": "official_source",
+        "source_type": "issuer_earnings_library",
+        "verified_at": "2026-12-28",
+        "verification_note": "Official Carlyle earnings releases library lists Q3 2026 results, financial data supplement PDF/XLS, and transcript; navigation/index source, not a substitute for the Q3 report itself."
       }
     ]
   },
