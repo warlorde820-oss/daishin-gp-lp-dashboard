@@ -674,7 +674,9 @@
         "verified_at": "2026-12-28",
         "verification_note": "Official Police Mutual Aid Association fund-status disclosure reports FY2025 year-end total assets KRW 7.6243tn, investment assets KRW 6.8242tn, and alternative assets KRW 3.4771tn (45.6% of total assets). The source does not disclose a publication date.",
         "published_at": "not_disclosed",
-        "publication_date_status": "not_disclosed_by_source"
+        "publication_date_status": "not_disclosed_by_source",
+        "access_mode": "manual_browser_verified",
+        "manual_verification_note": "Official association fund-status page was reviewed in a browser. The page reports FY2025 year-end total assets KRW 7.6243tn, investment assets KRW 6.8242tn, and alternative assets KRW 3.4771tn (45.6% of total assets); the page does not disclose a publication date. Automated fetch is intermittently timing out, so the monitor must preserve this manual verification rather than retry it as an unverified source."
       }
     ],
     "verified_facts": {
