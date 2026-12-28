@@ -231,7 +231,7 @@ def validate():
 
 def main():
     scripts, gps, lps, verified_facts = validate()
-    print(f"DASHBOARD STATIC VALIDATION PASSED: {gps} GP rows; {lps} LP rows; {scripts} inline JS blocks; {verified_facts} verified quarterly fact sets match the rendered dashboard and official provenance.")
+    print(f"DASHBOARD STATIC VALIDATION PASSED: {gps} GP rows; {lps} LP rows; {scripts} inline JS blocks; {verified_facts} verified fact sets match the rendered dashboard and official provenance.")
 
 if __name__ == "__main__":
     main()

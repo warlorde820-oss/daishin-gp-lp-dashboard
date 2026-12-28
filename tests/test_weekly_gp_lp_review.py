@@ -1155,7 +1155,7 @@ class SourceMonitorTests(unittest.TestCase):
             ),
             "Korea Police Mutual Aid Association": (
                 "https://www.ibtomato.com/ExternalView.aspx?no=20390&type=1",
-                "https://www.pmaa.or.kr/www/1461131407276/content.do", "",
+                "https://www.pmaa.or.kr/www/1461131080634/content.do", "https://www.pmaa.or.kr/www/1461131080634/content.do",
             ),
             "Firefighters Mutual Aid Association": (
                 "https://www.newstomato.com/ReadNews.aspx?no=1324511",
@@ -1202,13 +1202,13 @@ class SourceMonitorTests(unittest.TestCase):
         )
         self.assertIn("Secondary News / Corroboration URL", html)
 
-    def test_dashboard_verified_quarterly_facts_match_official_provenance(self):
+    def test_dashboard_verified_facts_match_official_provenance(self):
         result = subprocess.run(
             [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "validate_dashboard.py")],
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("3 verified quarterly fact sets", result.stdout)
+        self.assertIn("4 verified fact sets", result.stdout)
 
     def test_dashboard_static_validation_script(self):
         result = subprocess.run(
