@@ -19,16 +19,14 @@ from scripts.weekly_gp_lp_review import (
     fetch_response,
     ExtractionTimeoutError,
     run_with_total_timeout,
-    classify_error,
-    apply_registered_fallbacks,
     select_fallback_alternatives,
+    select_manual_fallback_alternatives,
+    manual_verified_facts_match,
     source_role,
     load_dashboard_data,
     get_retry_after_seconds,
-    select_fallback_alternatives,
     redirect_error_details,
 )
-
 
 class SourceMonitorTests(unittest.TestCase):
     def test_latest_report_field_does_not_turn_contact_page_into_primary_report(self):
@@ -117,7 +115,7 @@ class SourceMonitorTests(unittest.TestCase):
                 },
                 {
                     "url": "https://issuer.example.com/contact",
-                    "source_role": "official_source",
+                    "source_role": "contact_ir",
                     "source_type": "issuer_investor_relations",
                 },
             ],
