@@ -22,6 +22,7 @@ from scripts.weekly_gp_lp_review import (
     select_fallback_alternatives,
     select_manual_fallback_alternatives,
     manual_verified_facts_match,
+    manual_source_status,
     source_context_for_alternative,
     source_role,
     load_dashboard_data,
@@ -103,6 +104,20 @@ class SourceMonitorTests(unittest.TestCase):
             alternative,
             {"_content_sample": "Korea investment performance and capital markets"},
         ))
+
+    def test_manual_source_status_distinguishes_content_from_fact_verification(self):
+        self.assertEqual(
+            manual_source_status("manual_browser_verified"),
+            "manual_source_content_verified_fact_review_pending",
+        )
+        self.assertEqual(
+            manual_source_status("manual_official_url"),
+            "manual_content_not_verified",
+        )
+        self.assertEqual(
+            manual_source_status("manual_browser_verified", facts_verified=True),
+            "manual_verified_dashboard_data",
+        )
 
     def test_manual_browser_sources_are_not_automatically_fetched(self):
         source = {

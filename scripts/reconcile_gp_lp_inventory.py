@@ -38,7 +38,6 @@ def association_signature(items):
             item.get("category"),
             item.get("institution"),
             item.get("source_field"),
-            item.get("source_role"),
         )
         for item in items
     )

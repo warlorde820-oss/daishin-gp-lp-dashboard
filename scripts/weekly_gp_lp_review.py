@@ -547,6 +547,16 @@ def select_fallback_alternatives(source):
     return selected
 
 
+def manual_source_status(access_mode, facts_verified=False):
+    if facts_verified:
+        return "manual_verified_dashboard_data"
+    if access_mode == "manual_browser_verified":
+        return "manual_source_content_verified_fact_review_pending"
+    if access_mode == "browser_rendered_html":
+        return "browser_rendered_content_review_required"
+    return "manual_content_not_verified"
+
+
 def select_manual_fallback_alternatives(source):
     """Return official browser/manual alternatives with their owning association."""
     selected = []
@@ -1608,6 +1618,15 @@ def update_error_record(checksum_map, url, previous, source, exc):
         "source_field": source["source_field"],
         "source_role": source.get("source_role", "other"),
         "review_priority": source.get("review_priority", "medium"),
+        "associations": [
+            {
+                "category": association.get("category"),
+                "institution": association.get("institution"),
+                "source_field": association.get("source_field"),
+                "source_role": association.get("source_role"),
+            }
+            for association in (source.get("associations") or [source])
+        ],
         "alternative_sources": source.get("alternative_sources", []),
         "error_group": error_group,
         "last_checked_at": utc_now(),
@@ -1800,6 +1819,15 @@ def main():
                 **result,
                 "category": source["category"],
                 "institution": source["institution"],
+                "associations": [
+                    {
+                        "category": association.get("category"),
+                        "institution": association.get("institution"),
+                        "source_field": association.get("source_field"),
+                        "source_role": association.get("source_role"),
+                    }
+                    for association in (source.get("associations") or [source])
+                ],
                 "source_field": source["source_field"]
             }
             current.pop("_content_sample", None)
