@@ -928,7 +928,7 @@ def collect_sources(data, registry=None):
     return sources
 
 
-def is_html_response(def is_html_response(content_type, body):
+def is_html_response(content_type, body):
     ctype = (content_type or "").lower()
     sample = body[:2048].lstrip().lower()
 
