@@ -9,7 +9,10 @@ from email.message import Message
 from urllib.error import HTTPError
 from unittest.mock import patch
 
-from scripts.validate_dashboard import dashboard_fact_fields
+from scripts.validate_dashboard import (
+    dashboard_fact_fields,
+    validate_metric_unit_currency,
+)
 
 from scripts.weekly_gp_lp_review import (
     classify_error,
@@ -45,6 +48,35 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(lp["aum_value"], "Institutional AUM")
         with self.assertRaises(ValueError):
             dashboard_fact_fields("OTHER")
+
+    def test_verified_metric_currency_and_units_are_checked_for_all_mapped_metrics(self):
+        row = {"AUM Currency": "KRW tn"}
+        validate_metric_unit_currency(
+            row,
+            {"name": "Investment assets", "currency": "KRW", "unit": "tn"},
+            "Investment Assets (KRW tn)",
+            "Example LP",
+        )
+        validate_metric_unit_currency(
+            {},
+            {"name": "Alternative asset share", "unit": "%"},
+            "Alternative Assets (% of Total Assets)",
+            "Example LP",
+        )
+        with self.assertRaisesRegex(ValueError, "currency mismatch"):
+            validate_metric_unit_currency(
+                {"AUM Currency": "USD bn"},
+                {"name": "Investment assets", "currency": "KRW", "unit": "tn"},
+                "Investment Assets (KRW tn)",
+                "Example LP",
+            )
+        with self.assertRaisesRegex(ValueError, "percentage metric"):
+            validate_metric_unit_currency(
+                {},
+                {"name": "Alternative asset share", "unit": "%"},
+                "Alternative Assets (KRW tn)",
+                "Example LP",
+            )
 
     def test_latest_report_field_does_not_turn_contact_page_into_primary_report(self):
         self.assertEqual(

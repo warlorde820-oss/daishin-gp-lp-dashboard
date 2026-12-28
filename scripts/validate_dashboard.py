@@ -94,6 +94,29 @@ def _numeric_dashboard_value(value, institution, metric_name):
         )
 
 
+def validate_metric_unit_currency(row, metric, dashboard_field, institution):
+    """Validate declared currency/unit for every mapped metric, not only headline AUM."""
+    currency = str(metric.get("currency") or "").strip()
+    unit = str(metric.get("unit") or "").strip()
+    if not currency and not unit:
+        return
+    if unit == "%":
+        if "%" not in dashboard_field and "percent" not in dashboard_field.casefold():
+            raise ValueError(
+                f"percentage metric is mapped to a non-percentage field: {institution}/{metric.get('name')}"
+            )
+        return
+    displayed_unit = str(row.get("AUM Currency") or "").strip().casefold()
+    if currency and currency.casefold() not in displayed_unit:
+        raise ValueError(
+            f"dashboard metric currency mismatch: {institution}/{metric.get('name')}"
+        )
+    if unit and unit.casefold() not in displayed_unit:
+        raise ValueError(
+            f"dashboard metric unit mismatch: {institution}/{metric.get('name')}"
+        )
+
+
 def validate_verified_facts(data):
     registry = json.loads(
         (ROOT / "data" / "gp_lp_official_fallbacks.json").read_text(encoding="utf-8")
@@ -159,16 +182,10 @@ def validate_verified_facts(data):
                     raise ValueError(
                         f"dashboard metric differs from verified fact: {institution}/{metric['name']}"
                     )
+                validate_metric_unit_currency(
+                    row, metric, dashboard_field, institution
+                )
                 if dashboard_field == fields["aum_value"]:
-                    metric_currency = metric.get("currency")
-                    metric_unit = metric.get("unit")
-                    metric_currency_unit = " ".join(
-                        str(part) for part in (metric_currency, metric_unit) if part
-                    )
-                    if metric_currency_unit and row.get("AUM Currency") != metric_currency_unit:
-                        raise ValueError(
-                            f"dashboard AUM currency/unit mismatch: {institution}/{metric['name']}"
-                        )
                     primary_aum = metric_value
             if metric.get("note_contains") and metric["note_contains"] not in note:
                 raise ValueError(
