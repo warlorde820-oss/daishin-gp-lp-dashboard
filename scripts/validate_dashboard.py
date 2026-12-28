@@ -60,6 +60,40 @@ def extract_data(html):
     raise ValueError("Unterminated DATA block")
 
 
+def dashboard_fact_fields(category):
+    """Return category-specific dashboard columns for a verified fact set."""
+    if category == "GP":
+        return {
+            "group": "gps",
+            "name_fields": ("GP Name",),
+            "report_url": "Latest GP Report URL",
+            "report_date": "Latest GP Report Date",
+            "aum_value": "Firm AUM (USD bn)",
+            "period": "AUM As Of",
+            "note_fields": ("Source / Verification Note", "Latest GP Report Note"),
+        }
+    if category == "LP":
+        return {
+            "group": "lps",
+            "name_fields": ("LP Name (EN)", "LP Name"),
+            "report_url": "Latest LP Report URL",
+            "report_date": "Latest LP Report Date",
+            "aum_value": "Institutional AUM",
+            "period": "AUM As Of / Basis",
+            "note_fields": ("Source / Verification Note", "Latest LP Report Note"),
+        }
+    raise ValueError(f"unsupported verified-fact category: {category!r}")
+
+
+def _numeric_dashboard_value(value, institution, metric_name):
+    try:
+        return float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        raise ValueError(
+            f"dashboard metric is not numeric: {institution}/{metric_name}"
+        )
+
+
 def validate_verified_facts(data):
     registry = json.loads(
         (ROOT / "data" / "gp_lp_official_fallbacks.json").read_text(encoding="utf-8")
@@ -69,48 +103,71 @@ def validate_verified_facts(data):
         facts = entry.get("verified_facts") if isinstance(entry, dict) else None
         if not facts:
             continue
-        group = "gps" if facts.get("category") == "GP" else "lps"
-        name_fields = ("GP Name",) if group == "gps" else ("LP Name (EN)", "LP Name")
+        fields = dashboard_fact_fields(facts.get("category"))
         row = next(
             (
-                item for item in data.get(group, [])
-                if any(item.get(field) == institution for field in name_fields)
+                item for item in data.get(fields["group"], [])
+                if any(item.get(field) == institution for field in fields["name_fields"])
             ),
             None,
         )
         if row is None:
             raise ValueError(f"verified facts have no dashboard row: {institution}")
-        if row.get("Latest GP Report URL") != facts.get("dashboard_source_url"):
+
+        if row.get(fields["report_url"]) != facts.get("dashboard_source_url"):
             raise ValueError(f"dashboard source URL differs from verified facts: {institution}")
-        if row.get("Latest GP Report Date") != facts.get("published_at"):
+
+        published_at = facts.get("published_at")
+        publication_status = facts.get("publication_date_status", "disclosed")
+        row_date = row.get(fields["report_date"])
+        if published_at == "not_disclosed":
+            if publication_status != "not_disclosed_by_source" or row_date not in (
+                "Not disclosed by source", "not_disclosed", "Not disclosed"
+            ):
+                raise ValueError(f"undisclosed publication date is not explicitly represented: {institution}")
+        elif not published_at or row_date != published_at:
             raise ValueError(f"dashboard publication date differs from verified facts: {institution}")
-        if row.get("AUM Currency") != "USD bn":
+
+        currency = facts.get("currency")
+        unit = facts.get("unit")
+        expected_currency_unit = " ".join(str(part) for part in (currency, unit) if part)
+        if expected_currency_unit and row.get("AUM Currency") != expected_currency_unit:
             raise ValueError(f"dashboard AUM currency/unit mismatch: {institution}")
-        if row.get("AUM As Of") != facts.get("period_end_display"):
+
+        period_display = facts.get("period_end_display")
+        row_period = str(row.get(fields["period"], ""))
+        if not period_display or period_display not in row_period:
             raise ValueError(f"dashboard AUM period mismatch: {institution}")
-        note = " ".join(str(row.get(key, "")) for key in (
-            "Source / Verification Note", "Latest GP Report Note"
-        ))
-        if facts.get("reporting_period") not in note or facts.get("period_end_display") not in note:
+
+        note = " ".join(str(row.get(key, "")) for key in fields["note_fields"])
+        if facts.get("reporting_period") not in note or period_display not in note:
             raise ValueError(f"dashboard note omits reporting period/date: {institution}")
-        dashboard_value = row.get("Firm AUM (USD bn)", row.get("AUM"))
-        try:
-            actual_value = float(str(dashboard_value).replace(",", ""))
-        except (TypeError, ValueError):
-            raise ValueError(f"dashboard AUM is not numeric: {institution}")
+
+        primary_aum = None
         for metric in facts.get("metrics", []):
-            if metric.get("dashboard_field"):
-                metric_value = row.get(metric["dashboard_field"])
-                try:
-                    metric_value = float(str(metric_value).replace(",", ""))
-                except (TypeError, ValueError):
-                    raise ValueError(f"dashboard metric is not numeric: {institution}/{metric['name']}")
-                if abs(metric_value - float(metric["value"])) > 1e-6:
-                    raise ValueError(f"dashboard metric differs from verified fact: {institution}/{metric['name']}")
-            if metric.get("name") == "Firmwide AUM" and abs(actual_value - float(metric["value"])) > 1e-6:
-                raise ValueError(f"dashboard AUM differs from verified fact: {institution}")
+            dashboard_field = metric.get("dashboard_field")
+            if not dashboard_field and metric.get("name") in (
+                "Firmwide AUM", "Total AUM", "Institutional AUM", "AUM"
+            ):
+                dashboard_field = fields["aum_value"]
+            if dashboard_field:
+                metric_value = _numeric_dashboard_value(
+                    row.get(dashboard_field), institution, metric["name"]
+                )
+                expected_value = float(metric["value"])
+                if abs(metric_value - expected_value) > 1e-6:
+                    raise ValueError(
+                        f"dashboard metric differs from verified fact: {institution}/{metric['name']}"
+                    )
+                if dashboard_field == fields["aum_value"]:
+                    primary_aum = metric_value
             if metric.get("note_contains") and metric["note_contains"] not in note:
-                raise ValueError(f"dashboard provenance note omits verified metric: {institution}/{metric['name']}")
+                raise ValueError(
+                    f"dashboard provenance note omits verified metric: {institution}/{metric['name']}"
+                )
+        if primary_aum is None:
+            raise ValueError(f"verified facts omit a dashboard-mapped AUM metric: {institution}")
+
         sources = entry.get("sources", [])
         for source_key, type_key in (
             ("dashboard_source_url", "dashboard_source_type"),
@@ -126,9 +183,11 @@ def validate_verified_facts(data):
                 source_record is None
                 or source_record.get("source_role") == "secondary_news"
                 or source_record.get("source_type") != source_type
-                or source_record.get("published_at") != facts.get("published_at")
+                or source_record.get("published_at") != published_at
             ):
-                raise ValueError(f"verified official provenance missing or mismatched: {institution}/{source_key}")
+                raise ValueError(
+                    f"verified official provenance missing or mismatched: {institution}/{source_key}"
+                )
         verified += 1
     return verified
 

@@ -9,7 +9,7 @@ from email.message import Message
 from urllib.error import HTTPError
 from unittest.mock import patch
 
-from scripts.weekly_gp_lp_review import (
+from scripts.validate_dashboard import dashboard_fact_fields\n\nfrom scripts.weekly_gp_lp_review import (
     classify_error,
     clear_stale_error_metadata,
     collect_sources,
@@ -31,6 +31,19 @@ from scripts.weekly_gp_lp_review import (
 )
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_verified_fact_dashboard_fields_are_category_aware(self):
+        gp = dashboard_fact_fields("GP")
+        lp = dashboard_fact_fields("LP")
+        self.assertEqual(gp["report_url"], "Latest GP Report URL")
+        self.assertEqual(gp["report_date"], "Latest GP Report Date")
+        self.assertEqual(gp["aum_value"], "Firm AUM (USD bn)")
+        self.assertEqual(lp["group"], "lps")
+        self.assertEqual(lp["report_url"], "Latest LP Report URL")
+        self.assertEqual(lp["report_date"], "Latest LP Report Date")
+        self.assertEqual(lp["aum_value"], "Institutional AUM")
+        with self.assertRaises(ValueError):
+            dashboard_fact_fields("OTHER")
+
     def test_latest_report_field_does_not_turn_contact_page_into_primary_report(self):
         self.assertEqual(
             source_role(
