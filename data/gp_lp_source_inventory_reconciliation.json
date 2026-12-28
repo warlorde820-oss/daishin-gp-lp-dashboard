@@ -5,9 +5,11 @@
   "unchanged_url_count": 121,
   "baseline_only_count": 31,
   "current_only_count": 33,
+  "metadata_change_count": 14,
+  "institution_change_count": 30,
   "net_change": 2,
   "status": "scope_review_required",
-  "policy": "No source is deleted, merged, or omitted to force the historical count. Every URL difference remains explicit for review.",
+  "policy": "No source is deleted, merged, or omitted to force the historical count. Every URL and metadata difference remains explicit for review.",
   "baseline_only": [
     {
       "category": "LP",
@@ -201,7 +203,7 @@
       "category": "LP",
       "institution": "NH NongHyup Property & Casualty Insurance",
       "source_field": "Source",
-      "source_role": "official_source",
+      "source_role": "homepage",
       "url": "http://kpub.knia.or.kr"
     },
     {
@@ -285,7 +287,7 @@
       "category": "LP",
       "institution": "Kyobo Life Insurance",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/"
     },
     {
@@ -313,7 +315,7 @@
       "category": "LP",
       "institution": "AIG Korea",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.aig.co.kr/wo/dpwom014.html"
     },
     {
@@ -348,14 +350,14 @@
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.geps.or.kr/bizInformation_financialAsset_financialCondition_tradingInstitution_selectionCmc"
     },
     {
       "category": "LP",
       "institution": "Hanwha Life Insurance",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16438"
     },
     {
@@ -369,14 +371,14 @@
       "category": "LP",
       "institution": "Export-Import Bank of Korea",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1"
     },
     {
       "category": "LP",
       "institution": "Korea Post",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=409&mid=a10510000000&nPage=1&tag="
     },
     {
@@ -390,14 +392,14 @@
       "category": "GP",
       "institution": "Neuberger Berman Private Markets",
       "source_field": "Latest GP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.nb.com/handlers/documents.ashx?id=f4443c28-f9d9-4b84-bb1c-54eb6e0e16a0&name=Q3+2026+Private+Markets+Valuation+Analysis.pdf"
     },
     {
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html"
     },
     {
@@ -425,8 +427,507 @@
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
       "source_field": "Latest LP Report URL",
-      "source_role": "primary_report",
+      "source_role": "official_source",
       "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030"
+    }
+  ],
+  "metadata_changes": [
+    {
+      "url": "https://adamantem.com.au/insights/",
+      "baseline": {
+        "category": "GP",
+        "institution": "Adamantem Capital",
+        "source_field": "Source",
+        "url": "https://adamantem.com.au/insights/"
+      },
+      "current": {
+        "category": "GP",
+        "institution": "Adamantem Capital",
+        "source_field": "Public Contact / IR Page"
+      }
+    },
+    {
+      "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0240",
+      "baseline": {
+        "category": "LP",
+        "institution": "Korea Asset Management Corporation",
+        "source_field": "Latest LP Report URL",
+        "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0240"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Korea Asset Management Corporation",
+        "source_field": "Source / Contact Page"
+      }
+    },
+    {
+      "url": "https://ir.blackstone.com/overview/default.aspx",
+      "baseline": {
+        "category": "GP",
+        "institution": "Blackstone",
+        "source_field": "Source",
+        "url": "https://ir.blackstone.com/overview/default.aspx"
+      },
+      "current": {
+        "category": "GP",
+        "institution": "Blackstone",
+        "source_field": "Public Contact / IR Page"
+      }
+    },
+    {
+      "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+      "baseline": {
+        "category": "LP",
+        "institution": "Hanwha Life Insurance",
+        "source_field": "Source / Contact Page",
+        "url": "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Kyobo Life Insurance",
+        "source_field": "Source / Contact Page"
+      }
+    },
+    {
+      "url": "https://www.ardian.com/investors/investor-relations",
+      "baseline": {
+        "category": "GP",
+        "institution": "Ardian",
+        "source_field": "Source",
+        "url": "https://www.ardian.com/investors/investor-relations"
+      },
+      "current": {
+        "category": "GP",
+        "institution": "Ardian",
+        "source_field": "Public Contact / IR Page"
+      }
+    },
+    {
+      "url": "https://www.baincapital.com/contact",
+      "baseline": {
+        "category": "GP",
+        "institution": "Bain Capital",
+        "source_field": "Latest GP Report URL",
+        "url": "https://www.baincapital.com/contact"
+      },
+      "current": {
+        "category": "GP",
+        "institution": "Bain Capital",
+        "source_field": "Public Contact / IR Page"
+      }
+    },
+    {
+      "url": "https://www.geps.or.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "Government Employees Pension Service (GEPS)",
+        "source_field": "Latest LP Report URL",
+        "url": "https://www.geps.or.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Government Employees Pension Service (GEPS)",
+        "source_field": "Homepage"
+      }
+    },
+    {
+      "url": "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do",
+      "baseline": {
+        "category": "LP",
+        "institution": "Heungkuk Fire & Marine Insurance",
+        "source_field": "Latest LP Report URL",
+        "url": "https://www.heungkukfire.co.kr/FRW/announce/manageRegular.do"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Heungkuk Fire & Marine Insurance",
+        "source_field": "Source / Contact Page"
+      }
+    },
+    {
+      "url": "https://www.ktcu.or.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "The-K Teachers' Credit Union (KTCU)",
+        "source_field": "Latest LP Report URL",
+        "url": "https://www.ktcu.or.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "The-K Teachers' Credit Union (KTCU)",
+        "source_field": "Homepage"
+      }
+    },
+    {
+      "url": "https://www.metlife.co.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "MetLife Korea",
+        "source_field": "Latest LP Report URL",
+        "url": "https://www.metlife.co.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "MetLife Korea",
+        "source_field": "Homepage"
+      }
+    },
+    {
+      "url": "https://www.mmaa.or.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "Military Mutual Aid Association (MMAA)",
+        "source_field": "Latest LP Report URL",
+        "url": "https://www.mmaa.or.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Military Mutual Aid Association (MMAA)",
+        "source_field": "Source"
+      }
+    },
+    {
+      "url": "https://www.nfcf.or.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "National Forestry Cooperative Federation",
+        "source_field": "Source",
+        "url": "https://www.nfcf.or.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "National Forestry Cooperative Federation",
+        "source_field": "Homepage"
+      }
+    },
+    {
+      "url": "https://www.pmaa.or.kr",
+      "baseline": {
+        "category": "LP",
+        "institution": "Korea Police Mutual Aid Association",
+        "source_field": "Source",
+        "url": "https://www.pmaa.or.kr"
+      },
+      "current": {
+        "category": "LP",
+        "institution": "Korea Police Mutual Aid Association",
+        "source_field": "Homepage"
+      }
+    },
+    {
+      "url": "https://www.tpg.com/news/",
+      "baseline": {
+        "category": "GP",
+        "institution": "TPG",
+        "source_field": "Source",
+        "url": "https://www.tpg.com/news/"
+      },
+      "current": {
+        "category": "GP",
+        "institution": "TPG",
+        "source_field": "Public Contact / IR Page"
+      }
+    }
+  ],
+  "changes_by_institution": [
+    {
+      "category": "GP",
+      "institution": "Adamantem Capital",
+      "baseline_only_urls": [
+        "https://www.adamantem.com.au"
+      ],
+      "current_only_urls": [
+        "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Ardian",
+      "baseline_only_urls": [
+        "https://www.ardian.com"
+      ],
+      "current_only_urls": [
+        "https://www.ardian.com/sites/default/files/2026-12/20261216%20Press%20release%20Trioworld_1.pdf"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Ares Management",
+      "baseline_only_urls": [
+        "https://www.ir.ares.com/news/ares-management-corporation-reports-third-quarter-2026-results/9365ada6-f26c-478b-b3b8-f5532df289f6",
+        "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm"
+      ],
+      "current_only_urls": [
+        "https://ir.ares.com/financials",
+        "https://ir.ares.com/media/document/0891ddd8-a21f-40b0-8d47-a55e5e2cc5f5/assets/Q3-26_Earnings_Presentation_Website90.pdf?disposition=inline"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Bain Capital",
+      "baseline_only_urls": [
+        "https://www.baincapital.com"
+      ],
+      "current_only_urls": [
+        "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Clearlake Capital",
+      "baseline_only_urls": [
+        "https://clearlake.com/news/clearlake-capital-closes-on-148-billion-to-capitalize-on-ai-driven-transformation-and-continue-sector-focused-investment-strategy/",
+        "https://clearlake.com/news/clearlake-completes-strategic-acquisition-of-pathway-capital-management/"
+      ],
+      "current_only_urls": [
+        "https://clearlake.com/news/",
+        "https://clearlake.com/news/clearlake-capital-to-make-strategic-growth-investment-in-troon-the-global-leader-in-golf-and-club-hospitality/"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Neuberger Berman Private Markets",
+      "baseline_only_urls": [
+        "https://www.nb.com/aligned-for-excellence"
+      ],
+      "current_only_urls": [
+        "https://www.nb.com/handlers/documents.ashx?id=f4443c28-f9d9-4b84-bb1c-54eb6e0e16a0&name=Q3+2026+Private+Markets+Valuation+Analysis.pdf"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "QIC",
+      "baseline_only_urls": [
+        "https://www.qic.com",
+        "https://www.qic.com/contact"
+      ],
+      "current_only_urls": [
+        "https://edge.sitecorecloud.io/giclimited1-qiccom-prod-94af/media/Project/QIC/QIC/About-QIC/Corporate-Governance/Annual-reports/2025-26/QIC-Limited-Annual-Report-2025-26.pdf",
+        "https://www.qic.com/About-QIC/Corporate-governance/Annual-Reports"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "TPG",
+      "baseline_only_urls": [
+        "https://www.tpg.com/news/tpg-reports-third-quarter-2026-results"
+      ],
+      "current_only_urls": [
+        "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "The Carlyle Group",
+      "baseline_only_urls": [
+        "https://ir.carlyle.com/quarterly-results"
+      ],
+      "current_only_urls": [
+        "https://ir.carlyle.com/financial-information/quarterly-results"
+      ]
+    },
+    {
+      "category": "GP",
+      "institution": "Warburg Pincus",
+      "baseline_only_urls": [
+        "https://warburgpincus.com/2026/01/07/warburg-pincus-closes-on-3-0-billion-financial-services-fund/",
+        "https://warburgpincus.com/firm/funds/"
+      ],
+      "current_only_urls": [
+        "https://warburgpincus.com/2026/12/17/warburg-pincus-iconiq-and-justin-kalifowitz-announce-strategic-partnership-volume-i/",
+        "https://warburgpincus.com/news/"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "AIG Korea",
+      "baseline_only_urls": [
+        "https://www.aig.co.kr/wo/dpwom012.html?menuId=MS709"
+      ],
+      "current_only_urls": [
+        "https://www.aig.co.kr/wo/dpwom014.html"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Export-Import Bank of Korea",
+      "baseline_only_urls": [
+        "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0223"
+      ],
+      "current_only_urls": [
+        "https://www.koreaexim.go.kr/HPHKBI039M01?curPage=1"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Firefighters Mutual Aid Association",
+      "baseline_only_urls": [
+        "https://www.fma.or.kr"
+      ],
+      "current_only_urls": [
+        "https://www.focu.or.kr/about/asset/committee.do",
+        "https://www.focu.or.kr/main.do"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Government Employees Pension Service (GEPS)",
+      "baseline_only_urls": [],
+      "current_only_urls": [
+        "https://www.geps.or.kr/bizInformation_financialAsset_financialCondition_tradingInstitution_selectionCmc"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Hana Life Insurance",
+      "baseline_only_urls": [
+        "https://www.hanalife.co.kr/home/publicAnn/listPublicAnn.do?gubun=F"
+      ],
+      "current_only_urls": []
+    },
+    {
+      "category": "LP",
+      "institution": "Hanwha Life Insurance",
+      "baseline_only_urls": [
+        "https://pub.insure.or.kr/mngtDis/mngtDis/list.do",
+        "https://www.hanwhalife.com/main/disclosure/management/occasionalmanagement/DF_MDRM000_P10000.do"
+      ],
+      "current_only_urls": [
+        "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16438"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Heungkuk Fire & Marine Insurance",
+      "baseline_only_urls": [
+        "https://www.heungkukfire.co.kr/FRW/companyIntro/introIR.do"
+      ],
+      "current_only_urls": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002174"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "KB Insurance",
+      "baseline_only_urls": [
+        "https://www.kbinsure.co.kr/CG801010002.ec"
+      ],
+      "current_only_urls": [
+        "https://www.kbinsure.co.kr"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Asset Management Corporation",
+      "baseline_only_urls": [
+        "https://www.kamco.or.kr"
+      ],
+      "current_only_urls": [
+        "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=3160"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
+      "baseline_only_urls": [
+        "https://www.kfcc.co.kr/corporateDisclosure/corporateDisclosureList.do"
+      ],
+      "current_only_urls": [
+        "https://cu.co.kr/cu/ad/disclosureNCUFOK.do?mi=200760"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "baseline_only_urls": [
+        "https://www.8899.or.kr"
+      ],
+      "current_only_urls": [
+        "https://yumam.kbiz.or.kr",
+        "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Police Mutual Aid Association",
+      "baseline_only_urls": [],
+      "current_only_urls": [
+        "https://www.pmaa.or.kr/www/1461131407276/content.do"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Post",
+      "baseline_only_urls": [
+        "https://www.koreapost.go.kr/eng/subIndex/4388.do"
+      ],
+      "current_only_urls": [
+        "https://www.kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=409&mid=a10510000000&nPage=1&tag="
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Korea Workers' Compensation & Welfare Service",
+      "baseline_only_urls": [
+        "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089"
+      ],
+      "current_only_urls": [
+        "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0035&disclosureNo=&reportFormRootNo=2020"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "Kyobo Life Insurance",
+      "baseline_only_urls": [
+        "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear",
+        "https://www.kyobo.com/dgt/web/notice-management/information"
+      ],
+      "current_only_urls": [
+        "https://news.kyobo.com/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85-2026-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EC%84%A4%EB%AA%85%EC%9E%90%EB%A3%8C/",
+        "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "LINA Life Insurance",
+      "baseline_only_urls": [
+        "https://www.linaone.com/front/pc/footer/pubAnnounce"
+      ],
+      "current_only_urls": []
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Life Insurance",
+      "baseline_only_urls": [
+        "https://www.nhlife.co.kr/ho/on/HOON0001M00.nhl"
+      ],
+      "current_only_urls": []
+    },
+    {
+      "category": "LP",
+      "institution": "NH NongHyup Property & Casualty Insurance",
+      "baseline_only_urls": [
+        "https://www.nhfngroup.com/user/indexSub.do?codyMenuSeq=884094394&siteId=nhfngroup"
+      ],
+      "current_only_urls": [
+        "http://kpub.knia.or.kr"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "National Forestry Cooperative Federation",
+      "baseline_only_urls": [],
+      "current_only_urls": [
+        "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html"
+      ]
+    },
+    {
+      "category": "LP",
+      "institution": "The-K Teachers' Credit Union (KTCU)",
+      "baseline_only_urls": [],
+      "current_only_urls": [
+        "https://www.ktcu.or.kr/IN/IPW-IND-100301"
+      ]
     }
   ]
 }

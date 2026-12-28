@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T16:22:26.248071+00:00",
+  "updated_at": "2026-12-28T01:08:54.803441+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -10036,15 +10036,15 @@
       "candidate_id": "b2cf4e5ec32448d08d6d",
       "status": "pending_review",
       "detected_at": "2026-12-27T16:22:26.248071+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-28T01:08:54.803441+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "source_field": "Homepage",
       "source_role": "homepage",
       "review_priority": "low",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Latest GP Report URL",
@@ -10057,6 +10057,604 @@
       "previous_sha256": "0f40220c8386f3a4d924e42df374b97f60862f771d39a0d06288b4795b127817",
       "current_sha256": "e26583acc74c1b02d0f79cb870b3cbafb28676334e7336ccee41bd68cb083daf",
       "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "c01f39750f2f533f389f",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "TPG",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.tpg.com",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1880661/000188066126000054/tpg3q26earningsrelease.htm",
+          "source_field": "Issuer Q3 2026 earnings release",
+          "source_role": "official_source",
+          "source_type": "issuer_press_release",
+          "published_at": "2026-10-29",
+          "verified_at": "2026-12-26",
+          "verification_note": "SEC Exhibit 99.1 filed by TPG Inc.; Q3 2026 financial results, dated October 29, 2026."
+        },
+        {
+          "url": "https://shareholders.tpg.com/events/event-details/tpg-third-quarter-2026-earnings",
+          "source_field": "TPG official Q3 2026 IR event and supporting materials",
+          "source_role": "official_source",
+          "source_type": "issuer_investor_relations_event",
+          "published_at": "2026-10-29",
+          "verified_at": "2026-12-28",
+          "verification_note": "Official TPG Inc. investor-relations event page dated 29-Oct-2026; links the Q3 2026 earnings release, financial supplement, and transcript. Same issuer and reporting period as the SEC filing.",
+          "access_mode": "browser_rendered_html",
+          "manual_verification_note": "Official TPG investor-relations Q3 2026 event listing; supporting materials are provided as issuer-hosted PDF. Treat the PDF as the authoritative financial document."
+        },
+        {
+          "url": "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f",
+          "source_field": "TPG official Q3 2026 earnings release and presentation PDF",
+          "source_role": "official_source",
+          "source_type": "issuer_quarterly_results_pdf",
+          "published_at": "2026-10-29",
+          "verified_at": "2026-12-28",
+          "access_mode": "manual_browser_verified",
+          "manual_verification_note": "Official TPG Inc. issuer-hosted 44-page Q3 2026 earnings PDF, quarter ended 30-Sep-2026. It reports AUM USD 345.7bn, fee-earning AUM USD 189.5bn, capital raised USD 15.2bn in Q3 and USD 41.6bn YTD, available capital USD 85.6bn. Current-period figures are preliminary and unaudited."
+        }
+      ],
+      "source_url": "https://www.tpg.com/news/",
+      "final_url": "https://www.tpg.com/news/",
+      "previous_sha256": "4940c1a632bbf964d76fb97458555fd8941b5fd21699b2ad6efa9ee25921a918",
+      "current_sha256": "44d5178fe9e6d9c24cdc756625af83f42505b2f7d67ab94bba41718471a11c1f",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "cab217f3906c309dc82e",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Brookfield Asset Management",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.brookfield.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports",
+      "final_url": "https://bam.brookfield.com/reports-sec-filings/quarterly-and-annual-reports",
+      "previous_sha256": "98753a953393eff718f2f341874045fbb51de97df6c66f266041cf2e49668c9a",
+      "current_sha256": "fa106f7d62dd713ec5bcab92eff0e22d6c20834d84adcaed9ca65124466ee393",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6d517b50d6b58a0b164f",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "General Atlantic",
+      "source_field": "Latest GP Report URL",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.generalatlantic.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.generalatlantic.com/contact/",
+      "final_url": "https://www.generalatlantic.com/contact/",
+      "previous_sha256": "468d3fd7f5ddc3e0527c868d5462884ff6c7d2bb0558666fd6c0a90979ba6429",
+      "current_sha256": "04d0ed243d7fdbec8d5dbff1d3fcbed74d6c75ef08ed8ccfccdd4af69da548fb",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6e5b153a038a09032b58",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "General Atlantic",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.generalatlantic.com/contact/",
+          "source_role": "contact_ir"
+        }
+      ],
+      "source_url": "https://www.generalatlantic.com",
+      "final_url": "https://www.generalatlantic.com",
+      "previous_sha256": "771c6de2d2039fdcc902416e667e7bd1919b9694bcd8b6ab1f14677ad039bffc",
+      "current_sha256": "495b79ff20df889e60d05a45a31d1671329f542fee2664152a710af75f34b7b5",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "bfbdee85e7ab34cb5a8e",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "befc6120f5741d0a3f2186bc2788260e0f075887d18e1a967b42c61b9e42cc9e",
+      "current_sha256": "82dd21e73abf389e83edb6ac5358e8cb4aa706e51fc2d869d5a7c57fc4da07da",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "0075fe3154c7dc262626",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ardian.com/sites/default/files/2026-12/20261216%20Press%20release%20Trioworld_1.pdf",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ardian.com",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.ardian.com/investors/investor-relations",
+      "final_url": "https://www.ardian.com/investors/investor-relations",
+      "previous_sha256": "72f1ad784af95878617b23bf07703829ea88d822f51e2cf4243c62666c8b05fb",
+      "current_sha256": "9f44e646358587d544ed8ee29efab7a34fd495425e1db89e753665631608bcbf",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "d5dd10d1e3ed2ebe35a8",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "New Mountain Capital",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.newmountaincapital.com/contact/",
+          "source_role": "contact_ir"
+        }
+      ],
+      "source_url": "https://www.newmountaincapital.com",
+      "final_url": "https://www.newmountaincapital.com",
+      "previous_sha256": "462edf91cf6997eb5a1225ff20fae4e50e25b6f02ff0977344df3de0a7b5e822",
+      "current_sha256": "3c1084403b377618d28f504792f49446110860cbbb4d43d1f2ba17906209a264",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "7e557ecf2f1f87f3fd4d",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Latest GP Report URL",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.pep.com.au",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.pep.com.au/contact",
+      "final_url": "https://www.pep.com.au/contact/",
+      "previous_sha256": "e401fbecdec82b7dfdde995129a654b781879a7cdad296b9a6e2d46252206c1f",
+      "current_sha256": "54d9b295fffcdabc55ba1d8ce7210fcf509854556f8703bfdaaebe9d2012978b",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "3ceb872b908a384c68c5",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Pacific Equity Partners",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.pep.com.au/contact",
+          "source_role": "contact_ir"
+        }
+      ],
+      "source_url": "https://www.pep.com.au",
+      "final_url": "https://www.pep.com.au",
+      "previous_sha256": "03da39eb276b474569825c385969bbf59f1e7ef99bb796d32a2c664a51f57edb",
+      "current_sha256": "ef5d10553da3f35f8f98a3036969d80b07c3e7e81912c89447b9e4fc65ef35fd",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "61d9f3e9c53296248824",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Adamantem Capital",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf",
+          "source_role": "primary_report"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.adamantem.com.au",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://adamantem.com.au/about-us/",
+          "source_field": "Adamantem official company profile",
+          "source_role": "contact_ir",
+          "source_type": "issuer_company_profile",
+          "verified_at": "2026-12-28",
+          "access_mode": "manual_browser_verified",
+          "manual_verification_note": "Official Adamantem Capital company profile page; identity/context only, not a substitute for the sustainability report or financial data."
+        }
+      ],
+      "source_url": "https://adamantem.com.au/insights/",
+      "final_url": "https://adamantem.com.au/insights/",
+      "previous_sha256": "b2e96d2667f8a80058f29c2f2bdb0d171c3c3888cc3cf330f4e75d92026c576c",
+      "current_sha256": "56f726516f2dc9502bbf59131e524fcbad1583c7b574b9aa7a3460b957f0ff41",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "2e513ca723f65b2b9e8e",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "eef3834c8a76aace4f555282e47658ade5db45666eab7decead87341c99cacbb",
+      "current_sha256": "12b18e7c1e5f381985faf2d25cb6d12dd261c1966e48fa2352f06ecc2037b72f",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "8d41cf9d2cec754acf6d",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "official_source"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement."
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "df91a17a51155a8afcf13b607a6c57d0fa6089290db933a56dedd0464db27ef0",
+      "current_sha256": "97d66a903a635bde8f72176a9e89a493e89be64e0e9524c771480d5a206f12d5",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "a9550a81beab0b4b770e",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "National Forestry Cooperative Federation",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.nfcf.or.kr",
+          "source_role": "homepage"
+        }
+      ],
+      "source_url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html",
+      "final_url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&page=%2Fkor%2Fintro%2FManage01.html",
+      "previous_sha256": "b5777b56ec97202944cf9e2c0d789733e4fd74100bbe38ad2d0cfc48830e667e",
+      "current_sha256": "e6515cca25c3d859246285230e55e5778281c09842f920af1c9f3222134d6c0f",
+      "content_type": "text/html; charset=euc-kr",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "0a425ad9ab9d2485555b",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:08:54.803441+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "246cc95c78eceaef80f600b12c291ed48fc1a06003de18ef6a29f38d63674d5d",
+      "current_sha256": "8a51a7b40bface50aeb5c716b970863ca429410a469a4d77f223d9c8b4fb1ccc",
+      "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
       "review_instructions": [
