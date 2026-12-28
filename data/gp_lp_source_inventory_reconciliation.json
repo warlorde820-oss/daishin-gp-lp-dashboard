@@ -639,17 +639,17 @@
     {
       "category": "LP",
       "institution": "Korea Police Mutual Aid Association",
-      "source_field": "Source",
+      "source_field": "Latest LP Report URL",
       "source_role": "official_source",
       "associations": [
         {
           "category": "LP",
           "institution": "Korea Police Mutual Aid Association",
-          "source_field": "Source",
+          "source_field": "Latest LP Report URL",
           "source_role": "official_source"
         }
       ],
-      "url": "https://www.pmaa.or.kr/www/1461131407276/content.do"
+      "url": "https://www.pmaa.or.kr/www/1461131080634/content.do"
     },
     {
       "category": "GP",
@@ -1272,7 +1272,7 @@
       "institution": "Korea Police Mutual Aid Association",
       "baseline_only_urls": [],
       "current_only_urls": [
-        "https://www.pmaa.or.kr/www/1461131407276/content.do"
+        "https://www.pmaa.or.kr/www/1461131080634/content.do"
       ]
     },
     {
