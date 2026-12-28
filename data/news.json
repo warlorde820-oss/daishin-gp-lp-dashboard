@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-27T22:27:59.311468+00:00",
+  "updated_at": "2026-12-28T22:31:54.020473+00:00",
   "items": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50S19RTnlKdXlya3N4UXRZdXpQcVh4OE1XXzhXRDM4SFNtNkxTSkxQSUE4RWJYejFXU2JBUm1YOGxkSlNTOTJXMWNZVUh1QWwzOU9WaFFHQWdDdw?oc=5",
+      "date": "28 Dec 2026",
+      "published_ts": 1798452484.0,
+      "source": "파이낸셜뉴스",
+      "kind": "news",
+      "title_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 파이낸셜뉴스",
+      "desc_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 파이낸셜뉴스",
+      "title_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 파이낸셜뉴스",
+      "desc_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 파이낸셜뉴스"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kc0k2YjgyTnA4YjdUQ2huWENnSk9MVHNmLUdOZzR6MnpscGtpMWxycGl2RUhOSTVYSXNfVnpDb2xjWWVHVGpCQ2F4el9CUVUzbHEtQ2JwT3A3SjA?oc=5",
+      "date": "28 Dec 2026",
+      "published_ts": 1798452480.0,
+      "source": "부산파이낸셜뉴스",
+      "kind": "news",
+      "title_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 부산파이낸셜뉴스",
+      "desc_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 부산파이낸셜뉴스",
+      "title_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 부산파이낸셜뉴스",
+      "desc_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 부산파이낸셜뉴스"
+    },
     {
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sdmlzYTZMUzhaRlhSTklmMkFQbDJtZjNYLTc5QXN2dWJVTFR5SldFZWFIcjBFclBsakQyZTZseVBKTHVwTzV6eEZ2VjlzM3Ita3c?oc=5",
       "date": "23 Dec 2026",
@@ -79,6 +101,17 @@
       "desc_ko": "2027 EMEA Private Capital Outlook: Capital Concentrates at the Top as Divides Deepen PitchBook"
     },
     {
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bVBUNFA2SUFzNlJvczhMb0lxNHJSMnVHbndfV0ZJT0VpNGsxX1ZwaFQwMEt6REpHbFY3RHRyYUxmUGdBa2puMm1yanNqMk5hSGZ2SHpFSTFMd2FUYUE3aG42UU5mTU5pU29pMUpHVnRUYXpHelE0?oc=5",
+      "date": "07 Dec 2026",
+      "published_ts": 1796630400.0,
+      "source": "Fortune Business Insights",
+      "kind": "research",
+      "title_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
+      "desc_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights",
+      "title_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
+      "desc_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights"
+    },
+    {
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1XZmtYY1RQVHYwUV9oaldfcFNzZ2dUSWtBM2g0dFN1M3ptTVhVa0t3bDA1WG1TUHlIYTBYM1dsSGRBTDhlWGhrdDI0ZkczaERXRzBjQXRlU24yb0N4OVdrbVFWX3BiSVI5R1RIZGQyd2VwRG9Vc0thOEZR?oc=5",
       "date": "07 Dec 2026",
       "published_ts": 1796630400.0,
@@ -88,17 +121,6 @@
       "desc_en": "Asset Management Market Size, Share & Future Trends, 2034 Fortune Business Insights",
       "title_ko": "Asset Management Market Size, Share & Future Trends, 2034 - Fortune Business Insights",
       "desc_ko": "Asset Management Market Size, Share & Future Trends, 2034 Fortune Business Insights"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bVBUNFA2SUFzNlJvczhMb0lxNHJSMnVHbndfV0ZJT0VpNGsxX1ZwaFQwMEt6REpHbFY3RHRyYUxmUGdBa2puMm1yanNqMk5hSGZ2SHpFSTFMd2FUYUE3aG42UU5mTU5pU29pMUpHVnRUYXpHelE0?oc=5",
-      "date": "07 Dec 2026",
-      "published_ts": 1796630400.0,
-      "source": "Fortune Business Insights",
-      "kind": "news",
-      "title_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
-      "desc_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights",
-      "title_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
-      "desc_ko": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 Fortune Business Insights"
     },
     {
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdXdLZ2Roc2gzVDB2X1czclFuSG5iTkI2RkxscEVWT3U5aHN0NDFkWUFtWWRhZHFKWjNsaTdwNUxhNWpsT0VWak0xNHdKVWVHZkFPdGRhc1BsUlVSZ2xLdHgzemd6Yk8xNVRYS0RCU0hQRURSRlc5WV9aVk4tLXpWakZRN1MxSUdsUmhRTzQzR25MaTdGdEJwaUl0MzVGbG5yblJIbE56N1FXdF8wMzl2TTUwV21Qem9udncxSzJ1eGFxUm5NYy1PbW5pdHBrLS1xTEZSazNXVmRSZGs?oc=5",
