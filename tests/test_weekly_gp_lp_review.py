@@ -9,7 +9,9 @@ from email.message import Message
 from urllib.error import HTTPError
 from unittest.mock import patch
 
-from scripts.validate_dashboard import dashboard_fact_fields\n\nfrom scripts.weekly_gp_lp_review import (
+from scripts.validate_dashboard import dashboard_fact_fields
+
+from scripts.weekly_gp_lp_review import (
     classify_error,
     clear_stale_error_metadata,
     collect_sources,
