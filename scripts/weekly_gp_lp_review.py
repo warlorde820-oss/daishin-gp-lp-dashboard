@@ -1981,16 +1981,16 @@ def main():
                         f"{access_mode}; verified_at={source.get('verified_at', 'not recorded')}; "
                         f"{manual_note}"
                     )
-            elif manual_verified:
-                manual_url = (
-                    manual_verified_alternative.get("url")
-                    if manual_verified_alternative else source["url"]
-                )
-                print(
-                    f"  PRIMARY SOURCE FAILED [{error_type}], but manually "
-                    f"verified {source['institution']} facts remain reflected "
-                    f"in the dashboard via {manual_url}"
-                )
+                if manual_verified:
+                    manual_url = (
+                        manual_verified_alternative.get("url")
+                        if manual_verified_alternative else source["url"]
+                    )
+                    print(
+                        f"  MANUAL VERIFIED DATA AVAILABLE: "
+                        f"{source['institution']} Q3 facts remain reflected "
+                        f"in the dashboard via {manual_url}"
+                    )
             else:
                 print(
                     f"  PRIMARY SOURCE FAILED [{error_type}], "
