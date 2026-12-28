@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:20:36.402217+00:00",
+  "updated_at": "2026-12-28T01:36:23.771675+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -10818,6 +10818,259 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "8a51a7b40bface50aeb5c716b970863ca429410a469a4d77f223d9c8b4fb1ccc",
       "current_sha256": "63dafd4d621f2c3b212281cca9d2bb70866147f3d3af123b2d7044770e9bceaf",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "4c66bcef533be1c73ba7",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:36:23.771675+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Advent International",
+      "source_field": "Latest GP Report URL",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.adventinternational.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Advent International",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Latest GP Report URL"
+        }
+      ],
+      "source_url": "https://www.adventinternational.com/contact/",
+      "final_url": "https://www.adventinternational.com/contact-us/",
+      "previous_sha256": "16c5ab8a7be3fa5c2ad11b15a1e485eb72c06a96629dae0d8c2ed0f4a5f348df",
+      "current_sha256": "42b7e24370a10fce46fa40aaf84ae108944e6d030468ea6650ee63c946a6d390",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "b0dc4a59d81b7855c2db",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:36:23.771675+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Silver Lake",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "f1da5e01a400a01fd3cdd378fabcb0ab198508a1be2eed0d57752c2bffb2d5aa",
+      "current_sha256": "1dd92517a58ad954885a4320aa5857144910ec31a4827a8faa9d24b83a1ef775",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "3351157b6c8d926b76e8",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:36:23.771675+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "074453331f56ea4d4c8646e4d6872d3d0be068428a197d6721305ae85466cc40",
+      "current_sha256": "9b46243965b75ac3ac166d27bea0f0bb593d427e9f4331b02eefef50c4b346f4",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "487959116185bda34534",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:36:23.771675+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage",
+          "source_type": "official_asset_management_report",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Yellow Umbrella platform: 2026 annual investment plan KRW 34.6012tn; 2025 year-end assets KRW 32.2062tn; 2025 investment return 9.36%."
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "69a86ff290db2aba8994bb1012495ac0e8c60044be2dad078b1378d6cc9e504a",
+      "current_sha256": "dbc162f34f04a3b1c068fdd5f45652eadbe2ba8f639f8513e1b6248848bd475b",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "1a9e8fb6a095d59d305b",
+      "status": "pending_review",
+      "detected_at": "2026-12-28T01:36:23.771675+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "63dafd4d621f2c3b212281cca9d2bb70866147f3d3af123b2d7044770e9bceaf",
+      "current_sha256": "21fe98da78962eec771d827a58433f2efde46b6fc0a7a6cb2f90c21580a5815a",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
