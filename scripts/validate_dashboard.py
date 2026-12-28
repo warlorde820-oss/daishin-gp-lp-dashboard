@@ -160,6 +160,15 @@ def validate_verified_facts(data):
                         f"dashboard metric differs from verified fact: {institution}/{metric['name']}"
                     )
                 if dashboard_field == fields["aum_value"]:
+                    metric_currency = metric.get("currency")
+                    metric_unit = metric.get("unit")
+                    metric_currency_unit = " ".join(
+                        str(part) for part in (metric_currency, metric_unit) if part
+                    )
+                    if metric_currency_unit and row.get("AUM Currency") != metric_currency_unit:
+                        raise ValueError(
+                            f"dashboard AUM currency/unit mismatch: {institution}/{metric['name']}"
+                        )
                     primary_aum = metric_value
             if metric.get("note_contains") and metric["note_contains"] not in note:
                 raise ValueError(

@@ -668,13 +668,65 @@
       },
       {
         "url": "https://www.pmaa.or.kr/www/1461131080634/content.do",
-        "source_field": "Police Mutual Aid Association official fund status",
+        "source_field": "Police Mutual Aid Association official FY2025 fund status",
         "source_role": "official_source",
         "source_type": "institutional_investment_disclosure",
         "verified_at": "2026-12-28",
-        "verification_note": "Official fund-status page; reports 2025 year-end assets and investment-asset breakdown. Historical period, not 2026 realized performance."
+        "verification_note": "Official Police Mutual Aid Association fund-status disclosure reports FY2025 year-end total assets KRW 7.6243tn, investment assets KRW 6.8242tn, and alternative assets KRW 3.4771tn (45.6% of total assets). The source does not disclose a publication date.",
+        "published_at": "not_disclosed",
+        "publication_date_status": "not_disclosed_by_source"
       }
-    ]
+    ],
+    "verified_facts": {
+      "category": "LP",
+      "legal_entity": "Korea Police Mutual Aid Association",
+      "reporting_period": "FY2025",
+      "period_end": "2025-12-31",
+      "period_end_display": "31-Dec-2025",
+      "published_at": "not_disclosed",
+      "publication_date_status": "not_disclosed_by_source",
+      "latest_status": "latest_official_fund_status_available_as_of_2026-12-28",
+      "data_status": "official_historical_year_end_disclosure",
+      "currency": "KRW",
+      "unit": "tn",
+      "dashboard_source_url": "https://www.pmaa.or.kr/www/1461131080634/content.do",
+      "dashboard_source_type": "institutional_investment_disclosure",
+      "authoritative_source_url": "https://www.pmaa.or.kr/www/1461131080634/content.do",
+      "authoritative_source_type": "institutional_investment_disclosure",
+      "metrics": [
+        {
+          "name": "Total assets",
+          "dashboard_field": "Institutional AUM",
+          "value": 7.6243,
+          "currency": "KRW",
+          "unit": "tn",
+          "note_contains": "KRW 7.6243tn"
+        },
+        {
+          "name": "Investment assets",
+          "dashboard_field": "Investment Assets (KRW tn)",
+          "value": 6.8242,
+          "currency": "KRW",
+          "unit": "tn",
+          "note_contains": "KRW 6.8242tn"
+        },
+        {
+          "name": "Alternative assets",
+          "dashboard_field": "Alternative Assets (KRW tn)",
+          "value": 3.4771,
+          "currency": "KRW",
+          "unit": "tn",
+          "note_contains": "KRW 3.4771tn"
+        },
+        {
+          "name": "Alternative assets share of total assets",
+          "dashboard_field": "Alternative Assets (% of Total Assets)",
+          "value": 45.6,
+          "unit": "%",
+          "note_contains": "45.6% of total assets"
+        }
+      ]
+    }
   },
   "The-K Teachers' Credit Union (KTCU)": {
     "identity_terms": [
