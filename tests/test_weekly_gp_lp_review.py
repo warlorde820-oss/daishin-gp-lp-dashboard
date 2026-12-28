@@ -105,6 +105,124 @@ class SourceMonitorTests(unittest.TestCase):
             {"_content_sample": "Korea investment performance and capital markets"},
         ))
 
+    def test_manual_browser_sources_are_not_automatically_fetched(self):
+        source = {
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "url": "https://issuer.example.com/q3-2026.pdf",
+                    "source_role": "official_source",
+                    "source_type": "issuer_quarterly_results_pdf",
+                    "access_mode": "manual_browser_verified",
+                },
+                {
+                    "url": "https://issuer.example.com/contact",
+                    "source_role": "official_source",
+                    "source_type": "issuer_investor_relations",
+                },
+            ],
+        }
+        self.assertEqual(
+            [item["url"] for item in select_fallback_alternatives(source)],
+            [],
+        )
+        self.assertEqual(
+            [item["url"] for item in select_manual_fallback_alternatives(source)],
+            ["https://issuer.example.com/q3-2026.pdf"],
+        )
+
+    def test_manual_verified_fact_match_requires_same_entity_period_and_official_pdf(self):
+        source = {
+            "category": "GP",
+            "institution": "Example Capital",
+            "url": "https://ir.example.com/q3-results",
+            "source_type": "issuer_press_release",
+            "published_at": "2026-10-29",
+            "access_mode": "manual_official_url",
+        }
+        alternative = {
+            "url": "https://ir.example.com/q3-results.pdf",
+            "source_type": "issuer_quarterly_results_pdf",
+            "published_at": "2026-10-29",
+            "access_mode": "manual_browser_verified",
+        }
+        registry = {
+            "Example Capital": {
+                "sources": [
+                    {
+                        "url": source["url"],
+                        "source_role": "official_source",
+                        "source_type": "issuer_press_release",
+                        "published_at": "2026-10-29",
+                    },
+                    {
+                        **alternative,
+                        "source_role": "official_source",
+                    },
+                ],
+                "verified_facts": {
+                    "category": "GP",
+                    "reporting_period": "Q3 2026",
+                    "period_end": "2026-09-30",
+                    "published_at": "2026-10-29",
+                    "latest_status": "latest_verified_q3_2026",
+                    "dashboard_source_url": source["url"],
+                    "dashboard_source_type": "issuer_press_release",
+                    "authoritative_source_url": alternative["url"],
+                    "authoritative_source_type": "issuer_quarterly_results_pdf",
+                    "metrics": [{"name": "AUM", "value": 12.3, "currency": "USD", "unit": "bn"}],
+                },
+            }
+        }
+        self.assertTrue(manual_verified_facts_match(source, registry=registry))
+        self.assertTrue(manual_verified_facts_match(source, alternative, registry))
+        wrong_period = {
+            "Example Capital": {
+                **registry["Example Capital"],
+                "verified_facts": {
+                    **registry["Example Capital"]["verified_facts"],
+                    "period_end": None,
+                },
+            }
+        }
+        self.assertFalse(manual_verified_facts_match(source, registry=wrong_period))
+
+    def test_generic_disclosure_index_is_not_misclassified_as_primary_report(self):
+        self.assertEqual(
+            source_role(
+                "Latest LP Report URL",
+                "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089",
+                "Korea Workers Compensation Service",
+            ),
+            ("official_source", "medium"),
+        )
+        self.assertEqual(
+            source_role(
+                "Latest LP Report URL",
+                "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0089&reportFormRootNo=2020",
+                "Korea Workers Compensation Service",
+            ),
+            ("primary_report", "high"),
+        )
+
+    def test_nested_deadline_preserves_outer_source_exception(self):
+        import time
+
+        started = time.monotonic()
+        with self.assertRaises(ExtractionTimeoutError):
+            run_with_total_timeout(
+                lambda: run_with_total_timeout(
+                    lambda: time.sleep(0.2),
+                    0.5,
+                    timeout_exception=TimeoutError,
+                    timeout_label="Inner request",
+                ),
+                0.02,
+                timeout_exception=ExtractionTimeoutError,
+                timeout_label="Source fingerprint",
+            )
+        self.assertLess(time.monotonic() - started, 0.15)
+
     def test_primary_report_never_uses_secondary_news_as_fallback(self):
         source = {
             "source_role": "primary_report",

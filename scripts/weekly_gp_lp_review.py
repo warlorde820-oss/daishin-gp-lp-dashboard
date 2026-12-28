@@ -341,6 +341,11 @@ PRIMARY_REPORT_SOURCE_TYPES = {
 GENERIC_LIBRARY_PATHS = {
     "quarterly-results", "annual-reports", "reports-sec-filings",
     "financials", "investor-relations", "quarterly-results-and-reports",
+    "organdisclosuredtl.do", "corporatedisclosurelist.do",
+    "list.do", "listpublicann.do", "pubannounce",
+}
+MANUAL_ACCESS_MODES = {
+    "manual_browser_verified", "manual_official_url", "browser_rendered_html",
 }
 REPORT_PATH_MARKERS = (
     "earnings", "quarterly", "annual-report", "financial-results",
@@ -357,6 +362,11 @@ def is_primary_report_url(url, source_type=None):
     parsed = urlparse(url)
     path = parsed.path.lower().rstrip("/")
     final_segment = path.rsplit("/", 1)[-1]
+    query = parsed.query.lower()
+    # Receipt-number and report-form query parameters identify a specific
+    # regulatory disclosure, unlike the generic institution disclosure index.
+    if any(marker in query for marker in ("rcpno=", "reportformrootno=", "reportno=")):
+        return True
     if final_segment in GENERIC_LIBRARY_PATHS:
         return False
     if final_segment in {"contact", "contact-us", "about", "team", "people", "home", "index.html"}:
@@ -365,7 +375,9 @@ def is_primary_report_url(url, source_type=None):
         return True
     if "/archives/edgar/data/" in path:
         return True
-    search_text = f"{path}?{parsed.query}".lower()
+    if final_segment.endswith("list.do") or final_segment.endswith("disclosuredtl.do"):
+        return False
+    search_text = f"{path}?{query}".lower()
     return any(marker in search_text for marker in REPORT_PATH_MARKERS)
 
 
@@ -480,10 +492,14 @@ def select_fallback_alternatives(source):
             continue
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
-        # Secondary news is discovery/corroboration context only. It must
-        # never be fetched as an automatic fallback for any monitored field,
-        # including a homepage/contact URL with a lower source rank.
-        if alternative_role == "secondary_news" or is_secondary_news_url(url):
+        # Secondary news is discovery/corroboration context only. Manually
+        # verified/browser-rendered URLs are handled as provenance records,
+        # not re-fetched by urllib; repeated 403s cannot improve verification.
+        if (
+            alternative_role == "secondary_news"
+            or is_secondary_news_url(url)
+            or item.get("access_mode") in MANUAL_ACCESS_MODES
+        ):
             continue
         # A primary report may fall back only to a registered official
         # source. Generic contact pages and homepages remain ineligible.
@@ -502,6 +518,99 @@ def select_fallback_alternatives(source):
         )
     )
     return selected
+
+
+def select_manual_fallback_alternatives(source):
+    """Return official alternatives that require browser/manual access."""
+    selected = []
+    seen = set()
+    source_role_name = source.get("source_role", "other")
+    source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
+    for item in source.get("alternative_sources", []):
+        if not isinstance(item, dict):
+            continue
+        url = item.get("url")
+        if (
+            not valid_http_url(url)
+            or url == source.get("url")
+            or url in seen
+            or item.get("access_mode") not in MANUAL_ACCESS_MODES
+            or item.get("source_role") == "secondary_news"
+            or is_secondary_news_url(url)
+        ):
+            continue
+        alternative_role = item.get("source_role", "other")
+        alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
+        if alternative_rank < source_rank and not (
+            source_role_name == "primary_report"
+            and alternative_role == "official_source"
+        ):
+            continue
+        seen.add(url)
+        selected.append(item)
+    selected.sort(
+        key=lambda item: (
+            -FALLBACK_ROLE_RANK.get(item.get("source_role", "other"), 0),
+            item.get("url", ""),
+        )
+    )
+    return selected
+
+
+def manual_verified_facts_match(source, alternative=None, registry=None):
+    """Require structured same-entity, same-period facts and a browser-verified PDF."""
+    if not isinstance(registry, dict):
+        return False
+    institution = source.get("institution")
+    entry = registry.get(institution, {})
+    facts = entry.get("verified_facts") if isinstance(entry, dict) else None
+    if not isinstance(facts, dict):
+        return False
+    required = (
+        "category", "reporting_period", "period_end", "published_at",
+        "latest_status", "dashboard_source_url", "dashboard_source_type",
+        "authoritative_source_url", "authoritative_source_type", "metrics",
+    )
+    if any(not facts.get(key) for key in required):
+        return False
+    if facts.get("category") != source.get("category") or not facts.get("metrics"):
+        return False
+
+    records = entry.get("sources", [])
+    dashboard_record = next(
+        (item for item in records
+         if isinstance(item, dict) and item.get("url") == facts["dashboard_source_url"]),
+        None,
+    )
+    authoritative_record = next(
+        (item for item in records
+         if isinstance(item, dict) and item.get("url") == facts["authoritative_source_url"]),
+        None,
+    )
+    if (
+        not dashboard_record
+        or dashboard_record.get("source_type") != facts["dashboard_source_type"]
+        or dashboard_record.get("published_at") != facts["published_at"]
+        or not authoritative_record
+        or authoritative_record.get("source_type") != facts["authoritative_source_type"]
+        or authoritative_record.get("published_at") != facts["published_at"]
+        or authoritative_record.get("access_mode") != "manual_browser_verified"
+    ):
+        return False
+
+    if alternative is not None:
+        return (
+            alternative.get("url") == facts["authoritative_source_url"]
+            and alternative.get("source_type") == facts["authoritative_source_type"]
+            and alternative.get("published_at") == facts["published_at"]
+            and alternative.get("access_mode") == "manual_browser_verified"
+        )
+    return (
+        source.get("url") == facts["dashboard_source_url"]
+        and source.get("source_type") == facts["dashboard_source_type"]
+        and source.get("published_at") == facts["published_at"]
+        and source.get("access_mode") in MANUAL_ACCESS_MODES
+    )
 
 
 def normalize_identity_text(value):
@@ -922,12 +1031,20 @@ def run_with_total_timeout(
     ):
         started = time.monotonic()
         deadline = started + timeout_seconds
+        effective_exception = timeout_exception
+        effective_label = timeout_label
+        effective_budget = timeout_seconds
         if _TOTAL_DEADLINE_STACK:
-            deadline = min(deadline, _TOTAL_DEADLINE_STACK[-1][2])
+            parent = _TOTAL_DEADLINE_STACK[-1]
+            if parent[2] <= deadline:
+                deadline = parent[2]
+                effective_exception = parent[0]
+                effective_label = parent[1]
+                effective_budget = parent[3]
         previous_handler = signal.getsignal(signal.SIGALRM)
         previous_timer = signal.getitimer(signal.ITIMER_REAL)
         _TOTAL_DEADLINE_STACK.append(
-            (timeout_exception, timeout_label, deadline, timeout_seconds)
+            (effective_exception, effective_label, deadline, effective_budget)
         )
         signal.signal(signal.SIGALRM, _total_deadline_signal_handler)
         signal.setitimer(
@@ -1393,7 +1510,11 @@ def main():
 
     print("Loading GP/LP dashboard records...")
     data = load_dashboard_data()
-    sources = apply_registered_fallbacks(collect_sources(data))
+    fallback_registry = read_json(FALLBACK_REGISTRY_FILE, {})
+    sources = apply_registered_fallbacks(
+        collect_sources(data, fallback_registry),
+        fallback_registry,
+    )
 
     print(
         f"GP: {len(data.get('gps', []))}, "
@@ -1449,6 +1570,9 @@ def main():
     fallback_attempts = 0
     fallback_reachable = 0
     fallback_failures = 0
+    manual_access_sources_skipped = 0
+    manual_pending_sources = 0
+    manual_verified_dashboard_institutions = set()
 
     http_errors = 0
     network_errors = 0
@@ -1471,6 +1595,38 @@ def main():
         previous = checksum_map.get(url, {})
         if not isinstance(previous, dict):
             previous = {}
+
+        if source.get("access_mode") in MANUAL_ACCESS_MODES:
+            manual_access_sources_skipped += 1
+            manual_verified = manual_verified_facts_match(
+                source, registry=fallback_registry
+            )
+            manual_status = (
+                "manual_verified_dashboard_data"
+                if manual_verified else "manual_content_not_verified"
+            )
+            if manual_verified:
+                manual_verified_dashboard_institutions.add(source["institution"])
+            else:
+                manual_pending_sources += 1
+            checksum_map[url] = {
+                **previous,
+                "category": source["category"],
+                "institution": source["institution"],
+                "source_field": source["source_field"],
+                "source_role": source.get("source_role", "other"),
+                "manual_access_mode": source.get("access_mode"),
+                "manual_access_status": manual_status,
+                "manual_verified_at": source.get("verified_at"),
+                "last_checked_at": now,
+            }
+            manifest_changed = True
+            print(
+                f"  MANUAL ACCESS SKIPPED [{manual_status}]: {url}; "
+                f"mode={source.get('access_mode')}"
+            )
+            time.sleep(REQUEST_DELAY)
+            continue
 
         try:
             cached_source = source_results.get(url)
@@ -1621,10 +1777,29 @@ def main():
             fallback_ok = False
             fallback_errors = []
             fallback_success_url = None
+            manual_alternatives = select_manual_fallback_alternatives(source)
+            manual_verified_alternative = next(
+                (
+                    item for item in manual_alternatives
+                    if manual_verified_facts_match(
+                        source, item, fallback_registry
+                    )
+                ),
+                None,
+            )
+            manual_verified = bool(
+                manual_verified_alternative
+                or manual_verified_facts_match(
+                    source, registry=fallback_registry
+                )
+            )
+            if manual_verified:
+                manual_verified_dashboard_institutions.add(source["institution"])
+            elif manual_alternatives:
+                manual_pending_sources += 1
 
-            # Use every registered official route, including URLs that are
-            # independently monitored. Cached results prevent duplicate HTTP
-            # requests and let the later primary row reuse an early fallback.
+            # Automated alternatives are fetched once per run. Browser/manual
+            # alternatives are recorded separately and never retried by urllib.
             alternatives = select_fallback_alternatives(source)
             for alternative in alternatives:
                 alt_url = alternative.get("url")
@@ -1761,18 +1936,29 @@ def main():
             current_error = checksum_map.get(url, {})
             if isinstance(current_error, dict):
                 current_error["fallback_attempted"] = bool(alternatives)
+                current_error["manual_alternative_available"] = bool(manual_alternatives)
+                current_error["manual_verified_data_available"] = manual_verified
                 current_error["fallback_status"] = (
                     "reachable_pending_manual_verification" if fallback_ok
+                    else "manual_verified_dashboard_data" if manual_verified
+                    else "manual_content_not_verified" if manual_alternatives
                     else "all_alternatives_failed" if alternatives
                     else "no_alternatives_registered"
                 )
                 current_error["fallback_errors"] = fallback_errors
-                current_error["fallback_success_url"] = fallback_success_url
+                current_error["fallback_success_url"] = (
+                    fallback_success_url
+                    or (
+                        manual_verified_alternative.get("url")
+                        if manual_verified_alternative
+                        else source["url"] if manual_verified else None
+                    )
+                )
                 checksum_map[url] = current_error
                 manifest_changed = True
 
             if not fallback_ok:
-                if alternatives:
+                if not manual_verified and (alternatives or manual_alternatives):
                     fallback_failures += 1
                 errors += 1
                 error_counts[error_type] = error_counts.get(error_type, 0) + 1
@@ -1795,6 +1981,16 @@ def main():
                         f"{access_mode}; verified_at={source.get('verified_at', 'not recorded')}; "
                         f"{manual_note}"
                     )
+            elif manual_verified:
+                manual_url = (
+                    manual_verified_alternative.get("url")
+                    if manual_verified_alternative else source["url"]
+                )
+                print(
+                    f"  PRIMARY SOURCE FAILED [{error_type}], but manually "
+                    f"verified {source['institution']} facts remain reflected "
+                    f"in the dashboard via {manual_url}"
+                )
             else:
                 print(
                     f"  PRIMARY SOURCE FAILED [{error_type}], "
@@ -1841,6 +2037,12 @@ def main():
     print(f"Fallback attempts: {fallback_attempts}")
     print(f"Fallback reachable (identity match; data not verified): {fallback_reachable}")
     print(f"Fallback unresolved: {fallback_failures}")
+    print(
+        "Manual access sources skipped from automated fetch: "
+        f"{manual_access_sources_skipped}; manual sources pending fact validation: "
+        f"{manual_pending_sources}; verified dashboard fact institutions: "
+        f"{len(manual_verified_dashboard_institutions)}"
+    )
     registered_urls = {
         item.get("url"): item
         for source in sources
