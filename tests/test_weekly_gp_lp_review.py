@@ -22,6 +22,7 @@ from scripts.weekly_gp_lp_review import (
     select_fallback_alternatives,
     select_manual_fallback_alternatives,
     manual_verified_facts_match,
+    source_context_for_alternative,
     source_role,
     load_dashboard_data,
     get_retry_after_seconds,
@@ -127,6 +128,71 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(
             [item["url"] for item in select_manual_fallback_alternatives(source)],
             ["https://issuer.example.com/q3-2026.pdf"],
+        )
+
+    def test_shared_official_portal_retains_all_institution_associations(self):
+        shared = "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [
+                    {"LP Name (EN)": "Insurer A", "Latest LP Report URL": shared},
+                    {"LP Name (EN)": "Insurer B", "Latest LP Report URL": shared},
+                ],
+            },
+            registry={},
+        )
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(
+            {item["institution"] for item in sources[0]["associations"]},
+            {"Insurer A", "Insurer B"},
+        )
+        self.assertEqual(sources[0]["association_count"], 2)
+
+    def test_shared_portal_keeps_registry_alternatives_per_institution(self):
+        shared = "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+        registry = {
+            "Insurer A": {
+                "identity_terms": ["보험사A"],
+                "sources": [{
+                    "url": "https://insurer-a.example.com/disclosure",
+                    "source_role": "official_source",
+                    "source_type": "official_management_disclosure",
+                }],
+            },
+            "Insurer B": {
+                "identity_terms": ["보험사B"],
+                "sources": [{
+                    "url": "https://insurer-b.example.com/disclosure",
+                    "source_role": "official_source",
+                    "source_type": "official_management_disclosure",
+                }],
+            },
+        }
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [
+                    {"LP Name (EN)": "Insurer A", "Latest LP Report URL": shared},
+                    {"LP Name (EN)": "Insurer B", "Latest LP Report URL": shared},
+                ],
+            },
+            registry=registry,
+        )
+        attached = apply_registered_fallbacks(sources, registry)[0]
+        pairs = {
+            (item["for_institution"], item["url"])
+            for item in attached["alternative_sources"]
+        }
+        self.assertIn(("Insurer A", "https://insurer-a.example.com/disclosure"), pairs)
+        self.assertIn(("Insurer B", "https://insurer-b.example.com/disclosure"), pairs)
+        b_alt = next(
+            item for item in attached["alternative_sources"]
+            if item.get("for_institution") == "Insurer B"
+        )
+        self.assertEqual(
+            source_context_for_alternative(attached, b_alt)["institution"],
+            "Insurer B",
         )
 
     def test_registry_metadata_enriches_existing_dashboard_alternatives(self):

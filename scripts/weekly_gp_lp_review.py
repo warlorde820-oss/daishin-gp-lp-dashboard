@@ -480,76 +480,85 @@ def is_shared_disclosure_host(host):
 
 
 
-def select_fallback_alternatives(source):
-    """Keep registered alternatives even when they are monitored source rows.
+def source_context_for_alternative(source, alternative):
+    """Resolve a fallback URL to the institution association that registered it."""
+    institution = alternative.get("for_institution") or alternative.get("institution")
+    category = alternative.get("for_category") or alternative.get("category")
+    associations = source.get("associations") or [source]
+    for association in associations:
+        if institution and association.get("institution") != institution:
+            continue
+        if category and association.get("category") != category:
+            continue
+        return {**source, **association}
+    if institution:
+        return {
+            **source,
+            "institution": institution,
+            "category": category or source.get("category"),
+            "identity_terms": alternative.get(
+                "for_identity_terms", source.get("identity_terms", [])
+            ),
+            "source_role": alternative.get(
+                "for_source_role", source.get("source_role", "other")
+            ),
+        }
+    return source
 
-    The result cache in main() ensures a URL is fetched at most once per run.
-    """
+
+def select_fallback_alternatives(source):
+    """Select official fallbacks using the role of their owning institution association."""
     selected = []
     seen = set()
-    source_role_name = source.get("source_role", "other")
-    source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
-
     for item in source.get("alternative_sources", []):
         if not isinstance(item, dict):
             continue
         url = item.get("url")
-        if not valid_http_url(url) or url == source.get("url") or url in seen:
+        context = source_context_for_alternative(source, item)
+        if not valid_http_url(url) or url == source.get("url"):
             continue
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
-        # Secondary news is discovery/corroboration context only. Manually
-        # verified/browser-rendered URLs are handled as provenance records,
-        # not re-fetched by urllib; repeated 403s cannot improve verification.
+        source_role_name = context.get("source_role", "other")
+        source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
         if (
             alternative_role == "secondary_news"
             or is_secondary_news_url(url)
             or item.get("access_mode") in MANUAL_ACCESS_MODES
         ):
             continue
-        # A primary report may fall back only to a registered official
-        # source. Generic contact pages and homepages remain ineligible.
         if alternative_rank < source_rank and not (
             source_role_name == "primary_report"
             and alternative_role == "official_source"
         ):
             continue
-        seen.add(url)
+        key = (url, context.get("institution"))
+        if key in seen:
+            continue
+        seen.add(key)
         selected.append(item)
-
     selected.sort(
         key=lambda item: (
             -FALLBACK_ROLE_RANK.get(item.get("source_role", "other"), 0),
-            item.get("url", "")
+            item.get("url", ""),
+            item.get("for_institution", ""),
         )
     )
     return selected
 
 
-def manual_source_status(access_mode, facts_verified=False):
-    if facts_verified:
-        return "manual_verified_dashboard_data"
-    if access_mode == "manual_browser_verified":
-        return "manual_source_content_verified_fact_review_pending"
-    if access_mode == "browser_rendered_html":
-        return "browser_rendered_content_review_required"
-    return "manual_content_not_verified"
-
-
 def select_manual_fallback_alternatives(source):
-    """Return official alternatives that require browser/manual access."""
+    """Return official browser/manual alternatives with their owning association."""
     selected = []
     seen = set()
-    source_role_name = source.get("source_role", "other")
-    source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
     for item in source.get("alternative_sources", []):
         if not isinstance(item, dict):
             continue
         url = item.get("url")
+        context = source_context_for_alternative(source, item)
         if (
             not valid_http_url(url)
             or url == source.get("url")
-            or url in seen
             or item.get("access_mode") not in MANUAL_ACCESS_MODES
             or item.get("source_role") == "secondary_news"
             or is_secondary_news_url(url)
@@ -557,17 +566,23 @@ def select_manual_fallback_alternatives(source):
             continue
         alternative_role = item.get("source_role", "other")
         alternative_rank = FALLBACK_ROLE_RANK.get(alternative_role, 0)
+        source_role_name = context.get("source_role", "other")
+        source_rank = FALLBACK_ROLE_RANK.get(source_role_name, 0)
         if alternative_rank < source_rank and not (
             source_role_name == "primary_report"
             and alternative_role == "official_source"
         ):
             continue
-        seen.add(url)
+        key = (url, context.get("institution"))
+        if key in seen:
+            continue
+        seen.add(key)
         selected.append(item)
     selected.sort(
         key=lambda item: (
             -FALLBACK_ROLE_RANK.get(item.get("source_role", "other"), 0),
             item.get("url", ""),
+            item.get("for_institution", ""),
         )
     )
     return selected
@@ -685,73 +700,85 @@ def fallback_identity_matches(source, primary_url, alternative, result):
 
 
 def apply_registered_fallbacks(sources, registry=None):
-    """Attach independently verified institution-specific official alternatives.
-
-    The registry is additive: it never overwrites the dashboard's master
-    source fields or silently changes GP/LP facts.
-    """
+    """Attach official alternatives to every institution association for a URL."""
     if registry is None:
         registry = read_json(FALLBACK_REGISTRY_FILE, {})
-
     if not isinstance(registry, dict):
         raise RuntimeError("Official fallback registry must be a JSON object")
 
+    metadata_fields = (
+        "source_role", "source_type", "access_mode", "published_at",
+        "verified_at", "verification_note", "manual_verification_note",
+        "identity_terms",
+    )
     for source in sources:
-        entry = registry.get(source.get("institution"), {})
-        if not isinstance(entry, dict):
-            continue
-
-        identity_terms = list(source.get("identity_terms", []))
-        for term in entry.get("identity_terms", []):
-            if isinstance(term, str) and term.strip() and term not in identity_terms:
-                identity_terms.append(term.strip())
-        source["identity_terms"] = identity_terms
-
+        associations = source.get("associations") or [source]
         alternatives = source.setdefault("alternative_sources", [])
-        # Same-row alternatives are created from dashboard fields before the
-        # registry is attached. Enrich those existing entries first; otherwise
-        # access_mode/manual verification metadata is silently lost and the
-        # scanner re-requests known 403/429/browser-only URLs.
+
         for alternative in alternatives:
             if not isinstance(alternative, dict):
                 continue
-            registered_alternative = next(
+            institution = alternative.get("for_institution") or source.get("institution")
+            entry = registry.get(institution, {})
+            registered = next(
                 (
                     item for item in entry.get("sources", [])
                     if isinstance(item, dict)
                     and item.get("url") == alternative.get("url")
                 ),
                 {},
-            )
-            for metadata_key in (
-                "source_role", "source_type", "access_mode", "published_at",
-                "verified_at", "verification_note", "manual_verification_note",
-                "identity_terms",
-            ):
-                if registered_alternative.get(metadata_key) is not None:
-                    alternative[metadata_key] = registered_alternative[metadata_key]
+            ) if isinstance(entry, dict) else {}
+            for key in metadata_fields:
+                if registered.get(key) is not None:
+                    alternative[key] = registered[key]
 
         seen = {
-            item.get("url")
+            (
+                item.get("url"),
+                item.get("for_institution") or source.get("institution"),
+            )
             for item in alternatives
             if isinstance(item, dict) and item.get("url")
         }
-        for item in entry.get("sources", []):
-            if not isinstance(item, dict):
+        for association in associations:
+            institution = association.get("institution", source.get("institution"))
+            category = association.get("category", source.get("category"))
+            entry = registry.get(institution, {})
+            if not isinstance(entry, dict):
                 continue
-            alternative = dict(item)
-            url = alternative.get("url")
-            if not valid_http_url(url) or url == source.get("url") or url in seen:
-                continue
-            alternative.setdefault("source_field", "Registered official alternative")
-            if is_secondary_news_url(url):
-                alternative["source_role"] = "secondary_news"
-                alternative.setdefault("source_type", "secondary_news_syndication")
-            else:
-                alternative.setdefault("source_role", "official_source")
-            alternatives.append(alternative)
-            seen.add(url)
+            identity_terms = list(association.get("identity_terms", []))
+            for term in entry.get("identity_terms", []):
+                if isinstance(term, str) and term.strip() and term not in identity_terms:
+                    identity_terms.append(term.strip())
+            association["identity_terms"] = identity_terms
 
+            for item in entry.get("sources", []):
+                if not isinstance(item, dict):
+                    continue
+                alternative = dict(item)
+                url = alternative.get("url")
+                if not valid_http_url(url) or url == source.get("url"):
+                    continue
+                alternative.setdefault("source_field", "Registered official alternative")
+                alternative["for_institution"] = institution
+                alternative["for_category"] = category
+                alternative["for_identity_terms"] = identity_terms
+                alternative["for_source_role"] = association.get("source_role", "other")
+                alternative["for_source_field"] = association.get("source_field")
+                if is_secondary_news_url(url):
+                    alternative["source_role"] = "secondary_news"
+                    alternative.setdefault("source_type", "secondary_news_syndication")
+                else:
+                    alternative.setdefault("source_role", "official_source")
+                key = (url, institution)
+                if key in seen:
+                    continue
+                alternatives.append(alternative)
+                seen.add(key)
+
+        if associations:
+            source["identity_terms"] = list(associations[0].get("identity_terms", []))
+            source["association_count"] = len(associations)
     return sources
 
 
@@ -759,11 +786,15 @@ def collect_sources(data, registry=None):
     if registry is None:
         registry = read_json(FALLBACK_REGISTRY_FILE, {})
     sources = []
-    seen = set()
+    source_by_url = {}
     groups = [
         ("GP", data.get("gps", []), GP_NAME_FIELDS, GP_URL_FIELDS),
         ("LP", data.get("lps", []), LP_NAME_FIELDS, LP_URL_FIELDS),
     ]
+    metadata_fields = (
+        "source_type", "access_mode", "verified_at", "published_at",
+        "verification_note", "manual_verification_note",
+    )
     for category, records, name_fields, url_fields in groups:
         for record in records:
             if not isinstance(record, dict):
@@ -773,8 +804,6 @@ def collect_sources(data, registry=None):
                  if record.get(field)),
                 "Unnamed institution"
             )
-            # Cross-host disclosure pages may identify Korean institutions
-            # only by their local-language legal name, not the English label.
             identity_terms = [
                 str(value).strip()
                 for field, value in record.items()
@@ -788,17 +817,17 @@ def collect_sources(data, registry=None):
                 url = record.get(field)
                 if valid_http_url(url):
                     url = url.strip()
-                    if not any(x["url"] == url for x in available):
+                    if not any(item["url"] == url for item in available):
                         role, priority = source_role(
                             field, url=url, institution=name, registry=registry
                         )
-                        available.append({"field": field, "url": url,
-                                          "source_role": role,
-                                          "review_priority": priority})
-            # News coverage is corroboration context, never a primary
-            # monitored source. Filter it before applying the two-URL limit so
-            # a news link in a report field cannot displace an official IR,
-            # disclosure, contact, or homepage URL from the monitored set.
+                        available.append({
+                            "field": field,
+                            "url": url,
+                            "source_role": role,
+                            "review_priority": priority,
+                        })
+
             primary_available = [
                 item for item in available
                 if item["source_role"] != "secondary_news"
@@ -815,15 +844,8 @@ def collect_sources(data, registry=None):
                 registry_entry.get("sources", [])
                 if isinstance(registry_entry, dict) else []
             )
+
             for item in primary_available[:2]:
-                if item["url"] in seen:
-                    continue
-                seen.add(item["url"])
-                alternatives = [
-                    {"source_field": x["field"], "url": x["url"],
-                     "source_role": x["source_role"]}
-                    for x in available if x["url"] != item["url"]
-                ]
                 registered = next(
                     (
                         entry for entry in registry_sources
@@ -831,24 +853,82 @@ def collect_sources(data, registry=None):
                     ),
                     {},
                 )
-                source_record = {
-                    "category": category, "institution": name,
-                    "identity_terms": identity_terms,
-                    "source_field": item["field"], "url": item["url"],
+                association = {
+                    "category": category,
+                    "institution": name,
+                    "identity_terms": list(identity_terms),
+                    "source_field": item["field"],
+                    "url": item["url"],
                     "source_role": item["source_role"],
                     "review_priority": item["review_priority"],
-                    "alternative_sources": alternatives,
                 }
-                for metadata_key in (
-                    "source_type", "access_mode", "verified_at", "published_at",
-                    "verification_note", "manual_verification_note",
-                ):
-                    if registered.get(metadata_key) is not None:
-                        source_record[metadata_key] = registered[metadata_key]
+                for key in metadata_fields:
+                    if registered.get(key) is not None:
+                        association[key] = registered[key]
+
+                association_alternatives = []
+                for other in available:
+                    if other["url"] == item["url"]:
+                        continue
+                    alternative = {
+                        "source_field": other["field"],
+                        "url": other["url"],
+                        "source_role": other["source_role"],
+                        "review_priority": other["review_priority"],
+                        "for_institution": name,
+                        "for_category": category,
+                        "for_identity_terms": list(identity_terms),
+                        "for_source_role": item["source_role"],
+                        "for_source_field": item["field"],
+                    }
+                    registered_alternative = next(
+                        (
+                            entry for entry in registry_sources
+                            if isinstance(entry, dict)
+                            and entry.get("url") == other["url"]
+                        ),
+                        {},
+                    )
+                    for key in metadata_fields:
+                        if registered_alternative.get(key) is not None:
+                            alternative[key] = registered_alternative[key]
+                    association_alternatives.append(alternative)
+
+                existing = source_by_url.get(item["url"])
+                if existing is not None:
+                    associations = existing.setdefault("associations", [])
+                    if not any(
+                        current.get("category") == category
+                        and current.get("institution") == name
+                        for current in associations
+                    ):
+                        associations.append(association)
+                    alt_keys = {
+                        (
+                            alt.get("url"),
+                            alt.get("for_institution") or existing.get("institution"),
+                        )
+                        for alt in existing.get("alternative_sources", [])
+                        if isinstance(alt, dict)
+                    }
+                    for alternative in association_alternatives:
+                        key = (alternative["url"], name)
+                        if key not in alt_keys:
+                            existing.setdefault("alternative_sources", []).append(alternative)
+                            alt_keys.add(key)
+                    existing["association_count"] = len(associations)
+                    continue
+
+                source_record = dict(association)
+                source_record["associations"] = [association]
+                source_record["association_count"] = 1
+                source_record["alternative_sources"] = association_alternatives
+                source_by_url[item["url"]] = source_record
                 sources.append(source_record)
     return sources
 
-def is_html_response(content_type, body):
+
+def is_html_response(def is_html_response(content_type, body):
     ctype = (content_type or "").lower()
     sample = body[:2048].lstrip().lower()
 
@@ -1637,36 +1717,57 @@ def main():
         if not isinstance(previous, dict):
             previous = {}
 
-        if source.get("access_mode") in MANUAL_ACCESS_MODES:
+        associations = source.get("associations") or [source]
+        manual_associations = [
+            association for association in associations
+            if association.get("access_mode") in MANUAL_ACCESS_MODES
+        ]
+        if manual_associations and len(manual_associations) == len(associations):
             manual_access_sources_skipped += 1
-            manual_verified = manual_verified_facts_match(
-                source, registry=fallback_registry
-            )
-            manual_status = manual_source_status(
-                source.get("access_mode"), manual_verified
-            )
-            if manual_verified:
-                manual_verified_dashboard_institutions.add(source["institution"])
-            elif source.get("access_mode") == "manual_browser_verified":
-                manual_source_content_verified += 1
-                manual_fact_validation_pending += 1
-            else:
-                manual_content_pending += 1
+            association_statuses = []
+            for association in manual_associations:
+                context = {**source, **association}
+                manual_verified = manual_verified_facts_match(
+                    context, registry=fallback_registry
+                )
+                manual_status = manual_source_status(
+                    association.get("access_mode"), manual_verified
+                )
+                association_statuses.append({
+                    "category": association.get("category"),
+                    "institution": association.get("institution"),
+                    "source_field": association.get("source_field"),
+                    "access_mode": association.get("access_mode"),
+                    "status": manual_status,
+                    "verified_at": association.get("verified_at"),
+                })
+                if manual_verified:
+                    manual_verified_dashboard_institutions.add(
+                        association["institution"]
+                    )
+                elif association.get("access_mode") == "manual_browser_verified":
+                    manual_source_content_verified += 1
+                    manual_fact_validation_pending += 1
+                else:
+                    manual_content_pending += 1
             checksum_map[url] = {
                 **previous,
                 "category": source["category"],
                 "institution": source["institution"],
+                "associations": association_statuses,
                 "source_field": source["source_field"],
                 "source_role": source.get("source_role", "other"),
-                "manual_access_mode": source.get("access_mode"),
-                "manual_access_status": manual_status,
-                "manual_verified_at": source.get("verified_at"),
+                "manual_access_status": (
+                    association_statuses[0]["status"]
+                    if len(association_statuses) == 1
+                    else "multiple_manual_association_statuses"
+                ),
                 "last_checked_at": now,
             }
             manifest_changed = True
             print(
-                f"  MANUAL ACCESS SKIPPED [{manual_status}]: {url}; "
-                f"mode={source.get('access_mode')}"
+                f"  MANUAL ACCESS SKIPPED: {url}; "
+                f"associations={len(association_statuses)}"
             )
             time.sleep(REQUEST_DELAY)
             continue
@@ -1825,19 +1926,35 @@ def main():
                 (
                     item for item in manual_alternatives
                     if manual_verified_facts_match(
-                        source, item, fallback_registry
+                        source_context_for_alternative(source, item),
+                        item,
+                        fallback_registry,
+                    )
+                ),
+                None,
+            )
+            manual_verified_context = next(
+                (
+                    {**source, **association}
+                    for association in (source.get("associations") or [source])
+                    if manual_verified_facts_match(
+                        {**source, **association},
+                        registry=fallback_registry,
                     )
                 ),
                 None,
             )
             manual_verified = bool(
-                manual_verified_alternative
-                or manual_verified_facts_match(
-                    source, registry=fallback_registry
-                )
+                manual_verified_alternative or manual_verified_context
             )
             if manual_verified:
-                manual_verified_dashboard_institutions.add(source["institution"])
+                verified_context = (
+                    source_context_for_alternative(source, manual_verified_alternative)
+                    if manual_verified_alternative else manual_verified_context
+                )
+                manual_verified_dashboard_institutions.add(
+                    verified_context["institution"]
+                )
             manual_content_verified_alternative = next(
                 (
                     item for item in manual_alternatives
@@ -1868,7 +1985,6 @@ def main():
                 alt_previous = checksum_map.get(alt_url, {})
                 if not isinstance(alt_previous, dict):
                     alt_previous = {}
-                fallback_attempts += 1
                 try:
                     cached_alternative = source_results.get(alt_url)
                     if cached_alternative:
@@ -1876,6 +1992,7 @@ def main():
                             raise cached_alternative["error"]
                         alt_result = cached_alternative["result"]
                     else:
+                        fallback_attempts += 1
                         alt_result = run_with_total_timeout(
                             lambda: fetch_fingerprint(alt_url),
                             MAX_TOTAL_SOURCE_SECONDS,
@@ -1886,8 +2003,11 @@ def main():
                             "ok": True, "result": alt_result
                         }
 
+                    alternative_context = source_context_for_alternative(
+                        source, alternative
+                    )
                     if not fallback_identity_matches(
-                        source, url, alternative, alt_result
+                        alternative_context, url, alternative, alt_result
                     ):
                         raise RuntimeError(
                             "fallback_identity_mismatch: extracted content "
@@ -1897,8 +2017,8 @@ def main():
                     alt_current = clear_stale_error_metadata({
                         **alt_previous,
                         **alt_result,
-                        "category": source["category"],
-                        "institution": source["institution"],
+                        "category": alternative_context["category"],
+                        "institution": alternative_context["institution"],
                         "source_field": alternative.get("source_field", "alternative"),
                         "last_error": None,
                         "last_error_type": None
