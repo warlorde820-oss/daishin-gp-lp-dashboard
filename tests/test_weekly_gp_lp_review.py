@@ -129,6 +129,69 @@ class SourceMonitorTests(unittest.TestCase):
             ["https://issuer.example.com/q3-2026.pdf"],
         )
 
+    def test_registry_metadata_enriches_existing_dashboard_alternatives(self):
+        url = "https://issuer.example.com/q3-2026.pdf"
+        source = {
+            "category": "GP",
+            "institution": "Example Capital",
+            "url": "https://issuer.example.com/q3-results",
+            "source_role": "primary_report",
+            "alternative_sources": [{
+                "url": url,
+                "source_role": "official_source",
+                "source_field": "Source",
+            }],
+        }
+        registry = {
+            "Example Capital": {
+                "identity_terms": ["Example Capital"],
+                "sources": [{
+                    "url": url,
+                    "source_role": "official_source",
+                    "source_type": "issuer_quarterly_results_pdf",
+                    "access_mode": "manual_browser_verified",
+                    "published_at": "2026-10-29",
+                    "verified_at": "2026-12-28",
+                }],
+            }
+        }
+        attached = apply_registered_fallbacks([source], registry)[0]
+        alternative = attached["alternative_sources"][0]
+        self.assertEqual(alternative["access_mode"], "manual_browser_verified")
+        self.assertEqual(alternative["source_type"], "issuer_quarterly_results_pdf")
+        self.assertNotIn(url, {
+            item["url"] for item in select_fallback_alternatives(attached)
+        })
+        self.assertIn(url, {
+            item["url"] for item in select_manual_fallback_alternatives(attached)
+        })
+
+    def test_nonfinancial_pdf_is_not_primary_without_verified_report_type(self):
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf",
+                "Adamantem",
+            ),
+            ("official_source", "medium"),
+        )
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://issuer.example.com/download?id=abc",
+                "Example Capital",
+                registry={
+                    "Example Capital": {
+                        "sources": [{
+                            "url": "https://issuer.example.com/download?id=abc",
+                            "source_type": "issuer_quarterly_results_pdf",
+                        }]
+                    }
+                },
+            ),
+            ("primary_report", "high"),
+        )
+
     def test_manual_verified_fact_match_requires_same_entity_period_and_official_pdf(self):
         source = {
             "category": "GP",

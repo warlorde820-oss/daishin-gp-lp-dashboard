@@ -341,8 +341,8 @@
         "source_type": "issuer_market_report_pdf",
         "published_at": "2026-12-02",
         "verified_at": "2026-12-28",
-        "verification_note": "Official Neuberger-hosted PDF; reports Q3 2026 preliminary valuation changes based on 339 reporting funds out of 478 in the sample. Buyout average +1.9%, venture average +2.6% in USD. PDF endpoint provides an alternative to the 429-prone HTML insights page.",
-        "access_mode": "manual_official_url",
+        "verification_note": "Browser-opened official 18-page Neuberger Private Markets PDF. Title: Q3 2026 Valuation Summary & Analysis; dated November 2026, data as of 23-Nov-2026. Sample: 339 of 478 funds; Q3 average unrealized-value change +1.9% USD for buyout and +2.6% USD for venture. Market valuation analysis, not Neuberger firm AUM or a substitute for GP financial facts.",
+        "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official Neuberger Berman issuer report and PDF URLs; automated scanner returned HTTP 429 rate limiting. The source is not replaced by news coverage; financial figures remain pending direct document extraction."
       }
     ]
@@ -930,10 +930,9 @@
         "source_field": "AIG Korea regular management disclosure page",
         "source_role": "official_source",
         "source_type": "official_management_disclosure",
-        "published_at": "2026-12-26",
         "verified_at": "2026-12-28",
-        "verification_note": "Official AIG Korea regular disclosure page; alternative to the TLS-failing route.",
-        "access_mode": "manual_official_url",
+        "verification_note": "Browser-opened official AIG Korea regular management disclosure index. Page title is 정기공시실 목록 and identifies AIG손해보험; this is an index page, not an extracted quarterly financial statement.",
+        "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official AIG Korea management-disclosure URLs and KNIA portal are selected as institutional sources; automated scanner returned TLS/network errors. The H1 2026 figures in Metro Seoul remain secondary only and are not verified as official financial statements."
       },
       {
@@ -941,10 +940,9 @@
         "source_field": "AIG Korea ad hoc management disclosure page",
         "source_role": "official_source",
         "source_type": "official_management_disclosure",
-        "published_at": "2026-12-26",
         "verified_at": "2026-12-28",
-        "verification_note": "Official AIG Korea ad hoc disclosure page; search index lists Q3 2026 shareholder-related disclosure.",
-        "access_mode": "manual_official_url",
+        "verification_note": "Browser-opened official AIG Korea ad hoc management disclosure index. Page title is 수시공시실 목록 and identifies AIG손해보험; this is an index page, not an extracted quarterly financial statement.",
+        "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official AIG Korea management-disclosure URLs and KNIA portal are selected as institutional sources; automated scanner returned TLS/network errors. The H1 2026 figures in Metro Seoul remain secondary only and are not verified as official financial statements."
       },
       {
