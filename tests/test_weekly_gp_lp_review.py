@@ -711,7 +711,12 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertLessEqual(len(links), 1)
         self.assertTrue(all(url.startswith("https://example.com/") for url in links))
         self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
-        self.assertIn("https://example.com/reports/annual-report.pdf", links)
+        # With a one-document budget, current financial results outrank an
+        # annual report and generic disclosure attachments.
+        self.assertEqual(
+            links,
+            ["https://example.com/files/financial-results.pdf"],
+        )
 
     def test_dashboard_separates_gp_news_syndication_from_official_release(self):
         data = load_dashboard_data()
