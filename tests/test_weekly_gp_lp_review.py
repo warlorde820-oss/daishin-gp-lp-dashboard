@@ -588,19 +588,29 @@ class SourceMonitorTests(unittest.TestCase):
             alternative = next(item for item in entry["sources"] if item["url"] == url)
             self.assertEqual(alternative["source_role"], "official_source")
             self.assertEqual(alternative["published_at"], published_at)
+            primary = next(item for item in entry["sources"] if item["url"] == primary_urls[institution])
             attached = apply_registered_fallbacks(
                 [{
+                    "category": "GP",
                     "institution": institution,
                     "url": primary_urls[institution],
                     "source_role": "primary_report",
+                    "source_type": primary["source_type"],
+                    "published_at": primary["published_at"],
+                    "access_mode": primary["access_mode"],
                     "alternative_sources": [],
                 }],
                 registry=registry,
             )
-            selected_urls = {
+            automatic_urls = {
                 item["url"] for item in select_fallback_alternatives(attached[0])
             }
-            self.assertIn(url, selected_urls)
+            manual_alternatives = select_manual_fallback_alternatives(attached[0])
+            manual_urls = {item["url"] for item in manual_alternatives}
+            self.assertNotIn(url, automatic_urls)
+            self.assertIn(url, manual_urls)
+            selected = next(item for item in manual_alternatives if item["url"] == url)
+            self.assertTrue(manual_verified_facts_match(attached[0], selected, registry))
 
     def test_news_media_hosts_are_secondary_even_if_registry_says_official(self):
         news_url = "https://www.prnewswire.com/news-releases/example-issuer-release-302000001.html"
