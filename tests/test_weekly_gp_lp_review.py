@@ -22,6 +22,7 @@ from scripts.weekly_gp_lp_review import (
     select_fallback_alternatives,
     select_manual_fallback_alternatives,
     manual_verified_facts_match,
+    source_context_for_alternative,
     source_role,
     load_dashboard_data,
     get_retry_after_seconds,
@@ -220,6 +221,249 @@ class SourceMonitorTests(unittest.TestCase):
                 timeout_label="Source fingerprint",
             )
         self.assertLess(time.monotonic() - started, 0.15)
+
+    def test_manual_browser_sources_are_not_automatically_fetched(self):
+        source = {
+            "source_role": "primary_report",
+            "alternative_sources": [
+                {
+                    "url": "https://issuer.example.com/q3-2026.pdf",
+                    "source_role": "official_source",
+                    "source_type": "issuer_quarterly_results_pdf",
+                    "access_mode": "manual_browser_verified",
+                },
+                {
+                    "url": "https://issuer.example.com/contact",
+                    "source_role": "contact_ir",
+                    "source_type": "issuer_investor_relations",
+                },
+            ],
+        }
+        self.assertEqual(
+            [item["url"] for item in select_fallback_alternatives(source)],
+            [],
+        )
+        self.assertEqual(
+            [item["url"] for item in select_manual_fallback_alternatives(source)],
+            ["https://issuer.example.com/q3-2026.pdf"],
+        )
+
+    def test_manual_verified_fact_match_requires_same_entity_period_and_official_pdf(self):
+        source = {
+            "category": "GP",
+            "institution": "Example Capital",
+            "url": "https://ir.example.com/q3-results",
+            "source_type": "issuer_press_release",
+            "published_at": "2026-10-29",
+            "access_mode": "manual_official_url",
+        }
+        alternative = {
+            "url": "https://ir.example.com/q3-results.pdf",
+            "source_type": "issuer_quarterly_results_pdf",
+            "published_at": "2026-10-29",
+            "access_mode": "manual_browser_verified",
+        }
+        registry = {
+            "Example Capital": {
+                "sources": [
+                    {
+                        "url": source["url"],
+                        "source_role": "official_source",
+                        "source_type": "issuer_press_release",
+                        "published_at": "2026-10-29",
+                    },
+                    {**alternative, "source_role": "official_source"},
+                ],
+                "verified_facts": {
+                    "category": "GP",
+                    "reporting_period": "Q3 2026",
+                    "period_end": "2026-09-30",
+                    "published_at": "2026-10-29",
+                    "latest_status": "latest_verified_q3_2026",
+                    "dashboard_source_url": source["url"],
+                    "dashboard_source_type": "issuer_press_release",
+                    "authoritative_source_url": alternative["url"],
+                    "authoritative_source_type": "issuer_quarterly_results_pdf",
+                    "metrics": [{"name": "AUM", "value": 12.3, "currency": "USD", "unit": "bn"}],
+                },
+            }
+        }
+        self.assertTrue(manual_verified_facts_match(source, registry=registry))
+        self.assertTrue(manual_verified_facts_match(source, alternative, registry))
+        wrong_period = {
+            "Example Capital": {
+                **registry["Example Capital"],
+                "verified_facts": {
+                    **registry["Example Capital"]["verified_facts"],
+                    "period_end": None,
+                },
+            }
+        }
+        self.assertFalse(manual_verified_facts_match(source, registry=wrong_period))
+
+    def test_generic_disclosure_index_is_not_misclassified_as_primary_report(self):
+        self.assertEqual(
+            source_role(
+                "Latest LP Report URL",
+                "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0089",
+                "Korea Workers Compensation Service",
+            ),
+            ("official_source", "medium"),
+        )
+        self.assertEqual(
+            source_role(
+                "Latest LP Report URL",
+                "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0089&reportFormRootNo=2020",
+                "Korea Workers Compensation Service",
+            ),
+            ("primary_report", "high"),
+        )
+
+    def test_nested_deadline_preserves_outer_source_exception(self):
+        import time
+
+        started = time.monotonic()
+        with self.assertRaises(ExtractionTimeoutError):
+            run_with_total_timeout(
+                lambda: run_with_total_timeout(
+                    lambda: time.sleep(0.2),
+                    0.5,
+                    timeout_exception=TimeoutError,
+                    timeout_label="Inner request",
+                ),
+                0.02,
+                timeout_exception=ExtractionTimeoutError,
+                timeout_label="Source fingerprint",
+            )
+        self.assertLess(time.monotonic() - started, 0.15)
+
+    def test_registry_metadata_enriches_existing_dashboard_alternatives(self):
+        url = "https://issuer.example.com/q3-2026.pdf"
+        source = {
+            "category": "GP",
+            "institution": "Example Capital",
+            "url": "https://issuer.example.com/q3-results",
+            "source_role": "primary_report",
+            "alternative_sources": [{
+                "url": url,
+                "source_role": "official_source",
+                "source_field": "Source",
+            }],
+        }
+        registry = {
+            "Example Capital": {
+                "identity_terms": ["Example Capital"],
+                "sources": [{
+                    "url": url,
+                    "source_role": "official_source",
+                    "source_type": "issuer_quarterly_results_pdf",
+                    "access_mode": "manual_browser_verified",
+                    "published_at": "2026-10-29",
+                    "verified_at": "2026-12-28",
+                }],
+            }
+        }
+        attached = apply_registered_fallbacks([source], registry)[0]
+        alternative = attached["alternative_sources"][0]
+        self.assertEqual(alternative["access_mode"], "manual_browser_verified")
+        self.assertEqual(alternative["source_type"], "issuer_quarterly_results_pdf")
+        self.assertNotIn(url, {
+            item["url"] for item in select_fallback_alternatives(attached)
+        })
+        self.assertIn(url, {
+            item["url"] for item in select_manual_fallback_alternatives(attached)
+        })
+
+    def test_nonfinancial_pdf_is_not_primary_without_verified_report_type(self):
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://adamantem.com.au/wp-content/uploads/2026/10/Sustainability-Report-2026.pdf",
+                "Adamantem",
+            ),
+            ("official_source", "medium"),
+        )
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://issuer.example.com/download?id=abc",
+                "Example Capital",
+                registry={
+                    "Example Capital": {
+                        "sources": [{
+                            "url": "https://issuer.example.com/download?id=abc",
+                            "source_type": "issuer_quarterly_results_pdf",
+                        }]
+                    }
+                },
+            ),
+            ("primary_report", "high"),
+        )
+
+    def test_shared_official_portal_retains_all_institution_associations(self):
+        shared = "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [
+                    {"LP Name (EN)": "Insurer A", "Latest LP Report URL": shared},
+                    {"LP Name (EN)": "Insurer B", "Latest LP Report URL": shared},
+                ],
+            },
+            registry={},
+        )
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(
+            {item["institution"] for item in sources[0]["associations"]},
+            {"Insurer A", "Insurer B"},
+        )
+        self.assertEqual(sources[0]["association_count"], 2)
+
+    def test_shared_portal_keeps_registry_alternatives_per_institution(self):
+        shared = "https://pub.insure.or.kr/mngtDis/mngtDis/list.do"
+        registry = {
+            "Insurer A": {
+                "identity_terms": ["보험사A"],
+                "sources": [{
+                    "url": "https://insurer-a.example.com/disclosure",
+                    "source_role": "official_source",
+                    "source_type": "official_management_disclosure",
+                }],
+            },
+            "Insurer B": {
+                "identity_terms": ["보험사B"],
+                "sources": [{
+                    "url": "https://insurer-b.example.com/disclosure",
+                    "source_role": "official_source",
+                    "source_type": "official_management_disclosure",
+                }],
+            },
+        }
+        sources = collect_sources(
+            {
+                "gps": [],
+                "lps": [
+                    {"LP Name (EN)": "Insurer A", "Latest LP Report URL": shared},
+                    {"LP Name (EN)": "Insurer B", "Latest LP Report URL": shared},
+                ],
+            },
+            registry=registry,
+        )
+        attached = apply_registered_fallbacks(sources, registry)[0]
+        pairs = {
+            (item["for_institution"], item["url"])
+            for item in attached["alternative_sources"]
+        }
+        self.assertIn(("Insurer A", "https://insurer-a.example.com/disclosure"), pairs)
+        self.assertIn(("Insurer B", "https://insurer-b.example.com/disclosure"), pairs)
+        b_alt = next(
+            item for item in attached["alternative_sources"]
+            if item.get("for_institution") == "Insurer B"
+        )
+        self.assertEqual(
+            source_context_for_alternative(attached, b_alt)["institution"],
+            "Insurer B",
+        )
 
     def test_primary_report_never_uses_secondary_news_as_fallback(self):
         source = {
