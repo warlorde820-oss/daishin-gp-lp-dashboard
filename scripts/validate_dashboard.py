@@ -59,12 +59,86 @@ def extract_data(html):
                 return json.loads(html[start:index + 1])
     raise ValueError("Unterminated DATA block")
 
+
+def validate_verified_facts(data):
+    registry = json.loads(
+        (ROOT / "data" / "gp_lp_official_fallbacks.json").read_text(encoding="utf-8")
+    )
+    verified = 0
+    for institution, entry in registry.items():
+        facts = entry.get("verified_facts") if isinstance(entry, dict) else None
+        if not facts:
+            continue
+        group = "gps" if facts.get("category") == "GP" else "lps"
+        name_fields = ("GP Name",) if group == "gps" else ("LP Name (EN)", "LP Name")
+        row = next(
+            (
+                item for item in data.get(group, [])
+                if any(item.get(field) == institution for field in name_fields)
+            ),
+            None,
+        )
+        if row is None:
+            raise ValueError(f"verified facts have no dashboard row: {institution}")
+        if row.get("Latest GP Report URL") != facts.get("dashboard_source_url"):
+            raise ValueError(f"dashboard source URL differs from verified facts: {institution}")
+        if row.get("Latest GP Report Date") != facts.get("published_at"):
+            raise ValueError(f"dashboard publication date differs from verified facts: {institution}")
+        if row.get("AUM Currency") != "USD bn":
+            raise ValueError(f"dashboard AUM currency/unit mismatch: {institution}")
+        if row.get("AUM As Of") != facts.get("period_end_display"):
+            raise ValueError(f"dashboard AUM period mismatch: {institution}")
+        note = " ".join(str(row.get(key, "")) for key in (
+            "Source / Verification Note", "Latest GP Report Note"
+        ))
+        if facts.get("reporting_period") not in note or facts.get("period_end_display") not in note:
+            raise ValueError(f"dashboard note omits reporting period/date: {institution}")
+        dashboard_value = row.get("Firm AUM (USD bn)", row.get("AUM"))
+        try:
+            actual_value = float(str(dashboard_value).replace(",", ""))
+        except (TypeError, ValueError):
+            raise ValueError(f"dashboard AUM is not numeric: {institution}")
+        for metric in facts.get("metrics", []):
+            if metric.get("dashboard_field"):
+                metric_value = row.get(metric["dashboard_field"])
+                try:
+                    metric_value = float(str(metric_value).replace(",", ""))
+                except (TypeError, ValueError):
+                    raise ValueError(f"dashboard metric is not numeric: {institution}/{metric['name']}")
+                if abs(metric_value - float(metric["value"])) > 1e-6:
+                    raise ValueError(f"dashboard metric differs from verified fact: {institution}/{metric['name']}")
+            if metric.get("name") == "Firmwide AUM" and abs(actual_value - float(metric["value"])) > 1e-6:
+                raise ValueError(f"dashboard AUM differs from verified fact: {institution}")
+            if metric.get("note_contains") and metric["note_contains"] not in note:
+                raise ValueError(f"dashboard provenance note omits verified metric: {institution}/{metric['name']}")
+        sources = entry.get("sources", [])
+        for source_key, type_key in (
+            ("dashboard_source_url", "dashboard_source_type"),
+            ("authoritative_source_url", "authoritative_source_type"),
+        ):
+            source_url = facts.get(source_key)
+            source_type = facts.get(type_key)
+            source_record = next(
+                (item for item in sources if item.get("url") == source_url),
+                None,
+            )
+            if (
+                source_record is None
+                or source_record.get("source_role") == "secondary_news"
+                or source_record.get("source_type") != source_type
+                or source_record.get("published_at") != facts.get("published_at")
+            ):
+                raise ValueError(f"verified official provenance missing or mismatched: {institution}/{source_key}")
+        verified += 1
+    return verified
+
 def validate():
     html = INDEX.read_text(encoding="utf-8")
     parser = ScriptCollector()
     parser.feed(html)
     parser.close()
     data = extract_data(html)
+    verified_facts = validate_verified_facts(data)
     for declaration in ("const GP_COLS", "const LP_COLS"):
         start = html.find(declaration)
         if start < 0:
@@ -85,11 +159,11 @@ def validate():
         result = subprocess.run([node, "--check", "--input-type=module", "-"], input=script, text=True, capture_output=True)
         if result.returncode:
             raise RuntimeError(f"inline JavaScript block {index} failed syntax check: {result.stderr.strip()}")
-    return len(parser.scripts), len(data.get("gps", [])), len(data.get("lps", []))
+    return len(parser.scripts), len(data.get("gps", [])), len(data.get("lps", [])), verified_facts
 
 def main():
-    scripts, gps, lps = validate()
-    print(f"DASHBOARD STATIC VALIDATION PASSED: {gps} GP rows; {lps} LP rows; {scripts} inline JS blocks; DATA JSON, HTML parser, and secondary-news provenance columns verified.")
+    scripts, gps, lps, verified_facts = validate()
+    print(f"DASHBOARD STATIC VALIDATION PASSED: {gps} GP rows; {lps} LP rows; {scripts} inline JS blocks; {verified_facts} verified quarterly fact sets match the rendered dashboard and official provenance.")
 
 if __name__ == "__main__":
     main()

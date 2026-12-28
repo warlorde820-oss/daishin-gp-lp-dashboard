@@ -8,6 +8,8 @@ on:
       - "data/gp_lp_source_checksums.json"
       - "data/gp_lp_review_queue.json"
       - "data/gp_lp_source_inventory_reconciliation.json"
+  # GitHub schedule events run only from the repository default branch.
+  # This PR branch is validated on push or by an authorized manual dispatch.
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -17,7 +19,7 @@ permissions:
 
 concurrency:
   group: weekly-gp-lp-source-review
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   review-sources:

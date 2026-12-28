@@ -38,10 +38,10 @@ FALLBACK_REGISTRY_FILE = ROOT / "data" / "gp_lp_official_fallbacks.json"
 MAX_BYTES = 16 * 1024 * 1024
 MAX_PDF_BYTES = 64 * 1024 * 1024
 MAX_PDF_PAGES = 80
-MAX_LINKED_PDFS = 3
+MAX_LINKED_PDFS = 1
 REQUEST_TIMEOUT = 8
 MAX_TOTAL_REQUEST_SECONDS = 10
-MAX_TOTAL_SOURCE_SECONDS = 20
+MAX_TOTAL_SOURCE_SECONDS = 40
 REQUEST_DELAY = 0.25
 MAX_RETRIES = 2
 RETRY_BASE_SECONDS = 2
@@ -324,34 +324,89 @@ def clear_stale_error_metadata(record):
     return record
 
 
+PRIMARY_REPORT_SOURCE_TYPES = {
+    "issuer_press_release",
+    "issuer_quarterly_results_pdf",
+    "issuer_quarterly_results_presentation_pdf",
+    "issuer_earnings_presentation",
+    "issuer_annual_report_pdf",
+    "issuer_annual_report",
+    "annual_report_pdf",
+    "official_regulatory_filing",
+    "official_disclosure_document",
+    "issuer_distributed_press_release",
+    "issuer_earnings_release",
+    "issuer_financial_results",
+}
+GENERIC_LIBRARY_PATHS = {
+    "quarterly-results", "annual-reports", "reports-sec-filings",
+    "financials", "investor-relations", "quarterly-results-and-reports",
+}
+REPORT_PATH_MARKERS = (
+    "earnings", "quarterly", "annual-report", "financial-results",
+    "financial-report", "results", "disclosure", "reportformrootno",
+    "10-k", "10-q", "8-k", "ex991", "exhibit-99",
+)
+
+
+def is_primary_report_url(url, source_type=None):
+    if source_type in PRIMARY_REPORT_SOURCE_TYPES:
+        return True
+    if not url:
+        return False
+    parsed = urlparse(url)
+    path = parsed.path.lower().rstrip("/")
+    final_segment = path.rsplit("/", 1)[-1]
+    if final_segment in GENERIC_LIBRARY_PATHS:
+        return False
+    if final_segment in {"contact", "contact-us", "about", "team", "people", "home", "index.html"}:
+        return False
+    if path.endswith((".pdf", ".xlsx", ".xls", ".docx")):
+        return True
+    if "/archives/edgar/data/" in path:
+        return True
+    search_text = f"{path}?{parsed.query}".lower()
+    return any(marker in search_text for marker in REPORT_PATH_MARKERS)
+
+
 def source_role(field, url=None, institution=None, registry=None):
-    # Syndication and news-media hosts remain secondary even if a registry
-    # entry or dashboard field labels the link as an issuer release.
+    """Classify the actual URL/document, not just its dashboard column label."""
     if url and is_secondary_news_url(url):
         return "secondary_news", "low"
 
-    # The dashboard field label is not proof of the URL publisher. A URL
-    # explicitly registered as secondary news must retain that provenance
-    # even when it appears in a "Latest ... Report URL" or "Source" field.
+    registered = {}
     if url and institution and isinstance(registry, dict):
         entry = registry.get(institution, {})
         if isinstance(entry, dict):
-            for item in entry.get("sources", []):
-                if (
-                    isinstance(item, dict)
-                    and item.get("url") == url
-                    and item.get("source_role") == "secondary_news"
-                ):
-                    return "secondary_news", "low"
+            registered = next(
+                (
+                    item for item in entry.get("sources", [])
+                    if isinstance(item, dict) and item.get("url") == url
+                ),
+                {},
+            )
+    if registered.get("source_role") == "secondary_news":
+        return "secondary_news", "low"
 
-    if field in ("Latest GP Report URL", "Latest LP Report URL"):
+    source_type = registered.get("source_type")
+    if is_primary_report_url(url, source_type):
         return "primary_report", "high"
-    if field == "Source":
-        return "official_source", "medium"
-    if field in ("Public Contact / IR Page", "Source / Contact Page"):
-        return "contact_ir", "low"
+
     if field in ("Homepage", "Website"):
         return "homepage", "low"
+    if field in ("Public Contact / IR Page", "Source / Contact Page"):
+        return "contact_ir", "low"
+
+    if url:
+        path = urlparse(url).path.lower().rstrip("/")
+        final_segment = path.rsplit("/", 1)[-1]
+        if final_segment in {"contact", "contact-us", "about", "team", "people"}:
+            return "contact_ir", "low"
+        if not path or path == "/":
+            return "homepage", "low"
+
+    if field in ("Latest GP Report URL", "Latest LP Report URL", "Source"):
+        return "official_source", "medium"
     return "other", "medium"
 
 
@@ -449,35 +504,59 @@ def select_fallback_alternatives(source):
     return selected
 
 
-def fallback_identity_matches(source, primary_url, alternative, result):
-    """Require evidence that a cross-host fallback belongs to the same entity."""
-    alternative_url = alternative.get("url", "")
-    primary_host = (urlparse(primary_url).hostname or "").lower()
-    alternative_host = (urlparse(alternative_url).hostname or "").lower()
-    # Shared regulatory/industry portals host records for many unrelated
-    # institutions. Same-host alone is not proof of legal-entity identity.
-    if (
-        primary_host
-        and primary_host == alternative_host
-        and not is_shared_disclosure_host(primary_host)
-    ):
-        return True
+def normalize_identity_text(value):
+    return " ".join(re.findall(r"[a-z0-9가-힣]+", str(value or "").casefold()))
 
-    sample = str(result.get("_content_sample", "")).casefold()
+
+def fallback_identity_matches(source, primary_url, alternative, result):
+    """Require an institution-specific identity signal in host or extracted text."""
+    alternative_url = alternative.get("url", "")
+    alternative_host = (urlparse(alternative_url).hostname or "").casefold()
+    sample = normalize_identity_text(result.get("_content_sample", ""))
+    sample_tokens = set(sample.split())
     identity_values = [
         source.get("institution", ""),
         *source.get("identity_terms", []),
     ]
-    tokens = []
+
+    # A brand-bearing issuer host can identify a same-entity page without
+    # repeating the brand in every navigation fragment. Generic shared hosts
+    # (SEC, ALIO, DART, industry portals) never receive this shortcut.
+    if alternative_host and not is_shared_disclosure_host(alternative_host):
+        host_parts = re.split(r"[.\\-]", alternative_host)
+        legal_suffixes = {
+            "inc", "corp", "co", "ltd", "limited", "mgmt",
+            "management", "capital", "group", "partners", "holdings",
+        }
+        for value in identity_values:
+            alias_tokens = [
+                token for token in re.findall(r"[a-z0-9]+", str(value).casefold())
+                if len(token) >= 3 and token not in IDENTITY_STOPWORDS
+            ]
+            if len(alias_tokens) == 1:
+                alias = alias_tokens[0]
+                for part in host_parts:
+                    if part == alias:
+                        return True
+                    if part.startswith(alias) and part[len(alias):] in legal_suffixes:
+                        return True
+            elif alias_tokens and all(token in host_parts for token in alias_tokens):
+                return True
+
+    # Prefer a complete legal/brand alias. For longer names, require at least
+    # two distinctive tokens; a single generic word such as "investment" or
+    # "management" is never sufficient identity evidence.
     for value in identity_values:
-        tokens.extend(
-            token
-            for token in re.findall(r"[a-z0-9가-힣]+", str(value).casefold())
+        phrase = normalize_identity_text(value)
+        if phrase and f" {phrase} " in f" {sample} ":
+            return True
+        tokens = {
+            token for token in re.findall(r"[a-z0-9가-힣]+", str(value).casefold())
             if len(token) >= 3 and token not in IDENTITY_STOPWORDS
-        )
-    if not tokens:
-        return False
-    return any(token in sample for token in tokens)
+        }
+        if len(tokens) >= 2 and len(tokens & sample_tokens) >= 2:
+            return True
+    return False
 
 
 def apply_registered_fallbacks(sources, registry=None):
@@ -576,6 +655,13 @@ def collect_sources(data, registry=None):
                 item for item in available
                 if item["source_role"] != "secondary_news"
             ]
+            field_order = {field: position for position, field in enumerate(url_fields)}
+            primary_available.sort(
+                key=lambda item: (
+                    -FALLBACK_ROLE_RANK.get(item["source_role"], 0),
+                    field_order.get(item["field"], len(url_fields)),
+                )
+            )
             registry_entry = registry.get(name, {})
             registry_sources = (
                 registry_entry.get("sources", [])
@@ -801,7 +887,7 @@ def retry_delay(attempt):
 
 
 class ExtractionTimeoutError(RuntimeError):
-    """Raised when HTML/PDF parsing exceeds its per-source wall-clock budget."""
+    """Raised when the complete source fetch and fingerprint exceeds its budget."""
 
 
 _TOTAL_DEADLINE_STACK = []
@@ -1198,7 +1284,7 @@ def validate_queue(value):
 
 def classify_error(exc):
     if isinstance(exc, ExtractionTimeoutError):
-        return "extraction_timeout"
+        return "source_fingerprint_deadline"
 
     if isinstance(exc, HTTPError):
         code = exc.code

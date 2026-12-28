@@ -25,7 +25,45 @@
         "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official Blackstone-hosted 43-page Q3 2026 earnings release/presentation dated 22-Oct-2026. Reports total AUM USD 1,368.3bn, fee-earning AUM USD 989.7bn, and perpetual capital AUM USD 562.3bn; Q3 2026, quarter ended 30-Sep-2026; current-period figures preliminary and unaudited."
       }
-    ]
+    ],
+    "verified_facts": {
+      "category": "GP",
+      "legal_entity": "Blackstone Inc.",
+      "reporting_period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "period_end_display": "30-Sep-2026",
+      "published_at": "2026-10-22",
+      "latest_status": "latest_verified_quarterly_report_in_dashboard_as_of_2026-12-28",
+      "data_status": "preliminary_unaudited",
+      "dashboard_source_url": "https://www.blackstone.com/news/press/blackstone-reports-third-quarter-2026-earnings/",
+      "dashboard_source_type": "issuer_press_release",
+      "authoritative_source_url": "https://www.blackstone.com/wp-content/uploads/sites/2/2026/10/Blackstone3Q26EarningsPressRelease.pdf",
+      "authoritative_source_type": "issuer_quarterly_results_pdf",
+      "metrics": [
+        {
+          "name": "Firmwide AUM",
+          "dashboard_field": "Firm AUM (USD bn)",
+          "value": 1368.3,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 1,368.3bn"
+        },
+        {
+          "name": "Fee-earning AUM",
+          "value": 989.7,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 989.7bn"
+        },
+        {
+          "name": "Perpetual capital AUM",
+          "value": 562.3,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 562.3bn"
+        }
+      ]
+    }
   },
   "TPG": {
     "identity_terms": [
@@ -74,7 +112,52 @@
         "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official TPG Inc. issuer-hosted 44-page Q3 2026 earnings PDF, quarter ended 30-Sep-2026. It reports AUM USD 345.7bn, fee-earning AUM USD 189.5bn, capital raised USD 15.2bn in Q3 and USD 41.6bn YTD, available capital USD 85.6bn. Current-period figures are preliminary and unaudited."
       }
-    ]
+    ],
+    "verified_facts": {
+      "category": "GP",
+      "legal_entity": "TPG Inc.",
+      "reporting_period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "period_end_display": "30-Sep-2026",
+      "published_at": "2026-10-29",
+      "latest_status": "latest_verified_quarterly_report_in_dashboard_as_of_2026-12-28",
+      "data_status": "preliminary_unaudited",
+      "dashboard_source_url": "https://tpginc.gcs-web.com/news-releases/news-release-details/tpg-reports-third-quarter-2026-results",
+      "dashboard_source_type": "issuer_press_release",
+      "authoritative_source_url": "https://shareholders.tpg.com/static-files/01537002-29ae-4ca7-8a76-9bbbb4d8ec7f",
+      "authoritative_source_type": "issuer_quarterly_results_pdf",
+      "metrics": [
+        {
+          "name": "Firmwide AUM",
+          "dashboard_field": "Firm AUM (USD bn)",
+          "value": 345.7,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 345.7bn"
+        },
+        {
+          "name": "Fee-earning AUM",
+          "value": 189.5,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 189.5bn"
+        },
+        {
+          "name": "Capital raised in Q3",
+          "value": 15.2,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 15.2bn capital raised in Q3"
+        },
+        {
+          "name": "Capital raised year to date",
+          "value": 41.6,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "USD 41.6bn YTD"
+        }
+      ]
+    }
   },
   "Ares Management": {
     "identity_terms": [
@@ -175,7 +258,31 @@
         "access_mode": "manual_browser_verified",
         "manual_verification_note": "Official Carlyle investor-relations 39-page Q3 2026 Exhibit 99.2 presentation dated 05-Nov-2026; quarter ended 30-Sep-2026; confirms AUM USD 479bn."
       }
-    ]
+    ],
+    "verified_facts": {
+      "category": "GP",
+      "legal_entity": "The Carlyle Group Inc.",
+      "reporting_period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "period_end_display": "30-Sep-2026",
+      "published_at": "2026-11-05",
+      "latest_status": "latest_verified_quarterly_report_in_dashboard_as_of_2026-12-28",
+      "data_status": "unaudited_quarterly_results",
+      "dashboard_source_url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+      "dashboard_source_type": "official_regulatory_filing",
+      "authoritative_source_url": "https://ir.carlyle.com/static-files/7e5b2780-13de-454a-a2bb-63609082d828",
+      "authoritative_source_type": "issuer_quarterly_results_pdf",
+      "metrics": [
+        {
+          "name": "Firmwide AUM",
+          "dashboard_field": "Firm AUM (USD bn)",
+          "value": 479,
+          "currency": "USD",
+          "unit": "bn",
+          "note_contains": "AUM USD 479bn"
+        }
+      ]
+    }
   },
   "Bain Capital": {
     "identity_terms": [

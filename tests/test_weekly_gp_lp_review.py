@@ -31,6 +31,80 @@ from scripts.weekly_gp_lp_review import (
 
 
 class SourceMonitorTests(unittest.TestCase):
+    def test_latest_report_field_does_not_turn_contact_page_into_primary_report(self):
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://www.example-capital.com/contact",
+                "Example Capital",
+            ),
+            ("contact_ir", "low"),
+        )
+
+    def test_direct_report_pdf_is_primary_and_library_page_is_official_source(self):
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://issuer.example.com/reports/q3-2026.pdf",
+                "Example Capital",
+            ),
+            ("primary_report", "high"),
+        )
+        self.assertEqual(
+            source_role(
+                "Latest GP Report URL",
+                "https://issuer.example.com/financial-information/quarterly-results",
+                "Example Capital",
+            ),
+            ("official_source", "medium"),
+        )
+
+    def test_collector_prioritizes_verified_report_over_contact_url(self):
+        sources = collect_sources(
+            {
+                "gps": [{
+                    "GP Name": "Example Capital",
+                    "Latest GP Report URL": "https://issuer.example.com/contact",
+                    "Source": "https://issuer.example.com/reports/q3-2026.pdf",
+                    "Homepage": "https://issuer.example.com",
+                }],
+                "lps": [],
+            },
+            registry={},
+        )
+        self.assertEqual(
+            [item["url"] for item in sources],
+            [
+                "https://issuer.example.com/reports/q3-2026.pdf",
+                "https://issuer.example.com/contact",
+            ],
+        )
+        self.assertEqual(sources[0]["source_role"], "primary_report")
+        self.assertEqual(sources[1]["source_role"], "contact_ir")
+
+    def test_same_host_without_brand_or_legal_identity_is_not_enough(self):
+        source = {"institution": "Example Mutual Association"}
+        alternative = {"url": "https://sharedportal.example.com/disclosures"}
+        self.assertFalse(fallback_identity_matches(
+            source,
+            "https://sharedportal.example.com/primary",
+            alternative,
+            {"_content_sample": "Investor relations contact and quarterly results"},
+        ))
+
+    def test_identity_match_rejects_single_generic_word(self):
+        source = {
+            "institution": "Korea Investment Corporation",
+            "identity_terms": ["KIC"],
+        }
+        alternative = {"url": "https://reports.example.com/q3"}
+        self.assertFalse(fallback_identity_matches(
+            source,
+            "https://primary.example.com/report",
+            alternative,
+            {"_content_sample": "Korea investment performance and capital markets"},
+        ))
+
     def test_primary_report_never_uses_secondary_news_as_fallback(self):
         source = {
             "source_role": "primary_report",
@@ -481,7 +555,7 @@ class SourceMonitorTests(unittest.TestCase):
                 timeout_exception=ExtractionTimeoutError,
                 timeout_label="Source fingerprint",
             )
-        self.assertEqual(classify_error(caught.exception), "extraction_timeout")
+        self.assertEqual(classify_error(caught.exception), "source_fingerprint_deadline")
         self.assertLess(time.monotonic() - started, 0.15)
 
     def test_socket_timeout_is_not_retried_before_using_official_alternative(self):
@@ -634,7 +708,7 @@ class SourceMonitorTests(unittest.TestCase):
             "text/html; charset=utf-8",
             "https://example.com/investors/"
         )
-        self.assertLessEqual(len(links), 3)
+        self.assertLessEqual(len(links), 1)
         self.assertTrue(all(url.startswith("https://example.com/") for url in links))
         self.assertNotIn("https://cdn.example.net/quarterly.pdf", links)
         self.assertIn("https://example.com/reports/annual-report.pdf", links)
@@ -723,6 +797,14 @@ class SourceMonitorTests(unittest.TestCase):
         )
         self.assertIn("Secondary News / Corroboration URL", html)
 
+    def test_dashboard_verified_quarterly_facts_match_official_provenance(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "validate_dashboard.py")],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("3 verified quarterly fact sets", result.stdout)
+
     def test_dashboard_static_validation_script(self):
         result = subprocess.run(
             [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "validate_dashboard.py")],
@@ -739,6 +821,9 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(report["unchanged_url_count"] + report["baseline_only_count"], 152)
         self.assertEqual(report["unchanged_url_count"] + report["current_only_count"], len(current))
         self.assertIn(report["status"], {"aligned", "scope_review_required"})
+        self.assertIn("metadata_changes", report)
+        self.assertIn("changes_by_institution", report)
+        self.assertEqual(report["metadata_change_count"], len(report["metadata_changes"]))
         self.assertIn("No source is deleted", report["policy"])
 
     def test_historical_source_inventory_baseline_is_exactly_152(self):
@@ -762,7 +847,7 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertIn('echo "SCAN_BASE_SHA=${remote_sha}"', workflow)
         self.assertIn('if [ "${remote_sha}" != "${SCAN_BASE_SHA}" ]; then', workflow)
         self.assertIn("Branch advanced during this scan; skipping stale monitoring-state commit.", workflow)
-        self.assertIn("cancel-in-progress: true", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
 
 
 if __name__ == "__main__":
