@@ -375,6 +375,12 @@ def is_primary_report_url(url, source_type=None):
         return False
     if "/archives/edgar/data/" in path:
         return True
+    if (
+        path.endswith(".pdf")
+        and re.search(r"/reports?/[^/]+$", path)
+        and re.search(r"(?:q[1-4]|20\\d{2}|earnings|results|annual)", final_segment)
+    ):
+        return True
     if final_segment.endswith("list.do") or final_segment.endswith("disclosuredtl.do"):
         return False
     search_text = f"{path}?{query}".lower()
