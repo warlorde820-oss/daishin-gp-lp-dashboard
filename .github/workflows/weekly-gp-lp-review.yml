@@ -3,13 +3,12 @@ name: GP-LP Source Review (six-hour retry cadence)
 on:
   push:
     branches:
-      - fix/gp-lp-source-failover
+      - main
     paths-ignore:
       - "data/gp_lp_source_checksums.json"
       - "data/gp_lp_review_queue.json"
       - "data/gp_lp_source_inventory_reconciliation.json"
-  # GitHub schedule events run only from the repository default branch.
-  # This PR branch is validated on push or by an authorized manual dispatch.
+  # Scheduled runs execute on the default branch; manual dispatch is also enabled.
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -39,10 +38,10 @@ jobs:
           remote_sha="$(git rev-parse FETCH_HEAD)"
           if [ "${remote_sha}" != "${GITHUB_SHA}" ]; then
             changed_paths="$(git diff --name-only "${GITHUB_SHA}" "${remote_sha}")"
-            unexpected_paths="$(printf '%s\n' "${changed_paths}" | grep -Ev '^(data/gp_lp_source_checksums\.json|data/gp_lp_review_queue\.json|data/gp_lp_source_inventory_reconciliation\.json)$' || true)"
+            unexpected_paths="$(printf '%s\\n' "${changed_paths}" | grep -Ev '^(data/gp_lp_source_checksums\\.json|data/gp_lp_review_queue\\.json|data/gp_lp_source_inventory_reconciliation\\.json)$' || true)"
             if [ -n "${unexpected_paths}" ]; then
               echo "Branch advanced with code or workflow changes; refusing stale scan."
-              printf '%s\n' "${unexpected_paths}"
+              printf '%s\\n' "${unexpected_paths}"
               exit 1
             fi
             echo "Only monitoring-state files changed; using the latest branch state."
@@ -70,7 +69,7 @@ jobs:
       - name: Check GP and LP sources
         run: python scripts/weekly_gp_lp_review.py
 
-      - name: Commit monitoring results to PR #4 branch
+      - name: Commit monitoring results to default branch
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
