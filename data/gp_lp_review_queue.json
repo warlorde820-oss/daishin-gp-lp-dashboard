@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:00:24.315075+00:00",
+  "updated_at": "2026-12-29T12:45:55.594004+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -13123,6 +13123,662 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "cfd3f44553eef7c4df00e0823fb488ccaf00e2a243c1a7af7cdca7bc64529ab0",
       "current_sha256": "30e3636d318d014bc4d90198ebb94cf7a9d0761e6b895ff1abb3c25ccc1c0ea9",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "2bc0318f61041c892d35",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.baincapital.com/contact",
+          "source_role": "contact_ir",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.baincapital.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "url": "https://www.baincapitalcredit.com/",
+          "source_field": "Bain Capital Credit official news index",
+          "source_role": "official_source",
+          "source_type": "official_issuer_news_index",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+          "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-08-30",
+          "verified_at": "2026-12-26",
+          "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        }
+      ],
+      "source_url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+      "final_url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+      "previous_sha256": "398a38eef8d71bd4da3112cd6fd0a56855a5b787b605b95de6133a39bd28c23a",
+      "current_sha256": "6a0c0befd261af279b3087e4e0e479418d7fd5b1ad0058696357534eef211594",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "696a681a4f7a5b9518a3",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+          "source_role": "official_source",
+          "review_priority": "high",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page",
+          "source_type": "issuer_press_release",
+          "verified_at": "2026-12-26",
+          "published_at": "2026-08-27",
+          "verification_note": "Official Bain Capital press release dated 27-Aug-2026; reports first-half financing investments."
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.baincapital.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        },
+        {
+          "url": "https://www.baincapitalcredit.com/",
+          "source_field": "Bain Capital Credit official news index",
+          "source_role": "official_source",
+          "source_type": "official_issuer_news_index",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        },
+        {
+          "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+          "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-08-30",
+          "verified_at": "2026-12-26",
+          "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        }
+      ],
+      "source_url": "https://www.baincapital.com/contact",
+      "final_url": "https://www.baincapital.com/contact",
+      "previous_sha256": "bf988d637ca3dfa2833fa5b1731e3bd9edc6e98edc9372fd967123c1a38b64df",
+      "current_sha256": "665ef2ab293ba29c926e99602d7afd984ecdce1654972aae40a289230eecf188",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "a9c097373915885925e8",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Silver Lake",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "f8322658194471476895ceae106be664247a18dc9cf497a27a7c3150f77547a0",
+      "current_sha256": "8d1c5442aa83ed5427826a11e445c832c0b9e0ff10dd97e7121caf315c536ef6",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6e2555a2e04ce3fbc86f",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ardian.com/sites/default/files/2026-12/20261216%20Press%20release%20Trioworld_1.pdf",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Ardian",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page",
+          "source_type": "issuer_press_release_pdf",
+          "verified_at": "2026-12-26",
+          "published_at": "2026-12-16",
+          "verification_note": "Official Ardian-hosted press release PDF dated 16-Dec-2026."
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ardian.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Ardian",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        }
+      ],
+      "source_url": "https://www.ardian.com/investors/investor-relations",
+      "final_url": "https://www.ardian.com/investors/investor-relations",
+      "previous_sha256": "46882797c8c9bc941047563b789fa8ab11792437ff6a8824c2c0a19136ffc59e",
+      "current_sha256": "17e08a9a9e8455aff23813c780fd79136337554fdea2f7581136adc4100cbead",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "787bedc62fc941c81f45",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "The-K Teachers' Credit Union (KTCU)",
+      "source_field": "Source",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ktcu.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Source"
+        },
+        {
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+          "source_field": "KTCU 2026 Q3 investment performance report",
+          "source_role": "secondary_news",
+          "source_type": "reputable_news_article",
+          "published_at": "2026-11-19",
+          "verified_at": "2026-12-26",
+          "verification_note": "Yonhap Infomax report quoting KTCU: 9-month 2026 fund return 8.9%, AUM KRW 91.1395tn, as of 30-Sep-2026.",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회",
+            "교직원공제회"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Source"
+        },
+        {
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100101",
+          "source_field": "KTCU official management disclosure overview",
+          "source_role": "official_source",
+          "source_type": "institutional_disclosure_overview",
+          "verified_at": "2026-12-28",
+          "verification_note": "Official KTCU management disclosure overview links financial statements, investment execution, investment and equity holdings, and asset-management disclosures; not a specific Q3 report.",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회",
+            "교직원공제회"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Source"
+        }
+      ],
+      "source_url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+      "final_url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+      "previous_sha256": "921963dcd184e3054bd37d325364ac0f48d72a2dec2dbc9e275e3a172d7bb232",
+      "current_sha256": "32773a101f2fedd97f6c8481a7ca5a1c198f3a3e11cd89005b14610be0712902",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "d0d81e5b25b7e27b4c64",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "The-K Teachers' Credit Union (KTCU)",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage",
+          "source_type": "official_disclosure_guide",
+          "verified_at": "2026-12-26",
+          "published_at": "2026-12-26",
+          "verification_note": "Official KTCU disclosure schedule; identifies semiannual investment and capital allocation disclosures."
+        },
+        {
+          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445572",
+          "source_field": "KTCU 2026 Q3 investment performance report",
+          "source_role": "secondary_news",
+          "source_type": "reputable_news_article",
+          "published_at": "2026-11-19",
+          "verified_at": "2026-12-26",
+          "verification_note": "Yonhap Infomax report quoting KTCU: 9-month 2026 fund return 8.9%, AUM KRW 91.1395tn, as of 30-Sep-2026.",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회",
+            "교직원공제회"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        },
+        {
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100101",
+          "source_field": "KTCU official management disclosure overview",
+          "source_role": "official_source",
+          "source_type": "institutional_disclosure_overview",
+          "verified_at": "2026-12-28",
+          "verification_note": "Official KTCU management disclosure overview links financial statements, investment execution, investment and equity holdings, and asset-management disclosures; not a specific Q3 report.",
+          "for_institution": "The-K Teachers' Credit Union (KTCU)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "한국교직원공제회",
+            "교직원공제회"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://www.ktcu.or.kr",
+      "final_url": "https://www.ktcu.or.kr",
+      "previous_sha256": "921963dcd184e3054bd37d325364ac0f48d72a2dec2dbc9e275e3a172d7bb232",
+      "current_sha256": "32773a101f2fedd97f6c8481a7ca5a1c198f3a3e11cd89005b14610be0712902",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "6fb0cca110a2317ca6a8",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Hyundai Marine & Fire Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://www.hi.co.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Hyundai Marine & Fire Insurance",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "현대해상"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        }
+      ],
+      "source_url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
+      "final_url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
+      "previous_sha256": "b3a8a192073b1e2a398059f953fb54c491edb65cb51c4d9b29f6778837a95cf1",
+      "current_sha256": "56b5213e1c00358b6a2428b3d667edad98698cb523f684e9a097f8032b8a4048",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "2c386b1fcc1e67f9a252",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "01098e2dd2dd7c53001178eeb7c191cd6de821395caf8b6d37577b025cbee9c2",
+      "current_sha256": "588c4b728c2625c927a6091adf65dda61a297ae813d9484689f141c1d494fc1f",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "b2a10216e8919af25fba",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage",
+          "source_type": "official_asset_management_report",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Yellow Umbrella platform: 2026 annual investment plan KRW 34.6012tn; 2025 year-end assets KRW 32.2062tn; 2025 investment return 9.36%."
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "2705d8cf3f2365946a52bc75e8f4668c495ac43004c95a0e356e73b7213cb1f6",
+      "current_sha256": "af65126599ad71645481f688b026cd86555742bf966cd42c7aea95a2e8272efc",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "5e0a554d2679dc34d86e",
+      "status": "pending_review",
+      "detected_at": "2026-12-29T12:45:55.594004+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "30e3636d318d014bc4d90198ebb94cf7a9d0761e6b895ff1abb3c25ccc1c0ea9",
+      "current_sha256": "65fa220805210ef407528380e27257137f85f9a6aee8cebd0697549f071f46cf",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
