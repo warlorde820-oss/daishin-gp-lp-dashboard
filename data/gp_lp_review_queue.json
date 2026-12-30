@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:40:59.428281+00:00",
+  "updated_at": "2026-12-30T06:53:17.505585+00:00",
   "items": [
     {
       "candidate_id": "315ef4e3d6a736990a4a",
@@ -4895,15 +4895,15 @@
       "candidate_id": "6cfcbb026b855ef8266f",
       "status": "pending_review",
       "detected_at": "2026-12-25T05:11:44.501079+00:00",
-      "stability_check_count": 1,
-      "stability_confirmed_at": null,
-      "review_confidence": "awaiting_second_successful_check",
+      "stability_check_count": 2,
+      "stability_confirmed_at": "2026-12-30T06:53:17.505585+00:00",
+      "review_confidence": "stable_across_two_successful_checks",
       "category": "GP",
       "institution": "Advent International",
       "source_field": "Latest GP Report URL",
       "source_role": "primary_report",
       "review_priority": "high",
-      "review_bucket": "awaiting_recheck",
+      "review_bucket": "recheck_confirmed",
       "alternative_sources": [
         {
           "source_field": "Homepage",
@@ -14344,6 +14344,606 @@
       "final_url": "https://www.kdblife.co.kr",
       "previous_sha256": "95d25d37a877343f3ed3b6e6d6db4d97641e914bf805f06bceb6860b6cc93031",
       "current_sha256": "110723eef34b29aae8b18bec0408c531ad9d853e25c96918af26660bf9f2973f",
+      "content_type": "text/html",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "df22df48a96ca5acc00c",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Latest GP Report URL",
+      "source_role": "primary_report",
+      "review_priority": "high",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Public Contact / IR Page",
+          "url": "https://www.baincapital.com/contact",
+          "source_role": "contact_ir",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.baincapital.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "url": "https://www.baincapitalcredit.com/",
+          "source_field": "Bain Capital Credit official news index",
+          "source_role": "official_source",
+          "source_type": "official_issuer_news_index",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        },
+        {
+          "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+          "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-08-30",
+          "verified_at": "2026-12-26",
+          "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "primary_report",
+          "for_source_field": "Latest GP Report URL"
+        }
+      ],
+      "source_url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+      "final_url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+      "previous_sha256": "6a0c0befd261af279b3087e4e0e479418d7fd5b1ad0058696357534eef211594",
+      "current_sha256": "aa0fb671ebc500b7b8d15c89b91d7b450cb3ef9bba39dd87b824d7cc11152967",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "d5d1f2ba086cb3cf98c7",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Bain Capital",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.baincapital.com/news/bain-capitals-private-credit-group-announces-6-billion-financing-investments-first-half-2026",
+          "source_role": "official_source",
+          "review_priority": "high",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page",
+          "source_type": "issuer_press_release",
+          "verified_at": "2026-12-26",
+          "published_at": "2026-08-27",
+          "verification_note": "Official Bain Capital press release dated 27-Aug-2026; reports first-half financing investments."
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.baincapital.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        },
+        {
+          "url": "https://www.baincapitalcredit.com/",
+          "source_field": "Bain Capital Credit official news index",
+          "source_role": "official_source",
+          "source_type": "official_issuer_news_index",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Bain Capital Credit site lists the 27-Aug-2026 H1 2026 private-credit investment release; separate host from the timeout-prone baincapital.com page.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        },
+        {
+          "url": "https://www.abfjournal.com/bain-capitals-private-credit-group-completes-6b-of-financing-investments-for-h1-26/",
+          "source_field": "Bain Capital H1 2026 private-credit activity coverage",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-08-30",
+          "verified_at": "2026-12-26",
+          "verification_note": "ABF Journal 30-Aug-2026 reports the same approximately USD 6bn of H1 2026 financing investments and 58 transactions, cross-checking the issuer release.",
+          "for_institution": "Bain Capital",
+          "for_category": "GP",
+          "for_identity_terms": [
+            "Bain Capital",
+            "Bain Capital Credit"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        }
+      ],
+      "source_url": "https://www.baincapital.com/contact",
+      "final_url": "https://www.baincapital.com/contact",
+      "previous_sha256": "665ef2ab293ba29c926e99602d7afd984ecdce1654972aae40a289230eecf188",
+      "current_sha256": "b80024d0bea8220458a60ee75c3b2c0c0fe02e9ed2b2c3e6da29bac7d91231da",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "2da587da509576c27040",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Silver Lake",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source",
+          "url": "https://www.silverlake.com/connect/",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Silver Lake",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://www.silverlake.com",
+      "final_url": "https://www.silverlake.com",
+      "previous_sha256": "b25ffd741fb896c8085f301555100f8f148f0133c89131e79c1d1dadfc346c41",
+      "current_sha256": "3fde5647422823dc310c4a9b67e7b0b79bb5a88f9f81d67e1f7ae98628a8ab0f",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "e289e59323a8ba17a8ac",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "GP",
+      "institution": "Ardian",
+      "source_field": "Public Contact / IR Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest GP Report URL",
+          "url": "https://www.ardian.com/sites/default/files/2026-12/20261216%20Press%20release%20Trioworld_1.pdf",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Ardian",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page",
+          "source_type": "issuer_press_release_pdf",
+          "verified_at": "2026-12-26",
+          "published_at": "2026-12-16",
+          "verification_note": "Official Ardian-hosted press release PDF dated 16-Dec-2026."
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://www.ardian.com",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Ardian",
+          "for_category": "GP",
+          "for_identity_terms": [],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Public Contact / IR Page"
+        }
+      ],
+      "source_url": "https://www.ardian.com/investors/investor-relations",
+      "final_url": "https://www.ardian.com/investors/investor-relations",
+      "previous_sha256": "9f44e646358587d544ed8ee29efab7a34fd495425e1db89e753665631608bcbf",
+      "current_sha256": "279c314dd858eb9615567e85c8eb7c2f74561a8c13a6dbc3d455d128b5a9aca6",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "extraction_status": "html_and_linked_pdf_text_extracted",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "5b7b244275d0ce3a93ce",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "National Pension Service (NPS)",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Source / Contact Page",
+          "url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0002M0.do",
+          "source_role": "contact_ir",
+          "review_priority": "low",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://fund.nps.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        },
+        {
+          "url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000000792",
+          "source_field": "NPS 2026 domestic VC GP selection release",
+          "source_role": "official_source",
+          "source_type": "official_manager_selection_release",
+          "published_at": "2026-07-09",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official NPS notice names six selected GPs and states the 2026 domestic VC allocation ceiling.",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금",
+            "국민연금공단"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        }
+      ],
+      "source_url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656",
+      "final_url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656",
+      "previous_sha256": "b35f01645268a05acec2fed2b7d2837d89b3ba6102bd790e0aca737878d887a4",
+      "current_sha256": "7a4c93436a2873ceb679a37f05ab9f93f6b3dc9541e75c8cc9ab5cf70f04a411",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "c7c15e709a8d8ebf58af",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "National Pension Service (NPS)",
+      "source_field": "Source / Contact Page",
+      "source_role": "contact_ir",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://fund.nps.or.kr/eng/orinsm/ovvw/getOHFD0013M0.do?menuId=MN24001656",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Source / Contact Page"
+        },
+        {
+          "source_field": "Homepage",
+          "url": "https://fund.nps.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Source / Contact Page"
+        },
+        {
+          "url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000000792",
+          "source_field": "NPS 2026 domestic VC GP selection release",
+          "source_role": "official_source",
+          "source_type": "official_manager_selection_release",
+          "published_at": "2026-07-09",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official NPS notice names six selected GPs and states the 2026 domestic VC allocation ceiling.",
+          "for_institution": "National Pension Service (NPS)",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "국민연금",
+            "국민연금공단"
+          ],
+          "for_source_role": "contact_ir",
+          "for_source_field": "Source / Contact Page"
+        }
+      ],
+      "source_url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0002M0.do",
+      "final_url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0002M0.do",
+      "previous_sha256": "fdc1234a79e6b45d93475052f230e379997c2103539ecda34acd27dee58ef8b0",
+      "current_sha256": "6e5a85e03664f640a9db9be1dab883862c38e78df35a2aaf4efa80b0e55d5a0f",
+      "content_type": "text/html; charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "8e4443e3400b946c3c85",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Latest LP Report URL",
+      "source_role": "official_source",
+      "review_priority": "medium",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Homepage",
+          "url": "https://yumam.kbiz.or.kr",
+          "source_role": "homepage",
+          "review_priority": "low",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "official_source",
+          "for_source_field": "Latest LP Report URL"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+      "previous_sha256": "f8a64e688914b4c04b7658ae29f6bfe900e4d7b9a117fcd48d7c2c2c5fc7819d",
+      "current_sha256": "0085ee1d39098da7751d03a0d06b716dc95fa5b80f9cec5dd2612759f93f7814",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "23d6f611249e97900389",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "Korea Federation of SMEs Mutual Aid",
+      "source_field": "Homepage",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [
+        {
+          "source_field": "Latest LP Report URL",
+          "url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
+          "source_role": "official_source",
+          "review_priority": "medium",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage",
+          "source_type": "official_asset_management_report",
+          "verified_at": "2026-12-26",
+          "verification_note": "Official Yellow Umbrella platform: 2026 annual investment plan KRW 34.6012tn; 2025 year-end assets KRW 32.2062tn; 2025 investment return 9.36%."
+        },
+        {
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966645485000",
+          "source_field": "Yellow Umbrella 2026 H1 performance and AUM",
+          "source_role": "secondary_news",
+          "source_type": "reputable_financial_news_article",
+          "published_at": "2026-06-24",
+          "verified_at": "2026-12-26",
+          "verification_note": "Edaily Marketin 24-Jun-2026 report: H1 2026 return in the high-13% range and managed assets in the KRW 34tn range; reported as industry-sourced estimate, not audited official statement.",
+          "for_institution": "Korea Federation of SMEs Mutual Aid",
+          "for_category": "LP",
+          "for_identity_terms": [
+            "중소기업중앙회 노란우산",
+            "노란우산",
+            "중소기업중앙회",
+            "노란우산공제"
+          ],
+          "for_source_role": "homepage",
+          "for_source_field": "Homepage"
+        }
+      ],
+      "source_url": "https://yumam.kbiz.or.kr",
+      "final_url": "https://yumam.kbiz.or.kr",
+      "previous_sha256": "bfd11f86ed10c632453fba5bd74846e622f98863ba8ce9f14e758c5dcc4d345f",
+      "current_sha256": "57ce6324534b84020aeba91d83c03caec172fc3990655d39b029bfa59b9fee96",
+      "content_type": "text/html;charset=UTF-8",
+      "http_status": 200,
+      "extraction_status": "success",
+      "review_instructions": [
+        "Open the official source URL.",
+        "Confirm the publication date.",
+        "Identify the actual changed facts.",
+        "Verify the new value and its unit.",
+        "Update the master record only after approval."
+      ],
+      "approved_changes": [],
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    {
+      "candidate_id": "aebb9b8977621ecc38d3",
+      "status": "pending_review",
+      "detected_at": "2026-12-30T06:53:17.505585+00:00",
+      "stability_check_count": 1,
+      "stability_confirmed_at": null,
+      "review_confidence": "awaiting_second_successful_check",
+      "category": "LP",
+      "institution": "KDB Life Insurance",
+      "source_field": "Latest LP Report URL",
+      "source_role": "homepage",
+      "review_priority": "low",
+      "review_bucket": "awaiting_recheck",
+      "alternative_sources": [],
+      "source_url": "https://www.kdblife.co.kr",
+      "final_url": "https://www.kdblife.co.kr",
+      "previous_sha256": "110723eef34b29aae8b18bec0408c531ad9d853e25c96918af26660bf9f2973f",
+      "current_sha256": "76a4bc6a2dca7fe0a9c6d39991aeb9988dffb8eeaac064fe27fe36cbbb0083db",
       "content_type": "text/html",
       "http_status": 200,
       "extraction_status": "success",
