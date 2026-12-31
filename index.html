@@ -6798,7 +6798,7 @@ $('paImportFile').addEventListener('change',async e=>{
  }catch(err){alert((lang==='kr'?'JSON 가져오기 실패: ':'Import failed: ')+err.message)}finally{e.target.value=''}
 });
 $('paBackupBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),records:paArchive},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Daishin_APAC_Fund_Closes_Archive.json';a.click();URL.revokeObjectURL(url)});
-setupFilters('gp');setupFilters('lp');$('gpCount').textContent=DATA.gps.length;$('lpCount').textContent=DATA.lps.length;render('gp');render('lp');renderPA();refreshOutlookNews();
+setupFilters('gp');setupFilters('lp');$('gpCount').textContent=DATA.gps.length;$('lpCount').textContent=DATA.lps.length;render('gp');render('lp');renderPA();refreshOutlookNews();loadSecFormD();switchTab('gp');
 
 
 // Locale-aware calendar for CRM last-interaction date. Stored value remains ISO (YYYY-MM-DD).
