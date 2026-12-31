@@ -4,7 +4,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOYVZMRmRxZ0RrbWt3RzhMQTMyTEsxR1QzMzkxTHB4YmdoTmp1WldER1R4MEdZcHIzazMtSHFrZWlzLTNHcHdreDZiRjdBRm1zUkFraFExa2VXRHY4VDNicWNfUXpsWWs5Z3ZKNV81UzVvZDZwcDNPQnJ6YldfUkU3RjZPeG4xZ1hRQ2ZKUW8zOS1aY190NnJyeUs2cFpFSndURW5vUkRNUXNuWlhHQUxQb3NCZUdhUQ?oc=5",
       "date": "30 Dec 2026",
-      "published_ts": 1798592128.0,
+      "published_ts": 1798592128,
       "source": "PEI Private Equity",
       "kind": "news",
       "title_en": "Fundraising concentration intensifies in Asia-Pacific – Story of the Year - PEI Private Equity",
@@ -15,7 +15,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50S19RTnlKdXlya3N4UXRZdXpQcVh4OE1XXzhXRDM4SFNtNkxTSkxQSUE4RWJYejFXU2JBUm1YOGxkSlNTOTJXMWNZVUh1QWwzOU9WaFFHQWdDdw?oc=5",
       "date": "28 Dec 2026",
-      "published_ts": 1798452484.0,
+      "published_ts": 1798452484,
       "source": "파이낸셜뉴스",
       "kind": "news",
       "title_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 파이낸셜뉴스",
@@ -24,20 +24,9 @@
       "desc_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 파이낸셜뉴스"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kc0k2YjgyTnA4YjdUQ2huWENnSk9MVHNmLUdOZzR6MnpscGtpMWxycGl2RUhOSTVYSXNfVnpDb2xjWWVHVGpCQ2F4el9CUVUzbHEtQ2JwT3A3SjA?oc=5",
-      "date": "28 Dec 2026",
-      "published_ts": 1798452480.0,
-      "source": "부산파이낸셜뉴스",
-      "kind": "news",
-      "title_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 부산파이낸셜뉴스",
-      "desc_ko": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 부산파이낸셜뉴스",
-      "title_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] - 부산파이낸셜뉴스",
-      "desc_en": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치] 부산파이낸셜뉴스"
-    },
-    {
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tTXFNdjM2VlRWTWJxZUxaWjk0SFpPSFpoUzJSV2JrRGdldFBVMzRJTnJHYWVZWXBvM2xzUk0wU2M0a0U3NV82UFFuenBIZ3VOSzFF0gFTQVVfeXFMTm1NcU12MzZWVFZNYnFlTFpaOTRIWk9IWmhTMlJXYmtEZ2V0UFUzNElOckdhZVlZcG8zbHNSTTBTYzRrRTc1XzZQUW56cEhndU5LMUU?oc=5",
       "date": "28 Dec 2026",
-      "published_ts": 1798444065.0,
+      "published_ts": 1798444065,
       "source": "서울경제",
       "kind": "news",
       "title_ko": "국민연금, 기금운용본부 임원 인사 단행…전략부문장에 최형돈 [시그널] - 서울경제",
@@ -48,7 +37,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sdmlzYTZMUzhaRlhSTklmMkFQbDJtZjNYLTc5QXN2dWJVTFR5SldFZWFIcjBFclBsakQyZTZseVBKTHVwTzV6eEZ2VjlzM3Ita3c?oc=5",
       "date": "23 Dec 2026",
-      "published_ts": 1798016157.0,
+      "published_ts": 1798016157,
       "source": "매일경제 마켓",
       "kind": "news",
       "title_ko": "운용사 몰리는 전주 … IMM도 둥지 튼다 - 매일경제 마켓",
@@ -59,7 +48,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUlM5SkIxU0VVdElFcnhVYTJHdWhIS01QaXNNWjNCdWs5OEtab0pZYnBhYTJuUXVpV0RJQ3UtN0hHTTh1OWQzd0JaRmYtalJaN0IwRGMwUm1rWHBrY1NPSmRKdFRSS0wyWXN2U24xRm5RZTRxZU04bnRnQUZyU3lDSFdqQ1pib3p2SmhZZHpDX0g?oc=5",
       "date": "17 Dec 2026",
-      "published_ts": 1797510567.0,
+      "published_ts": 1797510567,
       "source": "PEI Private Equity",
       "kind": "news",
       "title_en": "FirstPoint hires new private credit partner - PEI Private Equity",
@@ -70,7 +59,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVG5FdklUdDdKSmpLWDhyZ1huT2lTUUwzRm0yNUp0Zno1VUowQ3RycC13bmdmbFBYb3FRWldVdG9mZVllYTFvUmFuUlBIMl9YejdNYllhSkFQclRpeDhEWTZITmNRQndOWFlHWlFmZC1BdU15bTVZNXR1X2FXY1ZQS3hVeTNrTG90RXRiWkY2TlZQcGRLRjVRb2p5RTI1REhoU0dwbDdzOVFlOWlscHJHWDhrV1Rnd0V0WVRkR1JoWEc5YmgzWW56SWxNMVN5djJCT0UycQ?oc=5",
       "date": "17 Dec 2026",
-      "published_ts": 1797474278.0,
+      "published_ts": 1797474278,
       "source": "ION Analytics",
       "title_en": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview - ION Analytics",
       "desc_en": "Country managers return to spotlight, but Asia PE fundraising still bifurcated – 2027 preview ION Analytics",
@@ -81,7 +70,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0tSUR2SXdwRjdiS0hSOUdaRldtRnEzbmNIYVp2NUhIRE4xY3NKUWtIc0pfRmNXcEJEb1FOTGJBOVM2c0xIRmN0Vklqa1VPbXpTblQyZjFCdVIzdDd4ZENjYktaM3FMR2RySjNyYTFWaHJGTU5vZEE?oc=5",
       "date": "16 Dec 2026",
-      "published_ts": 1797426300.0,
+      "published_ts": 1797426300,
       "source": "KED Global",
       "kind": "news",
       "title_en": "Principal eyes Korean expansion with infrastructure debt, fixed income - KED Global",
@@ -92,7 +81,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMFB6VzFOcmxiZGE2YXZHMmF4WVVWMHkzSWszTjJhbDlrZEdiZ3YyLUhTMHdEeURCUTZ0c1pQamtTbzJLNDFaSXRJY0JkYi1lRDZoZHBHWkJicHRYUUNSZjlRTmxEam5kQy04Q3ljVTJHUGp2TktqdlFpeFdrNnFRZFRjS19sQWo2R2Y4VDVMc2hIemRGNEpnektsOEpCdw?oc=5",
       "date": "15 Dec 2026",
-      "published_ts": 1797321600.0,
+      "published_ts": 1797321600,
       "source": "PwC",
       "kind": "research",
       "title_en": "Private equity: US Deals 2027 outlook - PwC",
@@ -103,7 +92,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1XZmtYY1RQVHYwUV9oaldfcFNzZ2dUSWtBM2g0dFN1M3ptTVhVa0t3bDA1WG1TUHlIYTBYM1dsSGRBTDhlWGhrdDI0ZkczaERXRzBjQXRlU24yb0N4OVdrbVFWX3BiSVI5R1RIZGQyd2VwRG9Vc0thOEZR?oc=5",
       "date": "14 Dec 2026",
-      "published_ts": 1797235200.0,
+      "published_ts": 1797235200,
       "source": "Fortune Business Insights",
       "kind": "news",
       "title_en": "Asset Management Market Size, Share & Future Trends, 2034 - Fortune Business Insights",
@@ -114,7 +103,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnBCR3lPNmV4SlE4b1Q1ZWFZVTIzNndnaV9YSVpVdU9aaDVBQWEwbjM1aldHNEZ6cHRZNjVwSnJRZkdMX0hPeFlpaWlVZFZGcjdoT2treW5tOWV6QjM2UjlQQlo4T1pvcUF0aXB5VV9WY3dCeGNKREh3UzdoY2dKVWxfNWY4ME9FNzY1ajVSNmRJc095TC1keHBid1M3a3BSZU8xclFYdDFOTy1HMHlTLVRDQTZhQkxtY05rMEMwSWMtRTFrTy1HVDB6eDh1Q29WV2dYR1dCdldYSHhVeGpz?oc=5",
       "date": "14 Dec 2026",
-      "published_ts": 1797235200.0,
+      "published_ts": 1797235200,
       "source": "The Business Times",
       "kind": "news",
       "title_en": "Go for gold in 2027? Yellow metal eyes comeback as Asian institutional investors look beyond price rout - The Business Times",
@@ -125,7 +114,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUU9YR0FoRjZxWXA0QjAzeW1WYTdpZGxOaEo3VFZFN242ekhfNTJWby0yeWt5eEN4UDA0Sm9ySXk3ZF9GVkNTX3R1VTFSbWFPMmY5YWpsWGFxVHdnZGdlSVhBLVBxSmFaaWp3S3YyZy1GbFgyUTBCWTFwVVVDY09jcDRGRlVTWXVJdEQxakxwb3FteUk0M3ZqbUlNZGJOOUxOZ29XYTZSRHlNaTdZUFlTUXZBd04zODFTQ1E?oc=5",
       "date": "08 Dec 2026",
-      "published_ts": 1796716800.0,
+      "published_ts": 1796716800,
       "source": "PitchBook",
       "kind": "research",
       "title_en": "2027 EMEA Private Capital Outlook: Capital Concentrates at the Top as Divides Deepen - PitchBook",
@@ -136,7 +125,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bVBUNFA2SUFzNlJvczhMb0lxNHJSMnVHbndfV0ZJT0VpNGsxX1ZwaFQwMEt6REpHbFY3RHRyYUxmUGdBa2puMm1yanNqMk5hSGZ2SHpFSTFMd2FUYUE3aG42UU5mTU5pU29pMUpHVnRUYXpHelE0?oc=5",
       "date": "07 Dec 2026",
-      "published_ts": 1796630400.0,
+      "published_ts": 1796630400,
       "source": "Fortune Business Insights",
       "kind": "news",
       "title_en": "Private Equity Market Size, Share, Trends & Outlook Report, 2034 - Fortune Business Insights",
@@ -147,7 +136,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdXdLZ2Roc2gzVDB2X1czclFuSG5iTkI2RkxscEVWT3U5aHN0NDFkWUFtWWRhZHFKWjNsaTdwNUxhNWpsT0VWak0xNHdKVWVHZkFPdGRhc1BsUlVSZ2xLdHgzemd6Yk8xNVRYS0RCU0hQRURSRlc5WV9aVk4tLXpWakZRN1MxSUdsUmhRTzQzR25MaTdGdEJwaUl0MzVGbG5yblJIbE56N1FXdF8wMzl2TTUwV21Qem9udncxSzJ1eGFxUm5NYy1PbW5pdHBrLS1xTEZSazNXVmRSZGs?oc=5",
       "date": "03 Dec 2026",
-      "published_ts": 1796284800.0,
+      "published_ts": 1796284800,
       "source": "PAG Private Equity",
       "kind": "news",
       "title_en": "PAG Completes Final Close of Over USD2.5 Billion Fundraising for Latest Asia-Pacific Real Estate-Backed Lending Strategy - PAG Private Equity",
@@ -158,7 +147,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdHNURlpfcWtMMUU0VkQ1VU1FMW5BNTFuRFd2aDI0ajhFMHh1ZGUyRy15TThPUEl6emgta3F2RWRlREJSek9zWmlGZWt4YkI3c1JLS3lIZWNEdk5FN2pXX1JwaF84bDJCY2NzY3JpTDF0TGNLRU84OVBFbmg5X2VFRVhrcmJsdk9VN0piNHFsMlZ0QXVmTUUyNm5xWnJrWGpJYkE?oc=5",
       "date": "03 Dec 2026",
-      "published_ts": 1796284800.0,
+      "published_ts": 1796284800,
       "source": "PEI Private Equity",
       "kind": "news",
       "title_en": "The geographic disparities in private wealth’s path to PE - PEI Private Equity",
@@ -169,7 +158,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMjVvQm54S2NaYUJkLWFaSG5TOWt3VklRQ0s1MDN6Wkx5TExiRFhNRmJjRmhld05WSktWbC1DYkoyY0VlTWtuV2FDd0E2T0FOM25OdjZ5dktZQ3BKb3Bqd21XS0NRSVlwRFEyYlJVc2Q5WGk3NnRMb0p1MDlWWUNUOUdEclBIdS1iTFg4eDRPX3cxcjNfR0JMaFBNbjNhZ1E4aUl4VnV6VW1ZZE1FaUhMNQ?oc=5",
       "date": "01 Dec 2026",
-      "published_ts": 1796112000.0,
+      "published_ts": 1796112000,
       "source": "PEI Private Equity",
       "kind": "news",
       "title_en": "Sitara Capital holds first close on fund targeting Southeast Asia - PEI Private Equity",
@@ -180,7 +169,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNc01vM0x0emRMQWJ3dlZneW5PTTNqZHRnV3ZNMkR6VjZ5QjRwSEM2cmtqV0RKQ3VaNm9NRFBEWFNFUVp2ZmpyQTEtVkdWbU1TSzM2OF9MQ0NscVd4MnFURTNZVzQ1WkhTWm85d1FYV25DdHVManV3TVdGWG5nMEFNN2dfcDNBWDh6bTJHYWhOSVU?oc=5",
       "date": "01 Dec 2026",
-      "published_ts": 1796112000.0,
+      "published_ts": 1796112000,
       "source": "PEI Private Equity",
       "kind": "news",
       "title_en": "How Chubb Life is breaking from the PE pack - PEI Private Equity",
@@ -191,7 +180,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBkSktJMmpta1g0LWJoakg0SkZROXJmOFI5SC1BUGtOUmloS19KbkhMYV82c1FxNkNRY3dLUXRXcW9XZXk4OFVuV19tMW4xNW5fdXc?oc=5",
       "date": "12 Nov 2026",
-      "published_ts": 1794470400.0,
+      "published_ts": 1794470400,
       "source": "매일경제",
       "kind": "news",
       "title_ko": "\"亞 사모대출 커진다…韓기업도 활용 늘 것\" - 매일경제",
@@ -202,18 +191,7 @@
     {
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBWMi1XMlZERUp2MlU2UkY2Z2E4ak1aX1lYT0Q5VlJ4UXVJNk43QUdTd25wM3ZhQWl6cXVpaFhFMkNKdjFPbXFCWkJVQ1BNa2l6REhoeE9aWQ?oc=5",
       "date": "18 Oct 2026",
-      "published_ts": 1792306800.0,
-      "source": "서울경제",
-      "kind": "news",
-      "title_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
-      "desc_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제",
-      "title_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
-      "desc_en": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] 서울경제"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1zZGxNT1g0SkJpb000OTJUV0lneUNDR3E2Z3VSTTlWZWhOSlhjblM5QnZGbkJmMWZHQVREV1hXLWtZNE9hcmx1dE1DZWl4U1NyblHSAVNBVV95cUxNVWhPaUdKaVJKbG9FM1RleV9wZmsxbHpQTmxzY0REQjFNQ1N2MUh5MUVIR0ZYSzA0YTdWVW9oRzVOOVFoSmdLZmplWXYxdmttZlU2WQ?oc=5",
-      "date": "18 Oct 2026",
-      "published_ts": 1792306800.0,
+      "published_ts": 1792306800,
       "source": "서울경제",
       "kind": "news",
       "title_ko": "[단독] 대체투자 늘리는 국민연금…데이터센터 전용 펀드 만든다[시그널] - 서울경제",
