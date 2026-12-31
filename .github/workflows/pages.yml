@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "index.html"
+      - "data/news.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
