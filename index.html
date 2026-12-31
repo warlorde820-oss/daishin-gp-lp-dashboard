@@ -57,7 +57,7 @@ footer{color:var(--muted);font-size:11px;margin-top:18px}
 <div class="actions"><button class="btn" id="langBtn">한국어</button><button class="btn" id="adminBtn">🔐 GitHub Admin Login</button><button class="btn" id="editBtn" hidden disabled>✎ Edit Data</button><button class="btn primary" id="saveBtn" hidden disabled>Save to GitHub</button><span id="adminStatus" class="muted" aria-live="polite">Read-only</span><button class="btn primary" id="excelBtn">↓ Download Excel</button></div></header>
 <div id="adminLoginPanel" hidden style="position:fixed;inset:0;z-index:1000;background:#0f172a88;align-items:center;justify-content:center;padding:18px"><form id="adminLoginForm" style="background:#fff;border-radius:14px;padding:22px;width:min(520px,100%);box-shadow:0 18px 55px #0004"><h2 style="margin:0 0 8px;color:#17334d">GitHub 관리자 인증</h2><p style="color:#536477;line-height:1.5">이 저장소에만 접근하도록 제한한 Fine-grained Personal Access Token을 입력하세요. Repository access는 이 저장소만 선택하고 Contents 권한은 Read and write로 설정해야 합니다. 토큰은 브라우저 메모리에서만 사용하며 저장하지 않습니다.</p><label for="adminTokenInput" style="display:block;font-weight:700;margin:12px 0 5px">GitHub token</label><input id="adminTokenInput" type="password" autocomplete="off" spellcheck="false" style="width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px"><p class="muted" style="font-size:12px">인증 후 GitHub 계정과 저장소 관리자 권한을 확인합니다. 권한이 없으면 편집 기능을 열지 않습니다.</p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="adminLoginCancel">취소</button><button class="btn primary" type="submit" id="adminLoginSubmit">관리자 인증</button></div></form></div>
 <main><div class="note"><b>Working database:</b> Filter GP and LP universes, qualify current mandates, then match capital needs. PA Plan fund examples are market comparables and historical closes, not assertions of active mandates.</div>
-<nav class="tabs"><button class="tab active" data-tab="gp">GP Pipeline</button><button class="tab" data-tab="sec">SEC Form D Tracker</button><button class="tab" data-tab="lp">LP Pipeline</button><button class="tab" data-tab="pa">PA Plan</button><button class="tab" data-tab="crm">PA CRM</button><button class="tab" data-tab="match">GP–LP Match</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="gp">GP Pipeline</button><button class="tab" data-tab="lp">LP Pipeline</button><button class="tab" data-tab="pa">PA Plan</button><button class="tab" data-tab="sec">SEC Form D Tracker</button><button class="tab" data-tab="crm">PA CRM</button><button class="tab" data-tab="match">GP–LP Match</button></nav>
 <div class="kpis"><div class="kpi"><strong id="gpCount">0</strong><span>Global GP records</span></div><div class="kpi"><strong id="lpCount">0</strong><span>Korean LP records</span></div><div class="kpi"><strong id="paCount">7</strong><span>APAC fundraising comparables</span></div><div class="kpi"><strong>5</strong><span>LP diligence dimensions</span></div></div>
 <section id="gpView" class="view panel"><h2>Global GP Pipeline</h2><p class="sub">Search and filter the GP universe. Use Edit Data to edit visible table cells in this browser session.</p>
 <div class="filters" id="gpFilters"></div><div class="toolbar"><span class="count" id="gpResultCount"></span><span class="edit-hint" id="editHint"></span><button class="btn" onclick="clearFilters('gp')">Clear filters</button></div><div class="table-wrap"><table><thead><tr id="gpHead"></tr></thead><tbody id="gpBody"></tbody></table></div></section>
@@ -6493,7 +6493,7 @@ function render(w){const cols=getCols(w),all=getList(w),root=$(w+'Filters');let 
 let head=$(w+'Head');head.innerHTML=cols.map(([label,key])=>`<th><button class="sorthead" data-sort="${esc(key)}">${esc(lang==='kr'?(KR[label]||label):label)} ${st.key===key?(st.dir===1?'▲':'▼'):'↕'}</button></th>`).join('');head.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{let k=b.dataset.sort;if(st.key===k)st.dir*=-1;else{st.key=k;st.dir=1}render(w)});
 let body=$(w+'Body');body.innerHTML=items.map(o=>`<tr>${cols.map(([label,key])=>{let v=val(o,key);if(w==='gp'&&key==='AUM'){const cur=val(o,'AUM Currency');if(v&&!/^(not verified|not separately verified|not recorded)$/i.test(String(v))&&cur&&!String(v).toLowerCase().includes(String(cur).toLowerCase()))v=String(v)+' '+String(cur);else if(v&&!/^(not verified|not separately verified|not recorded)$/i.test(String(v))&&!cur)v=String(v)+' (currency not verified)';}let link=(/URL$/.test(key)||key==='Source'||key==='Website')&&/^https?:\/\//i.test(String(v));const shown=translateCell(key,v,o);return `<td ${editing?'contenteditable="true"':''} data-row="${all.indexOf(o)}" data-key="${esc(key)}">${editing?esc(v):(link?("<a href=\""+esc(v)+"\" target=\"_blank\" rel=\"noopener\">"+(lang==="kr"?"보고서 열기":"Open report")+"</a>"):esc(shown||(lang==="kr"?"기록 없음":"Not recorded")))}</td>`}).join('')}</tr>`).join('');body.querySelectorAll('[contenteditable=true]').forEach(td=>td.addEventListener('blur',()=>{let o=all[+td.dataset.row],key=td.dataset.key,next=td.innerText.trim(),previous=String(o[key]??'');if(previous!==next){o[key]=next;adminPendingChanges.push({category:w.toUpperCase(),institution:o['GP Name']||o['LP Name (EN)']||o['LP Name']||'Unknown',field:key,old_value:previous,new_value:next});$('saveBtn').hidden=false;$('saveBtn').disabled=false;$('adminStatus').textContent=(lang==='kr'?'저장 대기 변경: ':'Unsaved changes: ')+adminPendingChanges.length;td.style.color='#1769aa'}}));}
 function clearFilters(w){$(w+'Filters').querySelectorAll('input,select').forEach(x=>x.value='');render(w)}
-function switchTab(t){active=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['gp','sec','lp','pa','crm','match'].forEach(x=>$(x+'View').hidden=x!==t)}
+function switchTab(t){const ids=['gp','lp','pa','sec','crm','match'];if(!ids.includes(t))return;active=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));ids.forEach(x=>{const view=document.getElementById(x+'View');if(view)view.hidden=(x!==t)});if(t==='gp')render('gp');if(t==='lp')render('lp');if(t==='pa')renderPA();if(t==='sec')renderSecFormD();if(t==='crm')renderCRM();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
 
@@ -6617,6 +6617,7 @@ const tabNames = kr ? {
   gp: 'GP 파이프라인',
   lp: 'LP 파이프라인',
   pa: 'PA 계획',
+  sec: 'SEC Form D 트래커',
   crm: 'PA CRM',
   gp203: 'GP 펀드레이징',
   match: 'GP-LP 매칭'
@@ -6624,6 +6625,7 @@ const tabNames = kr ? {
   gp: 'GP Pipeline',
   lp: 'LP Pipeline',
   pa: 'PA Plan',
+  sec: 'SEC Form D Tracker',
   crm: 'PA CRM',
   gp203: 'GP Fundraising',
   sec: 'SEC Form D Tracker',
@@ -6646,7 +6648,7 @@ document.querySelectorAll('.tab').forEach(b => {
  $('excelBtn').textContent=kr?'↓ 엑셀 다운로드':'↓ Download Excel';
  $('paImportBtn').textContent=kr?'펀드 DB 가져오기':'Import Fund Archive';$('paBackupBtn').textContent=kr?'펀드 DB 백업':'Backup Fund Archive';
  $('editHint').textContent=editing?(kr?'셀을 수정한 뒤 GitHub 저장을 누르세요.':'Edit cells, then save changes to GitHub.'):'';
- setupFilters('gp');setupFilters('lp');render('gp');render('lp');renderPA();refreshOutlookNews();loadSecFormD();
+ setupFilters('gp');setupFilters('lp');render('gp');render('lp');renderPA();refreshOutlookNews();
 }
 $('langBtn').onclick=()=>{lang=lang==='en'?'kr':'en';applyLanguage()};
 $('excelBtn').onclick=()=>{
