@@ -6695,7 +6695,7 @@ $('excelBtn').onclick=()=>{
   return v;
  };
  const makeSheet=(name,rows,subtitle)=>{
-  const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
+  const keys=rows.length?[...new Set(rows.flatMap(o=>Object.keys(o))) ]:(name==='SEC Form D Tracker'?['Filing Date','Issuer Name','CIK','Form Type','Fund / Vehicle','GP / Manager','First Sale Date','Offering Amount','Amount Sold','Remaining Amount','Investors','Exemption','Industry','Placement Agent','SEC Filing URL','PA Status','Owner / Next Step']:[]);
   const sheetNames={'GP Pipeline':'GP 파이프라인','LP Pipeline':'LP 파이프라인','PA Plan':'PA 업무 계획','APAC Fund Closes Database':'아시아태평양 펀드 클로징 누적 DB'};
   const sheetName=kr?(sheetNames[name]||name):name;
   const colCount=Math.max(keys.length,1), lastRow=4+rows.length;
