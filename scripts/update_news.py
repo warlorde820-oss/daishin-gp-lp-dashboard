@@ -2,6 +2,7 @@
 """Daishin PA Dashboard 2.0.1 - resilient RSS collector."""
 import json
 import re
+from difflib import SequenceMatcher
 import sys
 import time
 import urllib.error
@@ -68,6 +69,27 @@ def valid_url(url):
 def korean_publisher(source):
     source = (source or "").casefold()
     return any(x.casefold() in source for x in KOREAN_PUBLISHERS)
+
+def headline_fingerprint(title):
+    """Normalize headlines so syndicated copies from different outlets compare equally."""
+    title = clean(title).casefold()
+    # Google News commonly appends the publisher after a spaced dash.
+    title = re.split(r"\\s+[–—-]\\s+", title, maxsplit=1)[0]
+    title = re.sub(r"\\[[^\\]]*\\]|【[^】]*】", " ", title)
+    return re.sub(r"[^가-힣a-z0-9]", "", title)
+
+
+def is_duplicate_headline(candidate, accepted):
+    title = headline_fingerprint(candidate.get("title_ko") or candidate.get("title_en") or "")
+    if not title:
+        return False
+    for prior in accepted:
+        other = headline_fingerprint(prior.get("title_ko") or prior.get("title_en") or "")
+        if not other:
+            continue
+        if title == other or SequenceMatcher(None, title, other).ratio() >= 0.68:
+            return True
+    return False
 
 
 def fetch_feed(query, locale):
@@ -189,11 +211,24 @@ def main():
     if report:
         report["kind"] = "research"
 
-    korean = [x for x in korean if korean_publisher(x.get("source"))][:3]
+    korean = [x for x in korean if korean_publisher(x.get("source"))]
     intl = [x for x in intl if not korean_publisher(x.get("source"))]
     fresh_news, seen = [], set()
-    for item in korean + intl:
-        if item["url"] in seen:
+    accepted_korean = []
+    # Keep at most two genuinely distinct Korean stories; syndicated copies of
+    # the same event are treated as one story even when publisher URLs differ.
+    for item in korean:
+        if item["url"] in seen or is_duplicate_headline(item, accepted_korean):
+            continue
+        seen.add(item["url"])
+        item["kind"] = "news"
+        fresh_news.append(item)
+        accepted_korean.append(item)
+        if len(accepted_korean) >= 2:
+            break
+    # Fill remaining slots with international stories, also suppressing near-identical headlines.
+    for item in intl:
+        if item["url"] in seen or is_duplicate_headline(item, fresh_news):
             continue
         seen.add(item["url"])
         item["kind"] = "news"
