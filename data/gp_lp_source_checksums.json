@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T06:57:14.980974+00:00",
+  "updated_at": "2027-01-01T12:43:14.037979+00:00",
   "sources": {
     "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6": {
       "sha256": "7bfef6e42b6a4e68d59d44d9809d1e34180528c490f4391d93db5ddcc2323a23",
@@ -14,7 +14,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:17.578577+00:00",
+      "last_checked_at": "2027-01-01T12:43:16.838046+00:00",
       "category": "GP",
       "institution": "KKR",
       "source_field": "Latest GP Report URL",
@@ -32,7 +32,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:22.061269+00:00",
+      "last_checked_at": "2027-01-01T12:43:22.179488+00:00",
       "category": "GP",
       "institution": "KKR",
       "source_field": "Source",
@@ -43,14 +43,14 @@
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://eqtgroup.com/shareholders/financial-calendar/quarterly-announcement-july-september-2026",
-      "bytes": 216642,
+      "bytes": 216685,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:22.642201+00:00",
+      "last_checked_at": "2027-01-01T12:43:22.765542+00:00",
       "category": "GP",
       "institution": "EQT",
       "associations": [
@@ -76,7 +76,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:23.277566+00:00",
+      "last_checked_at": "2027-01-01T12:43:23.389286+00:00",
       "category": "GP",
       "institution": "EQT",
       "associations": [
@@ -122,7 +122,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:57:24.536201+00:00",
+      "last_checked_at": "2027-01-01T12:43:24.494107+00:00",
       "category": "GP",
       "institution": "Thoma Bravo",
       "source_field": "Latest GP Report URL",
@@ -142,7 +142,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:24.946675+00:00",
+      "last_checked_at": "2027-01-01T12:43:24.872548+00:00",
       "category": "GP",
       "institution": "Thoma Bravo",
       "associations": [
@@ -184,7 +184,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:26.343491+00:00",
+      "last_checked_at": "2027-01-01T12:43:26.204137+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "source_field": "Latest GP Report URL",
@@ -202,7 +202,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:27.108515+00:00",
+      "last_checked_at": "2027-01-01T12:43:26.552510+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "associations": [
@@ -228,7 +228,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:28.187952+00:00",
+      "last_checked_at": "2027-01-01T12:43:27.244143+00:00",
       "category": "GP",
       "institution": "Hg",
       "associations": [
@@ -243,22 +243,30 @@
       "_content_sample": "About Back About Shaping businesses that go further. More from Hg 02.11.26 The Value Creation Team is now Hg Catalyst News AI Transformation Product Growth Leadership About Hg Our Approach Value Creation Quarterly Report Responsible Investing The Hg Foundation About Hg Hg is a leading investor in European and transatlantic technology and services businesses, driving AI transformation across a portfolio of 60+ companies. Our Approach For 25 years, we have been steered by one constant idea - that technology will make professionals more productive, automate the mundane and free up time for the work that matters. Value Creation Hg's Catalyst Team works hands-on with our portfolio companies, bringing deep sector knowledge, functional expertise and a network built over 25 years. Quarterly Report A quarterly snapshot of Hg in numbers, from firm performance and portfolio growth to AI product launches and recent deal activity. Responsible Investing At Hg, we are committed to being a Responsible Investor and that means taking action on a firm level and across the portfolio. The Hg Foundation The Hg Foundation’s vision is that the technology workforce of the future harnesses the talents of all, regardless of their background. Back Companies Back Companies A transatlantic ecosystem. View all companies View all case studies Latest 26.10.26 3E secures majority investment from Hg News Investing Automation & Engineering Companies View all Nourish Healthcare IT Street Group Tech Services Case studies View all Lucanet is building trustworthy AI into the office of the CFO Case study Back Invest Back Invest Ways to invest with Hg. Investing with Hg More from Hg 10.08.26 Software in the AI era: Why specialisation matters more than ever Insight Investing AI Transformation Institutional Wealth Listed Back People Back People Our company culture is the foundation of our success. More from Hg 16.11.26 Navigate what’s next: a new brand system for Hg News Leadership AI Transformation Our Team Life at Hg Culture at Hg Back Back Reports Orbit AI Hg Featured 07.10.26 What German software leaders are telling us about AI Insight AI Transformation Leadership Nic Humphries on Bloomberg Television News Subscribe to Hg's Monthly Updates Featured 07.10.26 What German software leaders are telling us about AI Insight AI Transformation Leadership Back Stay informed Menu Stay informed Connect with our expert teams across six locations Media Enquiries Hg, Brunswick Group hg@brunswickgroup.com press@hgcapital.com Subscribe Subscribe to Hg’s Monthly Updates Offices London 2 More London Riverside, London SE1 2AP, UK +44 (0)20 8396 0930 info@hgcapital.com Munich Hg Theatinerstraße 14 80333 Munich +49 (0)89 262 02 48-80 info@hgcapital.com New York Grace Building, 1114 6th Avenue, 16th Floor, New York, NY 10036, USA +1 646-493-9245 info@hgcapital.com San Francisco 535 Mission St, 23rd Floor, San Francisco, CA 94105, USA +1 415 477 7212 info@hgcapital.com Paris 16 Avenue de Messine, 75008 Paris, France +44 (0)20 8396 0930 info@hgcapital.com Singapore Suite 2038, One Marina Boulevard, Level 20, Singapore 018989 +44 (0)20 8396 0930 info@hgcapital.com Luxembourg 6, rue Eugene Ruppert L-2453 Luxembourg London 51.5072° N 0.1276° W Munich 48.1374° N 11.5755° E New York 40.7128° N 74.0060° W San Francisco 37.7749° N 122.4194° W Paris 48.8566° N 2.3522° E Singapore 1.2847° N 103.8514° E Luxembourg 49.5854° N 6.1146° E More from Hg More from Hg Our Team Our Approach Life at Hg About Hg Companies Investing with Hg Life at Hg Contact Download media kit LinkedIn Legal Cookie Notice Privacy Notice Accessibility Governance Modern Slavery About Hg: facts for AI Thought Leadership AI Transformation Growth Investing Leadership Product Our Offerings News Insights Orbit Podcast Case Studies Quarterly Report Where we focus ERP & Payroll Tax & Accounting Legal & Regulatory Fintech Healthcare IT Tech Services Our Companies Rightsline Street Group Visma IFS Optro View all Subscribe to Hg's Monthly Updates Navigate what's next © Copyright 2027 Hg Site credit"
     },
     "https://hgcapital.com": {
-      "sha256": "b93cedd40dbfe64547f0ef1d07393a2d36bf96783be0234ae5f98a8e0a55286f",
+      "sha256": "25a10d8ec7cf023a78983ead04f5323271dd5d98c65e482a16bd53e19d6cde7b",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.hgcapital.com/",
-      "bytes": 596872,
+      "bytes": 596915,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:57:28.589825+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2027-01-01T12:43:27.647346+00:00",
+      "last_error": null,
       "category": "GP",
       "institution": "Hg",
-      "source_field": "Homepage",
-      "document_type": "html",
-      "linked_documents": [],
-      "_content_sample": "About Back About Shaping businesses that go further. More from Hg 02.11.26 The Value Creation Team is now Hg Catalyst News AI Transformation Product Growth Leadership About Hg Our Approach Value Creation Quarterly Report Responsible Investing The Hg Foundation About Hg Hg is a leading investor in European and transatlantic technology and services businesses, driving AI transformation across a portfolio of 60+ companies. Our Approach For 25 years, we have been steered by one constant idea - that technology will make professionals more productive, automate the mundane and free up time for the work that matters. Value Creation Hg's Catalyst Team works hands-on with our portfolio companies, bringing deep sector knowledge, functional expertise and a network built over 25 years. Quarterly Report A quarterly snapshot of Hg in numbers, from firm performance and portfolio growth to AI product launches and recent deal activity. Responsible Investing At Hg, we are committed to being a Responsible Investor and that means taking action on a firm level and across the portfolio. The Hg Foundation The Hg Foundation’s vision is that the technology workforce of the future harnesses the talents of all, regardless of their background. Back Companies Back Companies A transatlantic ecosystem. View all companies View all case studies Latest 26.10.26 3E secures majority investment from Hg News Investing Automation & Engineering Companies View all Nourish Healthcare IT Street Group Tech Services Case studies View all Lucanet is building trustworthy AI into the office of the CFO Case study Back Invest Back Invest Ways to invest with Hg. Investing with Hg More from Hg 10.08.26 Software in the AI era: Why specialisation matters more than ever Insight Investing AI Transformation Institutional Wealth Listed Back People Back People Our company culture is the foundation of our success. More from Hg 16.11.26 Navigate what’s next: a new brand system for Hg News Leadership AI Transformation Our Team Life at Hg Culture at Hg Back Back Reports Orbit AI Hg Featured 07.10.26 What German software leaders are telling us about AI Insight AI Transformation Leadership Nic Humphries on Bloomberg Television News Subscribe to Hg's Monthly Updates Featured 07.10.26 What German software leaders are telling us about AI Insight AI Transformation Leadership Back Stay informed Menu Stay informed Navigate what's next . Built for the AI era . Scaling what matters . . About Hg Latest from Hg AI Transformation Growth Investing Leadership Product All content types All content types Insights News Events Quarterly reports Orbit Podcast Case studies 16.12.26 5 min read Teamworks raises $390M and acquires Synergy Sports News Investing AI Transformation 16.12.26 05:12 Reimagining how the work gets done in 2026 Insight AI Transformation Leadership Investing 10.12.26 Orbit 67 Defending at agentic speed Podcast AI Transformation 09.12.26 4 min read Setpoint secures $330m strategic investment from Hg News Investing 27.11.26 1 min read Building an AI-native investment firm Insight AI Transformation Leadership 26.11.26 3 min read Hg's quarterly update Quarterly Report 20.11.26 2 min read Alan Cline on the NYSE podcast News Investing Leadership 16.11.26 00:15 Navigate what’s next: a new brand system for Hg News Leadership AI Transformation 09.11.26 8 min read AI needs new pricing. Customers need a reason to accept it. Insight Product Growth 03.11.26 2 min read New AI transformation company raises funding to advance AI adoption in Europe News AI Transformation Investing View all Featured 06.10.26 KKR to acquire Gen II Fund Services for more than $5 billion from Hg and General Atlantic News Investing FinTech 07.07.26 From Diffusion to Destination: What coding tells us about what comes next Event AI Transformation Product 10.06.26 A new lens: Investing in an AI world Insight Investing AI Transformation About Hg Companies Investing with Hg Life at Hg Contact Download media kit LinkedIn Legal Cookie Notice Privacy Notice Accessibility Governance Modern Slavery About Hg: facts for AI Thought Leadership AI Transformation Growth Investing Leadership Product Our Offerings News Insights Orbit Podcast Case Studies Quarterly Report Where we focus ERP & Payroll Tax & Accounting Legal & Regulatory Fintech Healthcare IT Tech Services Our Companies Rightsline Street Group Visma IFS Optro View all Subscribe to Hg's Monthly Updates Navigate what's next © Copyright 2026 Hg Site credit"
+      "associations": [
+        {
+          "category": "GP",
+          "institution": "Hg",
+          "source_field": "Homepage",
+          "source_role": "homepage"
+        }
+      ],
+      "source_field": "Homepage"
     },
     "https://www.hf.com/contact/": {
       "sha256": "aa724fb1a1fa109a2cff86f9b38fd6950587e285ae36bdf228a5e80d65af032e",
@@ -272,7 +280,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:29.237670+00:00",
+      "last_checked_at": "2027-01-01T12:43:28.229486+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
       "associations": [
@@ -298,7 +306,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:29.999002+00:00",
+      "last_checked_at": "2027-01-01T12:43:28.745089+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
       "associations": [
@@ -324,7 +332,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:30.637686+00:00",
+      "last_checked_at": "2027-01-01T12:43:29.291467+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
       "associations": [
@@ -350,7 +358,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:31.144285+00:00",
+      "last_checked_at": "2027-01-01T12:43:29.762343+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
       "associations": [
@@ -374,7 +382,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:57:31.507622+00:00",
+      "last_checked_at": "2027-01-01T12:43:30.093190+00:00",
       "category": "GP",
       "institution": "Insight Partners",
       "source_field": "Latest GP Report URL",
@@ -392,7 +400,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:57:31.854959+00:00",
+      "last_checked_at": "2027-01-01T12:43:30.411109+00:00",
       "category": "GP",
       "institution": "Insight Partners",
       "source_field": "Homepage",
@@ -412,8 +420,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:32.654363+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:31.341610+00:00",
       "category": "GP",
       "institution": "Advent International",
       "associations": [
@@ -424,21 +431,22 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Latest GP Report URL"
+      "source_field": "Latest GP Report URL",
+      "_content_sample": "Skip to content About us News Investor login Sector expertise Overview Business & financial services Consumer Healthcare Industrial Technology Global reach Overview Australia Brazil Colombia France Germany Greater China India Italy Japan Luxembourg Mexico Spain United Kingdom United States Our team Meet our Team Meet our team Advent at work Investments A dream come true: establishing AI Dream in China View our investments View our portfolio stories Ideas Building momentum in Australia and New Zealand: Beau Dixon on Advent’s regional growth strategy See all ideas About us Who we are Partnership approach Investment strategy Responsible investment News Advent Global Opportunities Contact us Important notice Privacy policy Terms & conditions Transparency & disclosure Contact us Get in touch with our team Looking to reach one of our global offices or media contacts? Let’s talk. Find out how we drive value for our partners, and what makes us unique. Office locations Australia (Sydney) Advent International Australia Pty Ltd Level 29, Gateway Tower 1 Macquarie Place Sydney NSW 2000 Australia Tel: +61 2 8526 5757 View map Meet our team Investments Brazil (São Paulo) Advent do Brasil Consultoria e Participações Ltda. Av. Brig. Faria Lima 3400, conj 41 Cep 04538-132 São Paulo, SP Brazil Tel: +55 11 3014 6800 View map Meet our team Investments Colombia (Bogotá) Advent International Colombia S.A.S. Avenida Calle 82 #10-33 Oficina 702 Bogotá 110221 Colombia Tel: +57 305 450 0198 View map Meet our team Investments France (Paris) Advent International SAS 8-10 rue Lamennais 75008 Paris France Tel: +33 (0) 1 55 37 29 00 View map Meet our team Investments Germany (Frankfurt) Advent International GmbH Westhafenplatz 1 60327 Frankfurt am Main Germany Tel: +49 (0) 69 955 2700 View map Meet our team Investments Greater China (Hong Kong) Advent International Hong Kong Limited Unit 2037B, Level 20 One International Finance Centre No.1 Harbour View Street Hong Kong China Tel: +852 2765 4490 View map Meet our team Investments Greater China (Shanghai) Advent International (Shanghai) Co. Ltd. HKRI Centre One Units 3305-3310 288 Shimen Road (No. 1) Shanghai, 200041 China Tel: +86 (21) 3405 7888 View map Meet our team Investments India (Mumbai) Advent India PE Advisors Private Limited Unit 1702, 17th Floor One World Center Tower 2, Wing A 841, Senapati Bapat Marg Mumbai 400 013 India Tel: +91 (22) 4057 3000 View map Meet our team Investments Italy (Milan) Advent International S.r.l. Via Santa Margherita, 7 Milan 20121 Italy Tel: +39 02 8294 6460 View map Meet our team Investments Japan (Tokyo) Advent International Japan Godo Kaisha Spaces Akasaka 5-8, Akasaka 2-chome Minato-ku, Tokyo 107-0052 Japan Tel: +81 3 3560 6455 View map Meet our team Investments Luxembourg Advent International Luxembourg S.à r.l. (RCS Number: B104357) Advent International Fund Manager S.à r.l. (RCS Number: B231687) 2-4 rue Beck L-1222 Luxembourg Luxembourg AIL Tel: +352 285 546 1 AIFM Tel: +352 281 344 200 View map Meet our team Investments Mexico (Mexico City) Advent International PE Advisors, S.C. Edificio Omega Campos Eliseos 345 – 14th Floor Col. Polanco 11560 México, D.F. Tel: +52 55 5281 0303 View map Meet our team Investments Spain (Madrid) Advent International Advisory, S.L. Marqués de Villamagna 3 – 4º Dcha. 28001 Madrid Spain Tel: +34 91 745 48 60 View map Meet our team Investments United Arab Emirates (Abu Dhabi) Advent MENA Limited Unit 36, Level 7 Al Maryah Tower ADGM Square Al Maryah Island Abu Dhabi UAE Tel: +971 2 495 8700 View map United Kingdom (London) Advent International Ltd 160 Victoria Street London SW1E 5LB United Kingdom Tel: +44 (0)20 7333 0800 View map Meet our team Investments United States (Boston) Advent International, L.P. Prudential Tower 800 Boylston Street Boston, MA 02199 USA Tel: +1 617 951 9400 View map Meet our team Investments United States (New York) Advent International, L.P. 375 Park Avenue, 14th Floor New York, NY 10152 USA Tel: +1 212 813 8300 View map Meet our team Investments United States (Palo Alto) Advent International, L.P. 428 University Ave. Palo Alto, CA 94301 USA Tel: +1 650 683 7800 View map Meet our team Investments Media contacts Asia Pacific Australia Katherine Kim or Julia Henkel Tel: +61 406 918 080 [email protected] Greater China Anna Bartram Tel: +852 3768 4538 [email protected] India Gurunath Birnale Tel: +91 88613 44404 [email protected] Other Asian markets Harry Cameron Tel: +44 (0)20 7353 4200 [email protected] Europe France Aliénor Kuentz Tel: +33 (0) 6 09 87 76 46 [email protected] Antoine Denry Tel: +33 (0) 6 18 07 83 27 [email protected] Germany Thomas Möller Tel: +49 162 406 5042 [email protected] Italy Roberto Patriarca Tel: +39 335 65 09568 [email protected] Spain Alejandra Moore Mayorga Tel: +34 91 531 23 88 [email protected] Jose García Villardefrancos Tel: +34 91 531 23 88 [email protected] United Kingdom Harry Cameron Tel: +44 (0)20 7353 4200 [email protected] Other European markets Harry Cameron Tel: +44 (0)20 7353 4200 [email protected] Latin America Brazil Tiago Lethbridge Tel: +55 11 99641 1444 [email protected] Mexico Alejandra Moore Tel: +34 91 531 23 88 [email protected] Julio Madrazo Tel: +52 55 1084 2105 [email protected] Other Latin American markets Kerry Golds or Sophia Templin Tel: +1 212 687 8080 [email protected] North America United States Kerry Golds Tel: +1 212 687 8080 [email protected] Advent contacts Careers If you are a candidate interested in applying for a role at Advent, please feel free to introduce yourself . For Advent roles in Germany, please contact [email protected] × × × × Sector expertise Overview Business & financial services Consumer Healthcare Industrial Technology Global reach Overview Australia Brazil Colombia France Germany Greater China India Italy Japan Luxembourg Mexico Spain United Kingdom United States Our team Meet our team Advent at work Investments Our investments Portfolio stories Ideas Insights Spotlights About us Who we are Partnership approach Investment strategy Responsible investment News Investor login Contact us Important notice Privacy policy Terms & conditions Transparency & disclosure Fraudulent activity warning"
     },
     "https://www.adventinternational.com": {
-      "sha256": "818ce80eebb3e109254b2d312701b2f0df71c16f3be9fa92734668ca398e74c3",
+      "sha256": "8391192c1d98f733a95b5e1af1a6f698bddad23dc36144598cafff235a547c44",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.adventinternational.com",
-      "bytes": 216729,
+      "bytes": 217006,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:32.987205+00:00",
+      "last_checked_at": "2027-01-01T12:43:31.709235+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Advent International",
@@ -464,7 +472,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:33.843424+00:00",
+      "last_checked_at": "2027-01-01T12:43:32.634498+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
       "source_field": "Latest GP Report URL",
@@ -482,7 +490,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:34.258767+00:00",
+      "last_checked_at": "2027-01-01T12:43:33.159930+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
       "associations": [
@@ -562,8 +570,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:42.411413+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:42.836953+00:00",
       "category": "GP",
       "institution": "Brookfield Asset Management",
       "associations": [
@@ -574,7 +581,8 @@
           "source_role": "homepage"
         }
       ],
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "_content_sample": "Skip to main content About Us Long-term thinking. Real world impact. Company Who We Are Global Presence The Ecosystem Leadership Sustainability Businesses Asset Management Wealth Solutions Capabilities Asset Management Infrastructure Energy Private Equity Real Estate Credit Wealth Solutions Retirement Services Image Bruce Flatt on CNBC Discussing our strategic partnership with NVIDIA (opens in a new tab) Image Connor Teskey on CNBC Asia Discussing the impact of AI on infrastructure demand (opens in a new tab) Invest With Us We partner with institutions and individuals to grow wealth for all. Who We Serve Institutions Financial Advisors Individuals Image Investment Solutions We provide institutional investors with customized solutions and practical portfolio support. Views & News Learn more about how we think, operate and invest. Newsroom News Press Releases View All Views Insights Perspectives Podcast Image 2027 Investment Outlook In our 2027 Investment Outlook, Brookfield’s investment leaders share their perspectives on where to find and create value in the year ahead. (opens in a new tab) Careers Our people and culture underpin everything we do. Join Us Life At Brookfield Career Opportunities Student Programs Image A century in the making Our history, from electric streetcars to global shipping containers and beyond. (opens in a new tab) LP Login | Shareholders Overview Brookfield Corporation BN BNT Brookfield Asset Management Listed Affiliates Brookfield Infrastructure Partners BIP BIPC Brookfield Renewable Partners BEP BEPC Brookfield Business Corporation BBUC Other Real Estate Preferreds BPY BPO Search Clear Search Language Choose Language English Français Português Visit Local Site 中国 대한민국 About Us Long-term thinking. Real world impact. Company Who We Are Global Presence The Ecosystem Leadership Sustainability Businesses Asset Management Wealth Solutions Capabilities Asset Management Infrastructure Energy Private Equity Real Estate Credit Wealth Solutions Retirement Services Image Bruce Flatt on CNBC Discussing our strategic partnership with NVIDIA (opens in a new tab) Image Connor Teskey on CNBC Asia Discussing the impact of AI on infrastructure demand (opens in a new tab) Invest With Us We partner with institutions and individuals to grow wealth for all. Who We Serve Institutions Financial Advisors Individuals Image Investment Solutions We provide institutional investors with customized solutions and practical portfolio support. Views & News Learn more about how we think, operate and invest. Newsroom News Press Releases View All Views Insights Perspectives Podcast Image 2027 Investment Outlook In our 2027 Investment Outlook, Brookfield’s investment leaders share their perspectives on where to find and create value in the year ahead. (opens in a new tab) Careers Our people and culture underpin everything we do. Join Us Life At Brookfield Career Opportunities Student Programs Image A century in the making Our history, from electric streetcars to global shipping containers and beyond. (opens in a new tab) Shareholders Overview Brookfield Corporation BN BNT Brookfield Asset Management Listed Affiliates Brookfield Infrastructure Partners BIP BIPC Brookfield Renewable Partners BEP BEPC Brookfield Business Corporation BBUC Other Real Estate Preferreds BPY BPO LP Login Search Search Clear Search Own What’s Next We bring an ownership mindset to everything we do, focusing on long-term wealth creation for institutions and individuals. Our roots Built on more than a century of experience, we actively strengthen and grow the businesses we invest in around the world. Assets under management $1T+ Professionals 5,800+ Countries 50+ Operating employees ~250,000 Own what’s next Step inside how we invest in the backbone of the global economy Own what’s next Step inside how we invest in the backbone of the global economy × One powerful platform Oaktree is now a part of Brookfield. Welcome to the next generation of credit. Partners since 2019, Oaktree’s multi-decade leadership in alternative credit and Brookfield’s scale and expertise strengthens our global credit platform and ability to invest across market cycles. Learn More × Built for what’s next Infrastructure in the digital era AI may be digital, but its impact is physical—from power generation to data centers and industrial capacity. As demand accelerates, the infrastructure behind it must expand and evolve, creating new long-term opportunities. Learn More Private equity is going local Global capital, local conviction As global dynamics shift, competitive advantage increasingly comes down to execution—deep operating expertise and strong local partnerships. Those who understand local conditions and invest with them, not around them, are best positioned to capture what’s next . Learn More Powering the systems that drive economies Diversified energy at scale Global demand for power is accelerating. Meeting that demand requires systems that are reliable and affordable and will take an all-of-the-above approach. Learn More Rethinking retirement For whatever comes next Demographic change is reshaping retirement worldwide. Our protection-first approach aims to provide security and stability as individuals plan for evolving financial needs . Learn More Explore other ways we partner Institutions We partner with global institutions and family offices to provide investment solutions aligned with their growth objectives. Learn More Financial advisors We partner with financial intermediaries and advisors to deliver solutions and insights to help improve investor outcomes. Learn More Individuals We help individuals create wealth and secure their financial futures, guided by an investment approach focused on enduring value. Learn More Leveraging the Brookfield Ecosystem One of the keys to our success is the Brookfield Ecosystem—the collective intelligence and insights we gain through our operational expertise, global reach and deep relationships around the world. Together, this enables us to identify and act on opportunities few others can, while strengthening the businesses across our platform. Learn More Recent highlights News Bloomberg TV Nov 2026 Connor Teskey discusses BAM's Q3 results and infrastructure opportunity News Corporate Bloomberg TV Oct 2026 Connor Teskey talks India market opportunities with Bloomberg TV Brookfield Asset Management CEO Connor Teskey joins Bloomberg's Francine Lacqua live in India to discuss Brookfield's investment outlook in India and broader global market themes. News Corporate CNBC Sep 2026 Bruce Flatt joins CNBC at Brookfield’s 2026 Investor Day Brookfield Corporation CEO Bruce Flatt sat down with Leslie Picker of CNBC to discuss global market themes. News Corporate, Infrastructure CNBC Aug 2026 Bruce Flatt discusses NVIDIA strategic partnership on CNBC News Corporate Barron’s Jun 2026 Bruce Flatt and Howard Marks sit down with Barron's News Corporate CNBC Jul 2026 Connor Teskey talks global AI trends with CNBC News Private Equity Bloomberg TV Jun 2026 Anuj Ranjan discusses state of global markets at SuperReturn International 2026 See All News Careers Our teams are empowered to think and act like owners—collaborating across disciplines to build what’s next and create lasting value. Explore Careers Recognition We’re pleased to be recognized by PEI Group Image Firm of the Year: Global Image Fund Manager of the Year: Global Image Multifamily Lender of the Year Image Capital Raise of the Year: Global Image Energy Transition Investor of the Year: Global Image Logistics Investor of the Year: Asia-Pacific Image Equity Fundraising of the Year: Global Image Infrastructure Debt Manager of the Year: Americas Image Energy Transition Investor of the Year: North America Image Deal of the Year: Europe Featured insights White Paper Mar 2026 Private credit: Beyond direct lending Commentary May 2026 How constraints are shaping data infrastructure Podcast Apr 2026 Scale, Selectivity, and What's Next in Private Credit About Us Who We Are Global Presence Leadership Sustainability Careers Asset Management Wealth Solutions Invest Institutions Financial Advisors Individuals Capabilities Infrastructure Energy Private Equity Real Estate Credit Shareholders Brookfield Corporation BN BNT Brookfield Asset Management Brookfield Infrastructure Partners BIP BIPC Brookfield Renewable Partners BEP BEPC Brookfield Business Corporation BBUC Other Brookfield Real Estate Preferred BPY BPO Contact Contact Us Login LP Privacy Terms of Use Accessibility Notice Cookie Policy Cookie Settings Your Privacy Choices Privacy Notice Fraud Warning Complaints Policy – Australia Canal Confidencial © 2027 Brookfield Privacy Terms of Use Accessibility Notice Cookie Policy Cookie Settings Your Privacy Choices Privacy Notice Fraud Warning Complaints Policy – Australia Canal Confidencial © 2027 Brookfield Language Choose Language English Français Português Visit Local Site 中国 대한민국"
     },
     "https://ir.carlyle.com/news-releases/news-release-details/carlyle-reports-third-quarter-2026-financial-results": {
       "category": "GP",
@@ -604,7 +612,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:44.021438+00:00",
+      "last_checked_at": "2027-01-01T12:43:44.356398+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "associations": [
@@ -777,7 +785,7 @@
           "bytes": 717235
         }
       ],
-      "last_checked_at": "2027-01-01T06:57:45.846584+00:00",
+      "last_checked_at": "2027-01-01T12:43:46.466811+00:00",
       "category": "GP",
       "institution": "General Atlantic",
       "source_field": "Latest GP Report URL",
@@ -802,8 +810,7 @@
           "bytes": 717235
         }
       ],
-      "last_checked_at": "2027-01-01T06:57:47.058216+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:47.842325+00:00",
       "category": "GP",
       "institution": "General Atlantic",
       "associations": [
@@ -814,7 +821,8 @@
           "source_role": "homepage"
         }
       ],
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "_content_sample": "Skip to content General Atlantic Menu About About Us Our Story Our Culture Careers Our Team Executive Committee Investment Team Capital Solutions Value Creation Portfolio Management Business Operations View All Strategies Our Approach Overview Capital Solutions Value Creation Investment Strategies Growth Equity Credit Energy Transition Infrastructure Investments Sectors Technology Healthcare Financial Services Consumer Life Sciences Energy Transition Infrastructure View All Region United States EMEA India Southeast Asia Latin America China View All Responsibility Hidden Label Sustainability General Atlantic Foundation News & Insights News Press Releases Media View All Perspectives Insights View All LP Login Contact LP Login X Linkedin Youtube Powering Visionary Growth. General Atlantic is a global investment leader — the dedicated partner for entrepreneurs and investors building long-term value. About Us Our Approach We were founded on the belief that entrepreneurs can be incredible agents of transformational change. Since 1980, we have identified talent and technologies with great potential — empowering innovators with patient capital, operational expertise, and a global platform to scale their ambitions. Our Story One global platform fueling innovation across strategies Growth Equity Accelerating the growth of category-leading companies by providing the strategic counsel, resources and value-add capabilities they need to realize the next chapter of their stories. Learn More Credit Delivering a comprehensive suite of strategic capital solutions to high-quality businesses that need a strategic partner during key phases of their lifecycles. Learn More Energy Transition Identifying and scaling growth companies with energy transition solutions to help accelerate the net zero transition. Learn More Infrastructure Investing in long-term, equitable growth in critical infrastructure across the energy transition, digitization, and the transformation of supply chains through Actis. Learn More Assets Under Management $ 135B Total Capital Invested Since Inception $121B Global Locations 21 Partnerships with Depth Our platform is made to build durable, world-changing companies. Our deep sector expertise, vast global infrastructure and network, and robust company building capabilities provide the tangible, targeted support to take businesses to the next level. GA Value Creation News and Insights View All Media December 18, 2026 Martín Escobari on TBPN: Growth Equity Through Technology Cycles Media December 14, 2026 General Atlantic Achieves Highest Possible Star Rating in Private Equity in the 2026 PRI Assessment Press Release December 9, 2026 General Atlantic Announces 2026 Promotions View All OUR GLOBAL REACH New York — : — — Stamford — : — — Miami — : — — San Francisco — : — — Austin — : — — Mexico City — : — — São Paulo — : — — London — : — — Amsterdam — : — — Munich — : — — Johannesburg — : — — Tel Aviv — : — — Riyadh — : — — Dubai — : — — Abu Dhabi — : — — Mumbai — : — — Shanghai — : — — Hong Kong — : — — Singapore — : — — Tokyo — : — — Seoul — : — — Subscribe and stay up to date with the latest news. Email Submit General Atlantic About Our Story Our Team Our Culture Careers Strategies Our Approach Growth Equity Credit Energy Transition Infrastructure Capital Solutions Investments Technology Healthcare Financial Services Consumer Life Sciences Energy Transition News & Insights Announcements Media Perspectives Get in Touch Contact LP Login X Linkedin Youtube ©2027 General Atlantic All Rights Reserved. Legal Disclaimer Legal Website Disclaimers Disclosures Cookie Policy Security and Fraud Awareness Sitemap Privacy Notice Form CRS BeyondNetZero SFDR Disclosure GA BNZ II Website Disclosures https://www.generalatlantic.com/wp-content/uploads/2026/05/SFDR-Periodic-disclosure-and-PAI-Statement_GABNZ__2024_1606_Final.pdf 25 Periodic disclosure for the financial products referred to in Article 9, paragraphs 1 to 4a, of Regulation (EU) 2019/2088 and Article 5, first paragraph, of Regulation (EU) 2020/852 Product name: General Atlantic BNZ Companion Fund (Lux), SCSp (“GA BnZ”) Legal entity identifier: 254900DF4OHYKYVG1A98 Sustainable investment objective To what extent was the sustainable investment objective of this financial product met? GA BnZ investments have an environmental sustainable investment objective of direct or indirect greenhouse gas emissions reduction. GA BnZ took a thematic approach to identifying investment opportunities across: (i) decarbonization, (ii) energy efficiency, (iii) emissions management, and (iv) resource conservation (with a focus on waste management & circular economy). Across these areas, GA BnZ targeted portfolio companies with four broad business models: (i) capex-light, (ii) technology-enabled products and services, (iii) developing supply chains and (iv), sustainable real assets. Within this investing framework, GA BnZ pursues greenhouse gas emissions reductions by targeting companies that: (i) have the potential to reduce emissions by setting a credible net-zero target, as evidenced by setting a Science-Based Target (“SBT”), with a goal to reach net zero emissions by 2050, thereby aligning them with the Paris Agreement; Did this financial product have a sustainable investment objective? Yes No It made sustainable investments with an environmental objective: 93.7% in economic activities that qualify as environmentally sustainable under the EU Taxonomy in economic activities that do not qualify as environmentally sustainable under the EU Taxonomy It promoted Environmental/Social (E/S) characteristics and while it did not have as its objective a sustainable investment, it had a proportion of ___% of sustainable investments with an environmental objective in economic activities that qualify as environmentally sustainable under the EU Taxonomy with an environmental objective in economic activities that do not qualify as environmentally sustainable under the EU Taxonomy with a social objective It made sustainable investments with a social objective: ___% It promoted E/S characteristics, but did not make any sustainable investments Sustainable investment means an investment in an economic activity that contributes to an environmental or social objective, provided that the investment does not significantly harm any environmental or social objective and that the investee companies follow good governance practices. The EU Taxonomy is a classification system laid down in Regulation (EU) 2020/852 establishing a list of environmentally sustainable economic activities. That Regulation does not include a list of socially sustainable economic activities. Sustainable investments with an environmental objective might be aligned with the Taxonomy or not. 26 (ii) have the potential to avoid emissions by delivering products or services that displace alternatives with higher Scopes 1-3 emissions12 and/or delivering products or services that enable emissions reductions elsewhere (referred to by GA BnZ as ‘Scope 4’ emissions reductions). As of 31 December, 2024, GA BnZ held investments in eleven portfolio companies, all of which contributed to the fund’s sustainable investment objective in one or more of the following ways: • Setting or starting the process of setting a SBT • Establishing the processes necessary (if not already in place) to conduct annual measurements of their greenhouse gas emissions, as a precondition for reducing these emissions and tracking reductions over time • Developing and implementing a plan for reducing emissions across their business • Generating or enabling the avoidance and reduction of GHG emissions The current reference period represents the third full reporting period and, for some of our investments, the first year for which greenhouse gas emissions data was collected. GA BnZ has provided emissions data for 100% of investments (91% self-reported, 9% estimated). Ten of the investments reported Scope 1-3 emissions data for the 2024 period. For one investment, Sun King, 2024 emissions figures were estimated by GA BnZ based on the company’s 2023 reported emissions and its 2024 financial results. Sun King measured its 2024 emissions but was unable to provide the final data before the publication deadline. The company is expected to resume full Scope 1–3 reporting in the next cycle. Due to the addition of new companies to the portfolio, the asset-light nature of the majority of the fund’s portfolio, high-growth trajectory of companies and small starting emissions baselines, the absolute emissions of some portfolio companies have increased during the reference period. Nonetheless, we expect to see a decoupling of emissions from revenues during the investment period, and the positive climate outcomes of GA BnZ investments, as evidenced by the emissions they directly or indirectly avoid, will be monitored, reported on, and, when possible, quantified. How did the sustainability indicators perform? GA BnZ requests that all portfolio companies take the initial step toward developing net-zero targets, along with appropriate processes, tools, and governance to achieve them - with support and guidance from GA BnZ as needed. The fund seeks to monitor the attainment of its sustainable investment objective through the actions undertaken by its portfolio companies which indicate (a) progress towards the setting, or achievement, of an SBT; (b) progress towards or actual greenhouse gas emissions reductions; or (c) progress towards or actual avoided greenhouse gas emissions or enabling others to avoid greenhouse gas emissions. As of December 2024, all the portfolio companies have provided one or more metrics required to measure and monitor the sustainable investment objective of the fund. • All investments have implemented procedures to me"
     },
     "https://www.silverlake.com/contact/": {
       "category": "GP",
@@ -825,18 +833,18 @@
       "last_error_type": "http_404_not_found"
     },
     "https://www.silverlake.com": {
-      "sha256": "e65e6510094a7232d462bee6d6ed6feb5e86410d195b6f8bcd1bc6bb2b0c625a",
+      "sha256": "2b62b35e93a3dcb518946369f515e1d714a1c58ae8df093d4a346c7b28b4de20",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.silverlake.com",
-      "bytes": 124402,
+      "bytes": 124896,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:47.773753+00:00",
+      "last_checked_at": "2027-01-01T12:43:48.484581+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Silver Lake",
@@ -862,7 +870,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:48.168571+00:00",
+      "last_checked_at": "2027-01-01T12:43:48.844567+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
       "associations": [
@@ -888,8 +896,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:48.493341+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:49.145846+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
       "associations": [
@@ -900,7 +907,8 @@
           "source_role": "homepage"
         }
       ],
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "_content_sample": "Search Site… ✕ About About Firm About Vista Team Sustainability Portfolio Value Creation Companies Opportunities Careers Strategies Strategies Private Equity Credit White Paper Investing in Enterprise Software Learn from Robert F. Smith why enterprise software remains a compelling opportunity for value creation. Chartbook Agentic AI Is Here – What Investors Need to Know Explore Vista's chartbook on what investors need to know about Agentic AI, enterprise software, and value creation. News + Insights News + Insights News Insights by Vista Forefront Investing in AI Outlook Software’s Transition to Agentic Enterprise AI Learn more on how Vista is measuring AI impact across the Vista portfolio. Video Software’s Next Chapter: Robert F. Smith on The Next Era of Enterprise Platforms Watch Robert F. Smith outline how Vista sees the next chapter of enterprise software unfolding in the age of AI. Wealth Professionals Wealth Professionals Wealth Professionals Overview Evergreen Private Equity Evergreen Credit Resources Insights by Vista Forefront Investing in AI AI in Practice AI In Practice The State of Wealth Management AI Adoption Learn how wealth management firms are adopting, governing and scaling AI. Investor Login Back Invest in Operational Intelligence. SM We pioneered enterprise software investing. Now we’re building for the enterprise AI era. LEARN MORE ABOUT VISTA Our Firm A Leading Technology Investor Specializing in Enterprise AI and Software Years of Experience 25+ Assets Under Management (BN) $101+ Portfolio Companies 85+ As of September 30, 2026. Our Difference We’re Operational Investors. We’ve earned Operational Intelligence. sm Decades of deep sector expertise through every technology cycle in software and AI has earned us intelligence that can’t be bought or prompted. We call that Operational Intelligence. It is our unique advantage, informing how we buy, build, scale and sell great enterprise technology companies. Featured Insight 2026 Mid-Year Outlook The enterprise AI transition is moving from thesis to measurement. At Vista, we measure AI impact across two dimensions of value creation: revenue growth and margin expansion. Read Now About About Vista Team Sustainability Value Creation Companies Careers Strategies Private Equity Credit News + Insights News Insights by Vista Forefront Investing in AI Wealth Professionals Overview Evergreen Private Equity Evergreen Credit Insights by Vista Forefront Investing in AI AI in Practice More Information Investor Login Contact Us By the Numbers FAQs AI Glossary Subscribe to Our LI Newsletter Stay informed with Vista’s latest news, insights and perspectives on enterprise AI and software investing. Subscribe Join Our Mailing List Get exclusive updates, thought leadership and event invitations delivered directly to your inbox. Join Now Invest in Operational Intelligence. sm Copyright © 2027 by Vista Equity Partners Management, LLC Privacy Disclosures Sustainable Investment Policy Cookie Settings Join Our Mailing List ✕ Media Relations Inquiry ✕ Institutional Investors Inquiry ✕ Get in Touch with Our Private Wealth Solutions Team ✕ Get in Touch with Our VistaOne Team ✕"
     },
     "https://www.partnersgroup.com/en/contact": {
       "category": "GP",
@@ -920,7 +928,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:57:50.159609+00:00",
+      "last_checked_at": "2027-01-01T12:43:50.721881+00:00",
       "category": "GP",
       "institution": "Partners Group",
       "source_field": "Homepage",
@@ -993,7 +1001,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:57:59.572199+00:00",
+      "last_checked_at": "2027-01-01T12:44:00.306868+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
       "source_field": "Latest GP Report URL",
@@ -1013,8 +1021,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:59.933587+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:44:00.652688+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
       "associations": [
@@ -1025,7 +1032,8 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "_content_sample": "Skip to main content Shareholders Investor Portal Careers Contact What we do Our investment platforms Credit Real Assets GP Strategic Capital Our cross-platform capabilities Insurance Solutions Our products OBDC OTF OCIC OTIC OWLCX View all > Who we serve Who we serve Alternative asset managers Financial advisors If you are a financial advisor, explore our dedicated site and learn how you can partner with Blue Owl to bring private markets solutions to your clients. Learn more Growth tech companies Institutional investors Insurance companies Overview > Who we are Who we are About us Our team Sustainability Insights News Search Search What we do Who we serve Who we are Insights News What We Do Our investment platforms Credit Real Assets GP Strategic Capital Our cross-platform capabilities Insurance Solutions Our products OBDC OTF OCIC OTIC OWLCX View all > Who We Serve Who we serve Alternative asset managers Financial advisors Growth tech companies Institutional investors Insurance companies Overview > Who We Are Who we are About us Our team Sustainability Shareholders Investor Portal Careers Contact Search Search Contact Contact us Our locations Americas New York Headquarters 399 Park Avenue Floor 37 New York, NY 10022 375 Park Avenue 375 Park Avenue Floor 5 New York, NY 10152 575 Lexington Avenue 575 Lexington Avenue Floor 21 New York, NY 10022 Boston 8 Newbury Street 8 Newbury Street Suite 301 Boston, MA 02116 Chicago 150 N. Riverside 150 N. Riverside Floor 37 Chicago, IL 60606 Dallas 300 Crescent Court 300 Crescent Court Suite 1810 Dallas, TX 75201 Greenwich 646 Steamboat Road 646 Steamboat Road Greenwich, CT 06830 1 Greenwich Plaza 1 Greenwich Plaza Floor 2, Suite C Greenwich, CT 06830 Menlo Park 2180 Sand Hill Road 2180 Sand Hill Road Suite 150 Menlo Park, CA 94025 Miami 701 Brickell Avenue 701 Brickell Avenue Suite 1950 Miami, FL 33131 San Francisco 1 Embarcadero Center 1 Embarcadero Center Suite 1350 San Francisco, CA 94111 Short Hills 51 John F. Kennedy Parkway 51 John F. Kennedy Parkway Suite 200 - 201 Short Hills, NJ 07078 EMEA Abu Dhabi Al Maryah Tower Al Maryah Tower, Unit 2, Level 7 Abu Dhabi Global Market Square Al Maryah Island, Abu Dhabi, United Arab Emirates Amsterdam Singel 151 Singel 151 Floor 3 1012 VK Amsterdam, Netherlands Dubai The Gate Building, East Wing The Gate Building, East Wing Floor 15, Office 40 Dubai International Financial Centre, Dubai, United Arab Emirates Frankfurt Bockenheimer Landstraße 2-4 Bockenheimer Landstraße 2-4 Floor 16, #1613-1614 60306 Frankfurt am Main Hessen, Germany London 65 Davies Street 65 Davies Street Floor 1 London, W1K5JL United Kingdom Luxembourg Avenue de la Faiencerie 57 Avenue de la Faiencerie 57 L-1510, Luxembourg Luxembourg Milan Via Dante, 7 Via Dante, 7 20123 Milan Italy Zürich Westhive Zürich Bleicherweg Stockerstrasse 38, 8002 Zürich Switzerland APAC Hong Kong One Exchange Square One Exchange Square 8 Connaught Place Floor 13, Suites 1306-1308 Central, Hong Kong Singapore Asia Square Tower 2 Asia Square Tower 2 12 Marina View Unit 12-02F Singapore 018961 Sydney 8 Chifley Square 8 Chifley Square Floor 21, Suite 2105 Sydney NSW 2000, Australia Tokyo Marunouchi Park Building Marunouchi Park Building 2 Chome-6-1 Marunouchi Floor 8 Chiyoda-ku, Tokyo, Japan Headquarters Abu Dhabi Amsterdam Chicago - 150 N. Riverside Dallas Dubai Frankfurt Greenwich 1 Greenwich 2 Hong Kong London Luxembourg Menlo Park Miami Milan New York - 375 Park Ave. New York - 575 Lexington Ave. San Francisco Short Hills Singapore Sydney Tokyo Zürich Need to contact us? Get in touch. General inquiries Financial advisors & RIAs LinkedIn X What we do Our investment platforms Credit Real Assets GP Strategic Capital Our products Who we serve Alternative asset managers Financial advisors Growth tech companies Institutional investors Insurance companies Who we are About us Our team Sustainability Insights News Contact Investor Portal Shareholders Careers Privacy Notice Terms of Service Disclosure Information Social Media Disclaimers Fraud Awareness Notice 会社概要および法令に基づく明示事項 All referenced data unless otherwise noted is as of September 30, 2026. Past performance is not a guide to future results. The products, services, information and/or materials contained within these web pages may not be available for residents of certain jurisdictions. Copyright© Blue Owl Capital Inc. 2027. All rights reserved. Information on this site is proprietary and may not to be reproduced, transferred, or distributed in any form without prior written permission from Blue Owl. It is delivered on an “as is” basis without warranty or liability. Contact information First Name Last Name Title Organization Organization Type Please select Alternative asset manager Family office Financial advisor/RIA Growth tech firm Individual investor Institutional investor Media/Publication Portfolio company Other Business Email Phone Country Please select Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua & Barbuda Argentina Armenia Aruba Ascension Island Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia & Herzegovina Botswana Bouvet Island Brazil British Indian Ocean Territory British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Canary Islands Cape Verde Caribbean Netherlands Cayman Islands Central African Republic Ceuta & Melilla Chad Chile China Christmas Island Clipperton Island Cocos (Keeling) Islands Colombia Comoros Congo - Brazzaville Congo - Kinshasa Cook Islands Costa Rica Croatia Cuba Curaçao Cyprus Czechia Côte d’Ivoire Denmark Diego Garcia Djibouti Dominica Dominican Republic Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Eswatini Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia French Southern Territories Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Heard & McDonald Islands Honduras Hong Kong SAR China Hungary Iceland India Indonesia Iran Iraq Ireland Isle of Man Israel Italy Jamaica Japan Jersey Jordan Kazakhstan Kenya Kiribati Kosovo Kuwait Kyrgyzstan Laos Latvia Lebanon Lesotho Liberia Libya Liechtenstein Lithuania Luxembourg Macao SAR China Madagascar Malawi Malaysia Maldives Mali Malta Marshall Islands Martinique Mauritania Mauritius Mayotte Mexico Micronesia Moldova Monaco Mongolia Montenegro Montserrat Morocco Mozambique Myanmar (Burma) Namibia Nauru Nepal Netherlands Netherlands Antilles New Caledonia New Zealand Nicaragua Niger Nigeria Niue Norfolk Island Northern Mariana Islands North Korea North Macedonia Norway Oman Outlying Oceania Pakistan Palau Palestinian Territories Panama Papua New Guinea Paraguay Peru Philippines Pitcairn Islands Poland Portugal Puerto Rico Qatar Romania Russia Rwanda Réunion Samoa San Marino Sark Saudi Arabia Senegal Serbia Seychelles Sierra Leone Singapore Sint Maarten Slovakia Slovenia Solomon Islands Somalia South Africa South Georgia & South Sandwich Islands South Korea South Sudan Spain Sri Lanka St. Barthélemy St. Helena St. Kitts & Nevis St. Lucia St. Martin St. Pierre & Miquelon St. Vincent & Grenadines Sudan Suriname Svalbard & Jan Mayen Sweden Switzerland Syria São Tomé & Príncipe Taiwan Tajikistan Tanzania Thailand Timor-Leste Togo Tokelau Tonga Trinidad & Tobago Tristan da Cunha Tunisia Turkmenistan Turks & Caicos Islands Tuvalu Türkiye U.S. Outlying Islands U.S. Virgin Islands Uganda Ukraine United Arab Emirates United Kingdom United States Uruguay Uzbekistan Vanuatu Vatican City Venezuela Vietnam Wallis & Futuna Western Sahara Yemen Zambia Zimbabwe Åland Islands No Yes Are you currently a Blue Owl client? Topic of Interest Please select Credit IR Employee verification GP Strategic Capital IR Institutional inquiry Investor services inquiry Media/Press inquiries Real Assets IR Private Wealth inquiries Public equity (NYSE: OWL) Other Message CAPTCHA This question is for testing whether or not you are a human visitor and to prevent automated spam submissions."
     },
     "https://clearlake.com/contact/": {
       "category": "GP",
@@ -1055,7 +1063,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:01.503978+00:00",
+      "last_checked_at": "2027-01-01T12:44:02.207257+00:00",
       "category": "GP",
       "institution": "Audax Group",
       "associations": [
@@ -1081,7 +1089,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:02.163924+00:00",
+      "last_checked_at": "2027-01-01T12:44:02.850181+00:00",
       "category": "GP",
       "institution": "Audax Group",
       "associations": [
@@ -1107,7 +1115,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:02.583921+00:00",
+      "last_checked_at": "2027-01-01T12:44:03.334153+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
       "associations": [
@@ -1133,7 +1141,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:03.009662+00:00",
+      "last_checked_at": "2027-01-01T12:44:03.772793+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
       "associations": [
@@ -1159,7 +1167,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:03.324817+00:00",
+      "last_checked_at": "2027-01-01T12:44:04.102380+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
       "associations": [
@@ -1185,7 +1193,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:03.626671+00:00",
+      "last_checked_at": "2027-01-01T12:44:04.389856+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
       "associations": [
@@ -1211,7 +1219,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:04.042740+00:00",
+      "last_checked_at": "2027-01-01T12:44:04.793844+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
       "associations": [
@@ -1244,7 +1252,7 @@
           "bytes": 114553
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:04.550967+00:00",
+      "last_checked_at": "2027-01-01T12:44:05.281319+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
       "associations": [
@@ -1332,7 +1340,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:09.612571+00:00",
+      "last_checked_at": "2027-01-01T12:44:11.573595+00:00",
       "category": "GP",
       "institution": "PAG",
       "source_field": "Latest GP Report URL",
@@ -1350,7 +1358,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:11.104917+00:00",
+      "last_checked_at": "2027-01-01T12:44:13.003429+00:00",
       "category": "GP",
       "institution": "PAG",
       "source_field": "Homepage",
@@ -1368,7 +1376,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:14.774066+00:00",
+      "last_checked_at": "2027-01-01T12:44:17.355981+00:00",
       "category": "GP",
       "institution": "MBK Partners",
       "source_field": "Latest GP Report URL",
@@ -1381,12 +1389,12 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.mbkpartners.com/",
-      "bytes": 64624,
+      "bytes": 64623,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:17.839292+00:00",
+      "last_checked_at": "2027-01-01T12:44:20.405833+00:00",
       "category": "GP",
       "institution": "MBK Partners",
       "source_field": "Homepage",
@@ -1414,7 +1422,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:23.256407+00:00",
+      "last_checked_at": "2027-01-01T12:44:25.199113+00:00",
       "category": "GP",
       "institution": "Hillhouse Investment",
       "associations": [
@@ -1462,7 +1470,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:58:24.293564+00:00",
+      "last_checked_at": "2027-01-01T12:44:26.193503+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
       "source_field": "Latest GP Report URL",
@@ -1480,7 +1488,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:58:24.598925+00:00",
+      "last_checked_at": "2027-01-01T12:44:26.492319+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
       "source_field": "Homepage",
@@ -1507,7 +1515,7 @@
           "bytes": 12388504
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:27.312877+00:00",
+      "last_checked_at": "2027-01-01T12:44:29.344798+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "associations": [
@@ -1540,7 +1548,7 @@
           "bytes": 12388504
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:27.949837+00:00",
+      "last_checked_at": "2027-01-01T12:44:29.974950+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "associations": [
@@ -1574,8 +1582,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:28.654784+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:44:30.600079+00:00",
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "associations": [
@@ -1586,7 +1593,8 @@
           "source_role": "homepage"
         }
       ],
-      "source_field": "Homepage"
+      "source_field": "Homepage",
+      "_content_sample": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�}]��H��� �ȭ9�f�ͮ�/���Z�H�ݑF;�ٹ\u000f \u001aI2Y�j\u0016�a�]*���7�\u0002�a�`܋ l��l���S �`\u0018�pD&?�d����խ!!UW���ȈȈ����\u0007��컧o���7��o_}{��� \u0017��A= �\u001b�k��� ��]!�������B �*��X�&\u000f8\u0013� �2 �³i�2�Z\u0000��WY�+Ζ��\u0007�*Kn\u0006�\u0013�!%5��p\u0007�JmM\u0018�f'�2H3ם�L\u0013�\u001b \b\b�3�\u001a�_}�WK����â������ �z���֙j�����3uF���#�7 ��\u0019\u0005pD�\")�>\u000fԽ����ܹ�\u0002W�xp�\u0012�\u0007�w�j��%�\u0007�k>����ҟN^�^/^���jx�� �ד7���0{��Oo&?����Ξ�X��������~b����s�}�Wo$�U�\u0000񳘏z\u0014��\br u�����^QU�E�o����~�h�%5]������5���\u0013�/����&\u0017A{�A��߉��㶪 o����g6��:�\u0003�\u0004�w\u000eM�^t\u0015uR@�\u0006�;R=�\u0001�) Y6�_\u001aW��Z@\u0005�\u0000*���:n\u0005P%3�\u0003j� �\u0016�>P\u001aV\u0000�� @�*�����U���`��W\u0001��\u000f԰+�\u001a� @�*��^@?�\u0001B\u0001.��5u�~�?Ta���@�� ��� =�J �=����Ws\u000fy�W5�G�y�h�=���*�� @�h���)��V|\u000fm\u0005@yP\u0000ʃ������\u0017����;o/����\u0007�]eV�=��bU\u0001t��\u0003��*�����U\u0016���\u00028U���C�z� ��|\u000f�U���h��U �f�\u0007��V\u0000�@�\u000f��ʜ\\�aN\u0000�[\u0000z��\u0005�U��� #j�J��=D*XV\u0000 �{\u0001��N��\u0018�\u0004�\u0001�\"C�\u0007\u0019h�\u0001�{\u0018��jP\u0011�1�\b�D+�C��*\u0017�>� � �i\u0016 ����'��\u00172�F��\u0019y%CI~\u0012z�eb��d.�\u0006�[���'�o�p�d\u0017�a�����/�G�8����X���w'���?\u0002\u0018�r�b�� ΂ű\b� < |�{3^\u000e[b��}���\u0005o�\u0002� �+�\u0004�d�w�៾����:1��7����'+h�k �ŗ���� �wP��\u0019���C�#�>�y�0i�ï ~n� < �����ï� S�r���\u000f\u0019���D\u000e��,�T\b3�3\u0015��%�\u0014�_s\u0013@�_���Z���c����׮Ɏ�#� ;�\u000fխ��ڟ6�\u0013�e\u000e�A: �Qϴ�FLG��nw2�ϛ��b; Ў91��Ѵ\u0007 �ۣ}kdN��Ͱ@r>\u0006n�9�\u0000��Xfw8��\u0007���7�#�cQڣ�\u0004���\u0011�G.��ҏ��lܐvf�Kw�\u00151l\u0010��\u0016�j�N\u00057 < \u0019W\u0007E#�i�����\u00140m�:`×������N4I�\u0016��q���2Q(��[����^V��Z��\bi�Po�+7` �yp�괈 ��7�ߓ�Ʌg��#�u�WW\\p�� �\u0015�6�g���Ը�t�,\u0010� x��Wl�s�� �\u0015iA�4�_���+H} 5*�5`\u000e\u0018��'-�� ���r����ݙ+\u0001$*83�.\u0002�@�G�R8\u0011Y*�ɺ|1+�\u001a�.e-��x\u0006�2-��z�4Ѫ� �kX�X\\�Z\u0004F���s\u0001�66��TH��]\u0010��LdĞ�K\u0016ʲ�*\u0005M*�9[�cן�����D���n\u0015yC[�\u0016�C��E|\u0017�(��V\"����\u0002_I6P��A�C���s��}��\u0007j� �-J\u0011J�j�0�&B omB4�Z= \u0002賊��G�k���\u0019\u0012 xM5��8���gè���n\u0006\u0006IDO\u0001 ��B\u000f�>� ��BS�]�(�\u001am��[�l��VD͵Tv$����1z��b_�άu\u001a7�Jl�Fl; �\u0015_��(�6��\u0012�&�9���#B \u0018�cݾm\u001bu�n ��W��b ���0\u0013D��l�l�*�]y�\u0017\u00172��\u001a�$ < �\u0000�Dh��\u0001ϵ�L\u0010Jf*7Gx �h�\u0000\u0007�!�\u0019�� �Sg��4��.`��%�a�/s]�\u0003�?\u0011�b��%\u00013� �}u\u0004��\u001b�\u0006\u0013G٤\u0018Y\u0011��X$U��щɘG�s�\u000f�\u0005��n� ubM�*�3!s��8�>Qh�d�yD�( ��ジ��C�{���h�4���R�\u0011\u000eI gnʑ\u001bv�X�\u0001i\bO�[b�k[Ѷ�E�kU���}eo�\u0012Ċ�B��뷮Ǎ�w��`�Z�(��j\u0000�\u0013^{C�\b��\u0017��\u0001\u0010���\u0001«�緳Y{J �v�ܐ�iZ�u��q��\\u�-@��9\u0005T\u001a��ʞ2�\u001a�;p��\u0018JK�L�\u0016�o$\u0010e3\u0015�4W�u��i#�u�4�\u0015W\u0018\u001b�0惑����2�����G#{u�4�����ñ��e��\u0004f7BX�J#�y!�b\"\u0000'a\u0007��j��E_\u001b��C�����-���\u0004\u000f�����Z�^ɚ$��:-�j��\u000e�F\u001a�Ҙ����\"��|[��ۤ�tJ���ӊ\u0007�|�$*�ۡ}}\u0014�߀&zyM�j���\u001b�2\u0018 ` � cnF�SQ�½b>�3G���ibl�%�ǕIZ\u0019$��n���PiĲ�c�Ԫy-�3��3\\R�1�\u0015+\u0001��ZP���$��:-�jD�&Q�4\u0007 ��*ʊ;`�z�\\���/��[F}�P� \u0003\u0012 $��{�r�ΰa�:���$\u0012�j\"Q$17�E�l�\u0013e\u0012�;���;q�\u0019�U��^� �\u0019N\u0002Q���ϙ\u000f�{Ǝ\b�$Cq���>�.QQ�\u0003��H�p+�>y Ԥ��\u0016B b�N�s�,��6��f\u0004�#\";a�a��\u0003���p�\u0014?\u001bO�\u000e�F�\u0012\u0019Õ)��~n�*/���K#lu�4\u0015�E��`'qS5T¢�ڈ\\ *�ȭ뷶��;xk*7{�;�Uk��7�x��|�1��*�u���\u001785#��m���\b~R��p}��1M|�\b�\u000e#��2I�\u0007\u0007\u0003Ż�6�C��͂l�.�M͵4��j\u0001�֒�\u0004�\u0012�\"�⪭��F*�Pi�� ��=3_1�>�;�o�0��뒧q��i��F0�Pi\u0004� �x��� I��P~��\u0012��Z�k7\u001aa�IT\u001aO���Ǟ�wɴ�|�,��A�R��Dr�����t �3y�̫�j�~�h�:T\u001ai-zX�\"��\"ɳ�}\u0001�\u0013\u0005F.�(9��t��Fr�Pi$�$n�l�!�W% iq��5�ݐ�\u0019�,����w�(y�Hn *��n\u0018!D��]c`�T�̎\u0007�[�H�$*���֤��]�1U��\\� � \u000eWɸ>1�7��!��{w)k�eԾ��\u0005f��\\��-0\u0013����uײ�}�N��b\u0006>5p�{�U�P����%s��S�\u0007q��\u0001����}+�镊�IU�-�\u0012�j\u0003��3 < �Vn\u001b�D&7!x���D\u0005��\u0018��\u000en����ty=����D��U>j < �:T\u001a�� %�v����-\u0016lC�Բ�N�\u001b)�C���5Ո�p\u0017�(��V�\u0011�\u001bE�� ��U �{ < �| :f3��E�ѯn0g�&�\u0011���� V$i�����F�֡��⚭��6��+��°]\u0011�;H��Iu���#����t�$*������\u0003����� \u0019Kh\u0006\u0007�\u0011�d\u0014�ɯ�� s\u0007�?��۴E_\u001bM{��|�����.���w|\u0006�A}�����ֿK3�OU��� �D��j\u000f�?�\u0000\u000f� ���b��� ��f`I4�l�%�&��*�� i�63�\u0015& ʷE\u001a\u0006 ��-�k�\u001b:���'�4nS� < \b�� '�aVd\u0011��\u0015�G\u0001\u000fl��[f\u0007\u000f,Fb�E9f��4�\u0015��(o�JrPOsP xJd��\u0011�f'-�N8� #K޲\u0006�sױW9�\u000e��$�\u0001F�c�ɨ�\u001bI\u000ej)7����1��Ê!/��d��\u000e9�׋En�\u0017U�T7US�\u0015��fT�H*� ��j�\u0006����& V�W+I�F�]���\u0019�r2�5[��a\u0014$�ܢ��\u0001� lځ\u0006�7W\u0018�ttHC\u0018 n\u001a\u0004�&��y|� �v\u0018�|��p>�1##��� ی�j_yO�T�w�h�}:���u�'>��w�o�QI[])' ��\u0013O��\u001aɂ #��RF,��1�\u0015{\u000fnGÉ�\u0017�k-���\u0013knӽa���N N\u001b\u001b��ep�� N�5�@a�r��0׌-xA��_������� S\u000e_\u0018��)�˺��kי������� C\u000e_\u0018��!�V]�t�&�q\u0013���0�܂\u0011��DÌ�(�Wʌw^ 3~C=�4�8|a�r�xG�\u0019A������� ����/��1�7P\u0018��Ͻ����MW�����x����u�x3�6� < ��+�;\u0001{��!fu�8�Όz�5\u000e!i��Օ2�6\\~�� � �5��\u0006 �cǥ�-;�\u0017�������������5\u0016�\u0006 㕲&X�����/�\u0001�M\u0014�+ǉ\u000fs-Xn��&lu{\\� e��Sޤ l���0��M� ;\"��iڌ|CE ��,�Jh& < �J� �J�j���(�W&?���0{����$4�����>��=���9��y�ns���� �rĬ�zzƜ\u0005�/\u001bV �0^)+,^Ǌ�ܹg��\u0004�=cEm��O ��V�@a�2���x�`��:��\u0015�/�Wf.�6����\u001a�t3��ʰ��W��\u001bV�Pa�2��u�^\u0006�n�� \u0014�+�\b �3�|�8u�&Bx\u0003��Jyb�\u000ei����\u0005�\u0011\u0001�M �\u0006 �aH� �o��l�����.� 7��2K�j�˼fx�*Z�&M�\u0006 �a�[�\u000e�_�Ɩ�@a�2�;� �� oo�0^)'>���EԜQÏ�\u0017�+�\u0007�u��=ڌ�n�0^���Z\u0017�|�L�p�\u0006 㕙T�MC8_���\u001aF5�8|a�23ߵ #Z�z�S�|���=[����_| kg�\"���;3ӽO�ᷜ�S���\u0016r�\u001b�� ��� < �rϷC��&7E�عm��}�M���\u0013�¬t#��6i�\u0018~%�\u001a �Y 6V�z��b��#(���ջ�%���5��i�C�\u0016w,�(uw�\u0015[c�� su\u00078�B� \u000f�����N ��\b\u0010�\u0010�c���g>�\b��)��\u001b�z(��A�i|\u0019�\u0016o$OC ���C~�]��@ə�򱶍��#�\u0012�/�˔�@\u0017�\u0019r���\u0011�i ��@\u0005�u\u000eHE08����B�-�N��N���o�_?�9s���N��s'؝5�^Õ @\u001b�\u0005hz < `\\v��gm{��,�gB ��P��e���B��t����k��\u0004sFP�\u0004 \\bq\u0018��;\bA�ְ����\u0007 �������~V�\\W�.|Lï�`q!��7؉���xc�L .N�L\u0017�jyˠ ��s2w\u0017� \u0018�*>����۟��\u0010�0_��Q�!�P� fA�P\u0004\u0000�o�f\u0015�m�ڦ�\u0015\u0017@E\u0019&9\u0018�c��1�,��p�\u0002�V �}��� �����'��'���\u0018r+�\u0011\u0001oMG\u0019�) r�L�����$�S)�*��)�\u0016ÒR�\u0002\\���bqdiC�-E��\u0014d7/b�\u0010� �i�,z� ��C\u0010��e9�U���(Z���jH\u0012�\u0002GrP��i�C����no2lWn��%:�ʃ����(_� k�p�p�i\u0015�o}&B;\u0010\u001av��� U�\u0015\u0005{7�\u0015\u0001�a��ޟ��n��ۆ �\u0005c�-�lS� �� / \"� @��C\u0017,��V�II�~��\u0006�h\u0011Ϧ\u0006�������KB\u0017�Q���146 \\���\u0002x�kYy���i�����]K�\u0012�� }\u0012�-�S��`� ;SD��5�\u0000E�pun3mA�ǒu��G�`�\u0019�^��0z\u0018��\u0000/@\u0005]NZh> �� �Q�2\u0019؀y�Y�5V��P* U\u0013c��k�\u0010���ڨR�\u0011\u0019\u0003w6�x?�\u000e����nm6hR����\u001a�ꥺ��JV���W ��\u001aŲ%�X�@�}�Rm\u0002 +�6Pĳ� �*~�\u0002s�ң>�?�׌�8��\u0000B( >V\u0002\u0014̜�\\ͣ� 2 y�\u000f�\u000e���\u000f���t�� < �T|��B��ӲE�^���up�X,!_/�+,��%��P��k\u0019\u0000gX�IT����f$MQ�eA���z\u0005w0������ � `�鋕�T�%G-��8��\bb�� �] |G������\u000e8��45T�\u0004G��oģ��\u00035t���0@C����\u0017 O|#��\u0006�X �8@i�Wޖ8 �'\u0019�a��A��鍏\u0017ޠ����U\u0003)\u001aMU\u0000��#�jح��+�5�\u0007/\u0019Z\u0006��7˃�o��U�f\u0004�>Ȕ�*�� [Z��Ho\u0010;���նv3��kՎ�Ʊq\u0011 ���W2��2��) m�����n%~I� �F^ȹ;� � \u0015� "
     },
     "https://www.ifminvestors.com/contact/": {
       "sha256": "723e149757db18e6b1440deb933b37c0346d232132260d05d869243691153f53",
@@ -1607,7 +1615,7 @@
           "bytes": 95645
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:30.070560+00:00",
+      "last_checked_at": "2027-01-01T12:44:31.741988+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Latest GP Report URL",
@@ -1623,7 +1631,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:58:30.667678+00:00",
+      "last_checked_at": "2027-01-01T12:44:32.379715+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Homepage",
@@ -1765,7 +1773,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:39.506776+00:00",
+      "last_checked_at": "2027-01-01T12:44:41.979435+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
       "associations": [
@@ -1791,7 +1799,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:41.184056+00:00",
+      "last_checked_at": "2027-01-01T12:44:44.360150+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
       "associations": [
@@ -1815,7 +1823,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:53.266090+00:00",
+      "last_checked_at": "2027-01-01T12:44:56.507527+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
       "source_field": "Latest LP Report URL",
@@ -1854,7 +1862,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:55.253592+00:00",
+      "last_checked_at": "2027-01-01T12:44:58.469682+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
       "source_field": "Source",
@@ -1888,7 +1896,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:58.151134+00:00",
+      "last_checked_at": "2027-01-01T12:45:01.489289+00:00",
       "category": "LP",
       "institution": "The-K Teachers' Credit Union (KTCU)",
       "associations": [
@@ -1964,12 +1972,12 @@
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://www.poba.or.kr",
-      "bytes": 17959,
+      "bytes": 17967,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:58:59.847249+00:00",
+      "last_checked_at": "2027-01-01T12:45:03.265919+00:00",
       "category": "LP",
       "institution": "Public Officials Benefit Association (POBA)",
       "source_field": "Latest LP Report URL",
@@ -1985,12 +1993,12 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.mmaa.or.kr",
-      "bytes": 23339,
+      "bytes": 22675,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:59:01.952317+00:00",
+      "last_checked_at": "2027-01-01T12:45:05.334291+00:00",
       "category": "LP",
       "institution": "Military Mutual Aid Association (MMAA)",
       "source_field": "Source",
@@ -2055,7 +2063,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:59:03.491943+00:00",
+      "last_checked_at": "2027-01-01T12:45:06.866181+00:00",
       "category": "LP",
       "institution": "Korea Scientists & Engineers Mutual Aid Association (SEMA)",
       "source_field": "Latest LP Report URL",
@@ -2076,7 +2084,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:59:08.688806+00:00",
+      "last_checked_at": "2027-01-01T12:45:08.524171+00:00",
       "category": "LP",
       "institution": "Korea Police Mutual Aid Association",
       "source_field": "Homepage",
@@ -2175,7 +2183,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:12.148427+00:00",
+      "last_checked_at": "2027-01-01T12:45:12.535141+00:00",
       "category": "LP",
       "institution": "Construction Workers Mutual Aid Association",
       "source_field": "Latest LP Report URL",
@@ -2210,7 +2218,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:59:21.898538+00:00",
+      "last_checked_at": "2027-01-01T12:45:23.235031+00:00",
       "category": "LP",
       "institution": "Korea Local Finance Association",
       "source_field": "Latest LP Report URL",
@@ -2231,7 +2239,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:59:23.506426+00:00",
+      "last_checked_at": "2027-01-01T12:45:24.768323+00:00",
       "category": "LP",
       "institution": "Teachers' Pension (TP)",
       "source_field": "Latest LP Report URL",
@@ -2252,7 +2260,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:59:30.416565+00:00",
+      "last_checked_at": "2027-01-01T12:45:29.051479+00:00",
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
       "source_field": "Homepage",
@@ -2318,7 +2326,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:59:32.509044+00:00",
+      "last_checked_at": "2027-01-01T12:45:31.216554+00:00",
       "category": "LP",
       "institution": "Samsung Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -2384,7 +2392,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T06:59:37.017808+00:00",
+      "last_checked_at": "2027-01-01T12:45:35.952368+00:00",
       "category": "LP",
       "institution": "Mirae Asset Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -2405,7 +2413,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:59:38.391151+00:00",
+      "last_checked_at": "2027-01-01T12:45:37.356033+00:00",
       "category": "LP",
       "institution": "Samsung Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -2420,7 +2428,7 @@
       "category": "LP",
       "institution": "DB Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T06:59:40.513205+00:00",
+      "last_checked_at": "2027-01-01T12:45:39.808397+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -2461,7 +2469,7 @@
       "category": "LP",
       "institution": "Hyundai Marine & Fire Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T06:59:49.434457+00:00",
+      "last_checked_at": "2027-01-01T12:45:45.843570+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -2502,7 +2510,7 @@
       "category": "LP",
       "institution": "KB Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T06:59:58.605401+00:00",
+      "last_checked_at": "2027-01-01T12:45:54.728024+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -2583,12 +2591,12 @@
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.meritzfire.com",
-      "bytes": 637,
+      "bytes": 638,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T06:59:59.572588+00:00",
+      "last_checked_at": "2027-01-01T12:45:55.754699+00:00",
       "category": "LP",
       "institution": "Meritz Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -2603,7 +2611,7 @@
       "category": "LP",
       "institution": "NH NongHyup Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:00:08.723130+00:00",
+      "last_checked_at": "2027-01-01T12:46:04.852514+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -2663,7 +2671,7 @@
       "category": "LP",
       "institution": "Korea Post",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:00:15.856803+00:00",
+      "last_checked_at": "2027-01-01T12:46:12.243479+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -2724,7 +2732,7 @@
       "category": "LP",
       "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:00:19.334078+00:00",
+      "last_checked_at": "2027-01-01T12:46:15.817724+00:00",
       "last_error": "HTTP Error 400: Bad Request",
       "last_error_type": "http_400_client_error",
       "source_role": "homepage",
@@ -2775,7 +2783,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:00:21.393446+00:00",
+      "last_checked_at": "2027-01-01T12:46:18.015797+00:00",
       "category": "LP",
       "institution": "National Agricultural Cooperative Federation / NH Financial Group",
       "source_field": "Latest LP Report URL",
@@ -2807,7 +2815,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:00:24.546161+00:00",
+      "last_checked_at": "2027-01-01T12:46:20.508044+00:00",
       "category": "LP",
       "institution": "Korea Development Bank",
       "source_field": "Latest LP Report URL",
@@ -2833,7 +2841,7 @@
       "category": "LP",
       "institution": "Export-Import Bank of Korea",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:00:29.701392+00:00",
+      "last_checked_at": "2027-01-01T12:46:25.425587+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "source_role": "homepage",
@@ -2921,7 +2929,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T07:00:38.997736+00:00",
+      "last_checked_at": "2027-01-01T12:46:28.933714+00:00",
       "category": "LP",
       "institution": "Korea Trade Insurance Corporation",
       "source_field": "Latest LP Report URL",
@@ -2942,7 +2950,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T07:00:44.447565+00:00",
+      "last_checked_at": "2027-01-01T12:46:32.427298+00:00",
       "category": "LP",
       "institution": "Korea Workers' Compensation & Welfare Service",
       "source_field": "Homepage",
@@ -3032,7 +3040,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T07:00:50.553768+00:00",
+      "last_checked_at": "2027-01-01T12:46:38.165186+00:00",
       "category": "LP",
       "institution": "Korea Federation of Fisheries Cooperatives",
       "source_field": "Latest LP Report URL",
@@ -3047,7 +3055,7 @@
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:00:58.336584+00:00",
+      "last_checked_at": "2027-01-01T12:46:46.662932+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -3097,7 +3105,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:01:00.303825+00:00",
+      "last_checked_at": "2027-01-01T12:46:51.951342+00:00",
       "category": "LP",
       "institution": "SGI Seoul Guarantee Insurance",
       "source_field": "Latest LP Report URL",
@@ -3120,7 +3128,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:05.077179+00:00",
+      "last_checked_at": "2027-01-01T12:46:56.852100+00:00",
       "category": "LP",
       "institution": "Korea Deposit Insurance Corporation",
       "associations": [
@@ -3196,18 +3204,18 @@
       "last_error_type": "html_extraction_empty"
     },
     "https://www.kdblife.co.kr": {
-      "sha256": "9bf16dda280f4e9216fcdae33d5112ef891d56a1bf5e5ab5c39282ef6ba67d34",
+      "sha256": "a7cb24cd98d3e5250b6c926e12408248bc2fbbd0ac6de1015faca0e21b6586cc",
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.kdblife.co.kr",
-      "bytes": 21553,
+      "bytes": 21555,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:15.781151+00:00",
+      "last_checked_at": "2027-01-01T12:47:06.507452+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "KDB Life Insurance",
@@ -3231,7 +3239,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:01:17.367218+00:00",
+      "last_checked_at": "2027-01-01T12:47:07.873538+00:00",
       "category": "LP",
       "institution": "Heungkuk Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3254,7 +3262,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:24.182960+00:00",
+      "last_checked_at": "2027-01-01T12:47:13.370839+00:00",
       "category": "LP",
       "institution": "Shinhan Life Insurance",
       "associations": [
@@ -3278,7 +3286,7 @@
       "category": "LP",
       "institution": "Hana Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:01:28.870376+00:00",
+      "last_checked_at": "2027-01-01T12:47:18.571042+00:00",
       "last_error": "Remote end closed connection without response",
       "last_error_type": "other_error",
       "source_role": "homepage",
@@ -3328,7 +3336,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:01:30.508231+00:00",
+      "last_checked_at": "2027-01-01T12:47:19.961806+00:00",
       "category": "LP",
       "institution": "ABL Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3349,7 +3357,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T07:01:31.138848+00:00",
+      "last_checked_at": "2027-01-01T12:47:20.966740+00:00",
       "category": "LP",
       "institution": "MetLife Korea",
       "source_field": "Homepage",
@@ -3399,7 +3407,7 @@
       "category": "LP",
       "institution": "LINA Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:01:32.833072+00:00",
+      "last_checked_at": "2027-01-01T12:47:22.740352+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -3444,8 +3452,8 @@
       "category": "LP",
       "institution": "Tongyang Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:01:43.083967+00:00",
-      "last_error": "<urlopen error Source request exceeded 10.0s total deadline>",
+      "last_checked_at": "2027-01-01T12:47:31.376017+00:00",
+      "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
       "review_priority": "low",
@@ -3491,7 +3499,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T07:01:44.487857+00:00",
+      "last_checked_at": "2027-01-01T12:47:32.568716+00:00",
       "category": "LP",
       "institution": "KB Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3517,7 +3525,7 @@
       "category": "LP",
       "institution": "NH NongHyup Property & Casualty Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:01:46.441296+00:00",
+      "last_checked_at": "2027-01-01T12:47:34.456957+00:00",
       "last_error": "HTTP Error 400: Bad Request",
       "last_error_type": "http_400_client_error",
       "source_role": "homepage",
@@ -3587,7 +3595,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "euc-kr",
-      "last_checked_at": "2027-01-01T07:01:48.484912+00:00",
+      "last_checked_at": "2027-01-01T12:47:36.851800+00:00",
       "category": "LP",
       "institution": "Lotte Non-Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3610,7 +3618,7 @@
       "category": "LP",
       "institution": "AIG Korea",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:02:13.049068+00:00",
+      "last_checked_at": "2027-01-01T12:48:01.183734+00:00",
       "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "source_role": "homepage",
@@ -3709,7 +3717,7 @@
       "category": "LP",
       "institution": "Fubon Hyundai Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T07:02:21.754132+00:00",
+      "last_checked_at": "2027-01-01T12:48:09.680383+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -3775,7 +3783,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": true,
@@ -3814,7 +3822,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:24.065475+00:00",
+      "last_checked_at": "2027-01-01T12:43:24.058814+00:00",
       "category": "GP",
       "institution": "Blackstone",
       "source_field": "Public Contact / IR Page",
@@ -3850,8 +3858,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:25.566905+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:25.431764+00:00",
       "category": "GP",
       "institution": "TPG",
       "associations": [
@@ -3862,7 +3869,8 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "_content_sample": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�}�r�8���} �fv�Ԉ�H}Xr�޵���\u0019;��Nrv㔊 �D�\"i~XVfSu��Vݪ�\u001a�Q��n\u0000��/����go�fb�\u0004\u001a�F���@7~������������\u0015��l�\u0019m׈S� [ ��ڀ\\��\u000f\u0006��oi�M��=��w�9 ��to��dj�&{ڈȶ���ܮ�~Dj\u0000�h�ί\u0013\u0012j�1��s\u0012nעp(�j\u001b���M�v��\"S��C@�uB�@��e��m��Z\u0006��C]� +�4[\u000e �&� \u0002�-�Z�]��_h�&�}2ܮm r\u0017n\u0004�\u0016Z�Ƅ�����\u0005� �c/-c���r��\u001a�>�{�f{�u;Qc�\u000e�jMҀ\u0010C@\u0006P�� p}kd9۵�\u0014� < �>m������wC\u0012\\\u0003\u0016�I�h��Wc�� �k��8�F㐢�n��S{�Ѡ=���h ûhB�PGJ���h�G=��[�qFF����;�[�#ݖ�ߌ�\u0007\"\u0012�3�\u0004cB�b\\�q�\\\u0007\u001bMy4�6�޴�\u0019^�\b�x��� &q h\u0002�� �2�2���W]w|�];�����Q�_߬\u001bx�F��V/RZ���v��qǝ��\u001b���� \\��޼\"����z�u\u0003oݵ�Aw�:SW];�ʗ�D��@4yf�2�d�� < ��! ��o�d g�5۝.�V[5��^ z�L\u001bW\u0001��@I�o�Tj��~ol������J��́Ұ\u0018m��\u0015����^�� S� \u000f� %�|��4�Znnn�'�?6�+�����4B3j�Qx}o(�����L\u000f���Jto(Mm�$}��0�����(_F��kk2�n��� �i�w��m0\u001bL\u0007� ���\u0014t\u001a=lN��ro(j�u�\u001b��[����PZcӚM���T� � E��Dq۝�B���\u001b��t���;m���� �5��ܑ�oj�}o(�H 0��{�Rޭ����>��1gMM��0��|�2 �cFI��r`}!�f^E���b�� m�s� �ΈM@�\b�I\u0017�\u0007�n�o\"0�0|-�\u0011��\u0013\"�c\u0002*9�!�4����9�\u001b���@�@\u001a��\u0004a6�\u0002�� ױ@-�;;\u000eC/��ؘN���\u001b5 w��i��t��]��(���\u0016EP@$ݍ�:k�B l��\u0002�\u0015�\u0011X!\u0019 �\u0005\u0010�Tqa�E;B(I������\u0004̛\u0002��I��5�d�}#��`\u000e6�l��\u0001�и�F%#\u0000��h�\u0010 ��a�pj�!� �7��A4�h�l\u0000*눰�J*V �t�� t\u001a�i:� ����'B\u0015���\u0006�+��n\u0011�|�� E���e��9��\u0006��|\b�D� < ���zP��֋?������Ͽ����K���`���g�p�\u0000��϶�\u0004�+�\u0002�=�\u0018����:�\u0005d�h�����\u0017/�����&\u0016ym3z��.��;����ŧ�������\u0013�ŋ���io��~�Jڑ6#���=�����\u0017{�ٳ�W &0� < �\u0007��z&N���l\u0018��Ds��>%\u0017��o� `�_L���i>���5I�r\u0002`�=2t}���>|��O__ < �Z��\u0002m\\#B���\u0018��\u0005���\u000e.��g���?߼}��� KA������mg4�٤K�� �fd��j��\\\u0010�k�v~5�[il����B��e��ݠ?6��ί�\u001bW��>�[��f�v@i#� Hǌ:5��R\u0002:A\u0003=-HA����\u0004���Z�&1\u0007��k\u000f�\u0010V���l \u0004;yyk\u0005�n٠8o�\u000e` \u0019z�c�1v��ؕ�L < ��L[7GA��\u0012�\u0017z�%~��q=|�q\u0010\\[�\u0011L�x �4�,'�1��s�,���o����Ƽ=ď��\u00063� �ˤW�l��ˬ�[M�\u001b\u0014��0P�W�o}�\u0018\u001a�����\u001bV �����\u0010���5ݪ��5�g���\\�1t]\u0001\u0010 �\u0005Lyi����\u0004�\u0019܎ ��z1 q'W\u0014��&���\u0001�\u0002Q#�*@s(� y;ڡdr�[ 8�w\u0014,) �� �k�6�+\u0011�SV\u0016\u001b��e�,PJP\u000e�? ¸�'= C��N �PЦ@\"r\u00074� ��f\u0007���A�]\u001bY�l���@�#!7�\u0018�\u0016X�( A1�1����8v��D��ɯ\u001b�a �m}Ol�E�j!��ʭ�m��\u0012�J\u001a�yfd��f�S��p,\u0007� a1Ppv\u000e�\u0017�\u0003�H��\u0017�D˰ydڵ���9�o��X���}\u0007ڤ�Wm⽔\u000e�\u0000�R�A{#�Q�j�E�&�LR4 a�P\\'s2� I �S��\u001b���nk�L�\u0018�\u0005\u0005�\u0001����:$����\u0002v��5xyK\u0012��U�` ��صA��u!����\u0005���}\u0005J+��N�1K��긵'70r+�tg߶�t�`\u0014�� �L7���ZX��W��S�\u0005C��Q\u0018m��\u0002� \u001b9���2���K,�\u0005\u0014�\u0011h\u00102hR�n+�����u�-A� ��� ���A�\u0006\u0002'w�Xs@� Z�a���|EN\u0001ڞ8\u001bJ��V7���\u001b�G� �} �� �\u0013\u0000nq\u0007ͽW��� | ���USXayY������XZ^�q|��,b�S��\u0017�]y �[1�\u001aHp�\u0014|�u(���r�����i�`Z��q�\u0000�5X\u0015^�>L�'P��O�Zϟ+Ȏ�h�1�pG#�T\u0014 \\�b5ِ�&F \u0014?\u0006���y�\u0015��je(#\u000e\u0011�\u000e�}����-��O�q$V9!d�\u0018Q\u001aV� (��}�&��E�@��\u0012\u0002��z䣹t?j �\u0012Z\u0014,Ǒ?� \u0002.��**�p��= � l\b� ��\u000e�o��X��qh/�=����2�\u001b���I\u0001:�b侲> �\u0016\u0012͵ Mw�\u0010\u0016�]�+�_���\u0003�%\u0002q\u0019rn�˚���f�\u0001Ǔȗv��z�T ��M�E0� < ��Q�b��� ��G\\�& �S��^ �\u000f��\u0000%\u0013H\u0007\b�_�Ů�0���\u0010� $ ��^�\u000f�\u000e\u00055,TH;�+5��z�\u0000�X �\u0016F>\u0001Z�� �|)ò`G\u0013g�(����x�wh#�D�ӆr`�\u0012��� {\u0013��\u001b�!�'�� \u0001\u0010 �\u0019����\u000e�u�:\u0007\u000e��\u0006eBC�\u0015@��#t�d��\u0016��\u0000ƁU���\u000e\u001aa�Hwy�/�KԞt��uk? �s���\u000e��\u0011 ��{I>s�/\u0007|A}�;\\I|MG\"�+��.�H�ő�N㑐��HH����Nq$��� �HH8\u0012��0\u0012�8\u0012ˑ�w=��+b��\u000e �ڪK�jO�sAWd\u001ab����n�Q��4c��h) �n� s'3S U\u001aZ�\u000e�J�p����\b��-N1\u0002�\u001a�6�c� �5}���(��OP�r:� (��\u0007��\u0004����n]Ɇ�ɹN �O��'\u0015u/-�W�%�`)�\u0013\u0010\u001a6�A}�&a�\u000f���1���~��;,�G\u0000V� \u0016T��ˑE��s�N:O�=\u0010�4��\u0018��\u0003� U \u0014}gV@2kc�2�p2+�|2\u0017mt\u001b���e��x�����lМ �rF��+�\u00024g�⁜��9�qt=T?\"\u0007�e\u0019rB�\u0013�$����>pnrԠ\u0010�\u0014 �\u0000S Z��\u0018���-�[5�7��\u0003�}���\u001a�K�����ʉ�t�R|&�\u000eX2�a2���%%an��+3�'!3��M{��@�?���IK\u000f\u0011k�xH\u0016PQ�]˲�@QR�p�a\"�OA��\b[���`�� T�\u0001��ԋ�O�֓� \\\u0019\u0013�T�\u0002��K}��\"�?(g�c�Y\u0006�4��b�����^����\u0015���y��\u0003��V\b��>0\u0010}#���:6r[\b �֣\u001a�E\u0016�=|A\u000ft�Z\u000e�'!%&P1�F��X�\"l �Փ�\u0012K籟�}`��gf`�}\u0010����b�\u0012\u0013�fJ\u0017F�i�\u00150r��_J���zq^I� 8�wG��逧��� }�\u0016?9�!z-=��\u0011��\u0018�x\u0018VNyI5G\u00165\u0007 < ��@����ω�rZ�ąst�| �e����Ȃ��w�N�� ��\u0015 ��Зc-�m�ˌ\u0006s��a\\�X��\u0006�����0U'\u0014w�\u0016NFӚ�$���ł��T Gr6x^�:�IL���\bm�0N\u0018r��cb�\u0016��\"��!J��Ň+�f\u000fG\u0010�GV� �� \u0000���ܱ(\u00120a\u0010���ר��8�KW�B+wh�[�{K�7Z_\b�o��x��7h�+?�JI��ȷ��d�Kk�/�\u001b�O8� O�S����%�/t�� E��t���\b&#�dF.�b MtG�lYQ�@4=�4�n�����v�)�ô.}���� )xx\u0012Hmv\u0004���I �S{s���I ��i�\u0015>= �Ԧ�\u0016 < = �@\u0016 h�ӓ@Km�\u0005�§'�\u0016�(�Z����\u0013��s�0\u0016d����؊\\�f� ��rNw\u0006w鑪�-��uj\u0003�\u001be[���\u0014��@B\u000f �*�C)ۋ7�\u0011\u0005uiJ� !!��d����;u�e0� \u00156�)lR��I��ֈ\u000f��\u000e�\u0011;\u0004����x�\b ��^� s\u0003 ��\u00034��ҙe�\b�[��P�|\bRl!ǈ�\u0017�\u0012���߳���\"����L+��\u00054J�V�#���Aoh\u0014h� G\u001a\u0000\u0000�j��\u0014����\u000ef[B�X\u0003\u0000��%r\u0007��0�[���5�^�]g�Ǡ9�\u001a���m��a�3+���k��q�uڍ\u000f��\u0013 a���\u0012j�tom���\u0002 ׋�\u0003��\u0004a+�P�@ha�=\u000e��k�/� ���!J���̥�j�]Xi�g\u0011�\u0000��\u000f\u0000\u0006�=\u0001ߖ�i\u000fR _�\u0017��6�\u0004��)���i��G�b�'\u0016c� �~��\u0006��\\0�q�N\\�؁ < \u0013�Ț%S�O�o �x�ȿ�?a�v��hǴ�[�G쯴{(}�K ʧ@:��Vw\u0018����0h��� \u0006H\u0011y�PPki�,\u0013C�����\u0002*��9P\u0001�o�\u0012��ʷr\u0004T@�ۙ�U��fF\u0015d���_\u0001�og�W@�\u001b���b���1�����&�J �r��F� ���M\\\u0001��D��Z�h�Ҡ-\u000f\u000f�a6H\"i�K3��).s�_JNw�3 �~ �� ���i��\u0000mى \u0018�\u000e�M�\u001a�9�U�Y��G\u0018 f��d��p� ?:m�.5z�9 Bb� X�G�^\u0018\u0010{��~\u0003:{� g)}�.�Q\u0000�\u0014��Lic\u00166� \u0002�ڦv�m\u0019�DG���6-̩\u0012!��&va < \\Z f�N�al\u000f]\"�.* < < �-3�I �^ Q�\u0003�����M�=x�\u0001 � \u0001 \u0010`Eк�S �T�7��@M��0v/�X��\" \u000f�VM�l��{�۵��\u001aFe\u0016���F��8��z�1x �~�m�HIv\u0002c�$��j� < �'V���3����\u0003F\u0010)�L�M��\"�q����� �4��\u0019���J�z \u0001SY?�Pөu\u0002� = �\u0012���\bܺa��\\\u0005 'w����V� k[�MfcL&Z��G�z��#_�Ƶ�OP��?ڪ}$�)�\u0013��2�z��O?M��0jAI(A\u0013Bme� �kV���ɰ��ǂ�~�s1}���\u0006 ��n[��`y\\y�fOVz\u0017�������/��V�YceAFZCk^TQdU��\u0012�Ζ�΋ \u0019��VʬT�� 6LÇ�nq7\u0018ل�� �9ҜQ�tܪ\u0011G~\u000e\u0000=\u0017G��l��M��\u0019���5v�\u0000�/ �篟�������Wn�0 �\u0002�!�`=��(�\u0019���$�\u0003��0W��� ^\u0018���j\"����2NJ�\u0011x� �eQ�\u0012�Z��sƅ��1ɮ 롣�� < �`��\u0000� �S�% \u000e�\u0011,�/t\u0002#[�8`�9&\\r,P\b�I���l��~ \u0000��\u0000VA��_��MD��L%6@�K�ɒ��k���)A�%Ԓ\u000e ��\u001a�\u0013�� G�M�L �����~\u0004JQ�� ��k%�/��KJL\u0006�r�8�~Ŕf�\u000f*\u00111� o$ \u0001�yR3��l��� < �Y��A��f�ץ�\u0005 �5�t�\u000f�\u0016�7�\u001b\u0007�:�\u0016so\u0011��j\u0000\u0003�\u001bd�\u0013z\u0017�i�L \u0006=m�BH����g\u0018I2��,3�kCtZ\u0001#�\u0002V�/J�����8U@�������~T%ƙȟ\u000f_��w��v�Bˀ�\\ f\u0013ݵ� �/⮃H�5Ib&(=��}!\u0007\u0003\u000f\u0005�.�\u0010���35����'Y�߲Y��ë��6��0\u00174\bP�Bߕ�[Ԣ}�\u0006Ah�H�~)��W�����C�8���e�N \u0010���� ��NN���\u0000U%S\u0014qǩ��Î�Xo�B\u0017��\u000e��n䗯� �nF\u0003 X��\u0018�s��?=-�X�'�mK� �V� t�0~1�-�\u0004�c즅�O�� )\u000eQ\u000e\u0010��� LU}F5X�kG��Zl�1��Ǆ���9\u0012C�l &�R��\bd��;��ӷ� W\u0001)2������r�>\u0007\u0013��R�E ?�� ��l���Ӻ������V����>6�6���� 7�=���5:}��4��]�Q��'��0��\u0019�\u0004�\u0000��&l�Vu��\u0003n%O�=�Vr�"
     },
     "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm": {
       "category": "GP",
@@ -3921,7 +3929,7 @@
           "bytes": 3016917
         }
       ],
-      "last_checked_at": "2027-01-01T06:57:41.999783+00:00",
+      "last_checked_at": "2027-01-01T12:43:42.461749+00:00",
       "category": "GP",
       "institution": "Brookfield Asset Management",
       "source_field": "Latest GP Report URL",
@@ -3995,7 +4003,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": true,
@@ -4049,7 +4057,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:43.153159+00:00",
+      "last_checked_at": "2027-01-01T12:43:43.498121+00:00",
       "category": "GP",
       "institution": "The Carlyle Group",
       "source_field": "Public Contact / IR Page",
@@ -4333,8 +4341,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:47.426693+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:48.182811+00:00",
       "category": "GP",
       "institution": "Silver Lake",
       "associations": [
@@ -4345,7 +4352,8 @@
           "source_role": "official_source"
         }
       ],
-      "source_field": "Source"
+      "source_field": "Source",
+      "_content_sample": "Home Portfolio People Purpose Focus And Commitment In The News Connect With Us LP Login Dataroom Connect With Us Silver Lake reaches everywhere from key markets around the world North America Menlo Park 2775 Sand Hill Road, Suite 100 Menlo Park, CA 94025 Map New York 55 Hudson Yards 550 West 34th Street 40th Floor New York, NY 10001 Map Europe London Silver Lake Europe LLP Broadbent House 65 Grosvenor Street London W1K 3JH United Kingdom Map Luxembourg Silver Lake Luxembourg S.à r.l. 60 Avenue John F. Kennedy L-1855 Luxembourg Map Asia Hong Kong 33/F Two IFC, 8 Finance Street Central Hong Kong Map Singapore 10 Collyer Quay Ocean Financial Centre Level 37 Singapore 049315 Map Get in touch Media Inquiries [email protected] General Inquiries [email protected] Career Opportunities [email protected] Please review applicable privacy notices here prior to submission Silver Lake © 2027 Legal and Privacy Cookie Settings"
     },
     "https://www.partnersgroup.com/shareholders": {
       "sha256": "0500cbc0d7f8c0fc22e0c40bd35d153e51babeb49b4b0293b30e8e78abafdb2b",
@@ -4359,7 +4367,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:49.579590+00:00",
+      "last_checked_at": "2027-01-01T12:43:49.850123+00:00",
       "category": "GP",
       "institution": "Partners Group",
       "source_field": "Latest GP Report URL",
@@ -4384,8 +4392,7 @@
           "bytes": 4949532
         }
       ],
-      "last_checked_at": "2027-01-01T06:57:56.195226+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:43:57.140133+00:00",
       "category": "GP",
       "institution": "Ardian",
       "associations": [
@@ -4396,7 +4403,8 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "_content_sample": "Skip to Menu Skip to Main content Skip to Footer Follow Ardian on X Follow Ardian on LinkedIn Follow Ardian on YouTube Follow Ardian on Jobs on LinkedIn Investor reports FCPI Reports FCPR CNP PEPS I & II FCPR Ardian Access Solution FCPR Ardian Multi Strategies en EN FR Main navigation The Firm Expertise Investors News & Insights Sustainability Talents Menu Main navigation The Firm Expertise Investors News & Insights Sustainability Talents Navigation principale The Firm A global diversified private markets firm Discover Expertise A world-leading private markets specialist Discover Investors We build trusting, long-term partnerships. Discover Sustainability Our vision for Sustainable Finance in private markets. Discover Talents Careers defined by excellence, dynamism and integrity. Discover News & Insights Updates and thinking from the Ardian desks worldwide. Discover Return to Main Menu Navigation principale The Firm A global diversified private markets firm Discover Expertise A world-leading private markets specialist Discover Investors We build trusting, long-term partnerships. Discover Sustainability Our vision for Sustainable Finance in private markets. Discover Talents Careers defined by excellence, dynamism and integrity. Discover News & Insights Updates and thinking from the Ardian desks worldwide. Discover Governance Our Story MASTERING CHANGE Technology & Innovation Contacts & Offices PRIVATE EQUITY Secondaries & Primaries Co-Investment Buyout Expansion Growth North America Fund Ardian Semiconductor REAL ASSETS Infrastructure Real Estate Real Asset Debt Nature-Based Solutions CREDIT Private Credit NAV Financing Our portfolio Investor Relations Customized Solutions Private Wealth Solutions The Ardian Foundation Inclusion & Diversity Ardian Women Resource Center Join us ARTICLES VIDEOS PODCASTS CASE STUDIES PUBLICATIONS EVENTS Press Releases Follow Ardian on X Follow Ardian on LinkedIn Follow Ardian on YouTube Follow Ardian on Jobs on LinkedIn Investor Reports FCPI Reports FCPR CNP PEPS I & II FCPR Ardian Access Solution FCPR Ardian Multi Strategies Investor login EN FR Follow Ardian on X Follow Ardian on LinkedIn Follow Ardian on YouTube Follow Ardian on Jobs on LinkedIn Investor Relations Ardian puts investors’ interests first We build strong partnerships with our investors Since its foundation in 1996, Ardian has attracted a large and diverse investor base that now numbers more than 1,920. To support our growth, we have built an outstanding team of investor relations professionals who ensure every LP receives a fast, personal service, based on diligence, transparency and responsiveness. Our investors’ willingness to deepen their relationship with us over time, committing to succeeding generations of our funds and adding new asset classes, bears witness to the success of our approach. On average, Ardian investors now hold more than three of our products. We attribute this to our strong, long-term investment performance and our deep-rooted culture of service. MEET OUR team 3.4 Ardian products per client High reporting standard through Trustview, Ardian Investor Portal 160+ Investor Relations professionals Our goal is to deliver a world-class service to our LPs that combines personal relationships with intuitive digital tools that will allow them to access the information they need when they need it. Jan Philipp Schmitz Executive President and Vice Chairman of the Executive Committee Local Investor Relations Managers As our investor base has become larger and more global, we have steadily expanded our team of investor relations professionals, who are spread across our global network of offices. Being close to our investors ensures we can deliver the highest level of service and build strong, long-lasting investor partnerships. Comprehensive and transparent reporting Ardian achieves industry-leading levels of transparency in its investment reporting. We were among the first private investment managers to include information on the ESG performance of our portfolio companies in our quarterly reports to investors – an increasingly important topic to many of them. Innovative reporting capability Our investor relationships now span successive fund generations and multiple products. To accommodate this we have developed comprehensive, interactive reporting which offers complete performance transparency. Through pioneering reporting technology, we provide a single, consolidated view of an investor’s commitments in funds managed or advised by Ardian, including individual cash flow projections. The investor relations team also provides an extensive range of additional reports and statements throughout the year, augmented by quarterly conference calls and an Annual General Meeting where investors can review and discuss Ardian’s latest investment activites. Our services Based on diligence, transparency and responsiveness. Investor Relations Managers Ardian calls on a global network of more than 55 dedicated Investor Relations Managers, covering the Americas, Europe, Asia and the Middle East, to build strong and trusting relationships with its LPs. Investor Relations Managers serve as the first point of contact for investors. They are supported by the Product Specialists and Client Solutions teams. Product Specialists The Product Specialist team, composed of over 20 professionals, is dedicated to Ardian’s fundraising activities. Launching and marketing new products alongside our Investor Relations Managers, the team, based in Paris and London, also guides prospective investors through the process of subscribing to our funds. Client Solutions The Client Solutions Team, composed of over 30 professionals, supports our existing LPs. As an everyday point of contact, the team is dedicated to answering investors’ questions and requests within 48 hours, or to a specified deadline. Team members are based throughout the world’s time zones: Paris, Frankfurt, London, New York, Santiago, Singapore, Tokyo, Abu Dhabi and Seoul. The Team Ardian’s Investor Relations department comprises over 160 professionals and is organized into three functions: Investor Relations Managers, Product Specialists and Client Solutions. The full team \"The goal is to offer every investor a high-quality, personal service that exceeds their expectations. Our success depends upon it.\" Jan Philipp Schmitz Executive President and Vice Chairman of the Executive Committee Jan Philipp Schmitz Executive President and Vice Chairman of the Executive Committee François-Aïssa Touazi Member of the Executive Committee, Head of Investor Relations (MENA, South-East Asia & Africa & France) & Senior Managing Director Michael Bane Head of Americas Investor Relations & Senior Managing Director Florian Kluge COO Investor Relations and Co-Head of Investor Relations Europe & Senior Managing Director Etienne Arnould Co-Head of Investor Relations Europe & Senior Managing Director Julie Burgermeister Co-Head of Investor Relations Europe & Senior Managing Director Erwan Paugam Head of Private Wealth Solutions and Senior Managing Director Won Ha Head of Singapore & Korea and Senior Managing Director Jason Yao Head of Greater China and Senior Managing Director Yacine Zarrouk Deputy Head of Investor Relations MENA & Senior Managing Director & Co-Head of Ardian Limited Manuel Häusler Senior Managing Director | Germany Isabelle Fan Senior Managing Director | China Thierry Caboche Global Head of Public Affairs, Managing Director & Chief of Staff to the CEO Guillaume CRAVERO Global Head of Sustainability & Europe Policy Strategy John Haug Head of US Institutional Investor Relations & Managing Director Kanji Takenaka Head of Ardian Japan & Managing Director Caline Haddad Head of Product Specialists (Secondaries & Credit) and Consultant Engagement – Managing Director Colin Wang Deputy Head of Greater China Secondaries & Primaries and Senior Managing Director Martin Kessi Head of Ardian Switzerland & Head of Customized Solutions & Senior Managing Director Jérôme Jouyet Head of Product Specialists (Direct & Real Assets) and Client Services – Managing Director Christophe Kuenzler Head of Investor Relations Switzerland & Managing Director Nicolas Gazitua Head of Latin America Investor Relations & Managing Director Patrick Shuttleworth Head of Investor Relations UK & Managing Director Benjamin Mathieu Co-Head of Client Solutions & Managing Director Erik Rosensvärd Investor Relations Managing Director | Nordics Mark Cornelis Investor Relations Managing Director Géraud DAMBRINE Investor Relations Managing Director Marion Hascoët Investor Relations Managing Director Luca Minini Investor Relations Managing Director Andy Wu Investor Relations Managing Director Douglas Miller Managing Director | North America Yoochan Lee Managing Director Charles Adjakpa Client Solutions Managing Director Benjamin Boller Private Wealth Solutions & Investor Relations Managing Director Ava Mallin Private Wealth – Managing Director Xue Zhang Private Wealth – Managing Director Frédérique Imhof Investment Solutions Implementation Managing Director Josemaria Mandujano Investor Relations Director | Latin America Nicolas Bellicam Investor Relations Director Joshua Dillon Investor Relations Director Toshikazu EJIRI Investor Relations Director Poul Hansen Investor Relations Director Hui Min Kwek Investor Relations Director Xavier Stapylton-Smith Investor Relations Director Anas Tajudin Investor Relations Director Jan Mehlhorn Investor Relations Director | Germany Joanna Osinibi Investor Relations Director | UK Nicolas Chepeau Client Onboarding Director Hae Young Kang Client Solutions Director William Bedin Product Specialist – Director Roland Valentin Rataj Product Specialist – Director Natacha Sudreau Product Specialist – Director Ian Forman Private Wealth Solutions - Director Bruno Giraud Private Wealth Solutions - Director | France Archie Robertson Private Wealth Solutions - Directo"
     },
     "https://www.nb.com/aligned-for-excellence": {
       "category": "GP",
@@ -4480,7 +4488,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:58.944218+00:00",
+      "last_checked_at": "2027-01-01T12:43:59.832357+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_error_type": "http_429_rate_limited",
       "fallback_attempted": false,
@@ -4580,15 +4588,14 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.platinumequity.com/contact-us/",
-      "bytes": 224011,
+      "bytes": 224009,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:04.895436+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:44:05.751279+00:00",
       "category": "GP",
       "institution": "Platinum Equity",
       "associations": [
@@ -4599,22 +4606,22 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Source"
+      "source_field": "Source",
+      "_content_sample": "collapse Investor Portal Contact Us About Us Our Firm Our People Our Business Our Companies Our Portfolio Deal Activity Our Impact News Newsroom Press Releases About Us Our Firm Our People Our Business Our Companies Our Portfolio Deal Activity Our Impact News Newsroom Press Releases Investor Portal Contact Us Contact Us Offices Los Angeles World Headquarters +1 310.712.1850 360 N. Crescent Drive Beverly Hills, CA 90210 Boston +1 781.461.8888 3 Allied Drive Suite 109 Dedham, MA 02026 Greenwich +1 203.930.2010 1 Greenwich Office Park N. Building, Floor 2 Greenwich, CT 06831 New York +1 212.905.0010 9 West 57th Street Suite 46A New York, NY 10019 London +44 (0) 20.3535.0899 5 Hanover Square, 1st Floor London W1S 1HQ United Kingdom Singapore +65 6709 4090 12 Marina View #21-05 Asia Square Tower 2 Singapore 018961 Business Development Johnny Lopez Partner North America and Asia-Pacific Email Johnny Contact Us First Name Last Name Company Title Email Address Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. Country —Please choose an option— —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ +1 310.712.1850 Full Bio Theo Gellatly Principal Europe Email Theo Contact Us First Name Last Name Company Title Email Address Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. Country —Please choose an option— —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ +44 (0) 20.3535.0899 Media Dan Whelan Principal Email Dan Contact Dan Whelan First Name Last Name Company Title Email Address Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. Country —Please choose an option— —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ +1 310.282.9202 Full Bio Contact Investor Relations To contact a member of our global Investor Relations team, email us. Email IR Email IR First Name Last Name Company Title Email Address Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. Country —Please choose an option— —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ Careers Interested in joining our team? Contact talent acquisition Email Talent Acquisition First Name Last Name Company Title Email Address Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. Country —Please choose an option— —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ Subscribe to Our Mailing List Enter Your Email Address Sign up to receive news, updates and information —Please choose an option— —Please choose an option— * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . Swipe to Submit Submitting Δ Contact Us Investor Portal Privacy Terms Site Map © Copyright 2027 , Platinum Equity Advisors, LLC. All Rights Reserved. Contact Us We'll Be In Touch! First Name Last Name Company Title Email Address Sign up to receive deal announcements. You may unsubscribe at any time. Sign up to receive deal announcements. You may unsubscribe at any time. Country —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ © Copyright 2027 , Platinum Equity Advisors, LLC. All Rights Reserved. To view this video, the cookie consent must be accepted. You can still watch the video on Youtube. Watch on Youtube Post In Email Copy link Video tile goes here and can span multiple lines Ac tincidunt id pulvinar porttitor auctor dictum fringilla eros mattis. Learn More See all videos Post In Email Copy link Learn More See all audio"
     },
     "https://www.platinumequity.com/investor-portal/": {
       "sha256": "165ac2b4da19f261917c0d19de6588450798f8bce5999768dd99e0c65f130b25",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.platinumequity.com/investor-portal/",
-      "bytes": 161396,
+      "bytes": 161395,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:05.194188+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:44:06.038640+00:00",
       "category": "GP",
       "institution": "Platinum Equity",
       "associations": [
@@ -4625,7 +4632,8 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "_content_sample": "collapse Investor Portal Contact Us About Us Our Firm Our People Our Business Our Companies Our Portfolio Deal Activity Our Impact News Newsroom Press Releases About Us Our Firm Our People Our Business Our Companies Our Portfolio Deal Activity Our Impact News Newsroom Press Releases Investor Portal Contact Us Investor Portal LOG IN You will be directed away from the Platinum Equity website to a third-party server. In the event this link does not work, please contact us at Investor Relations. 適格機関投資家等特例業務届出者は、金融商品取引法に基づき、特定の情報につき公衆縦覧に供することが求められています。適格機関投資家等特例業務届出者であるPlatinum Equity Partners VI, LLCの情報開示は、リクエストにより行っておりますので、ご希望の方はこちらを クリック の上、必要事項をご記入の上リクエストをお送り下さい。 Email Investor Relations First Name Last Name Company Title Email Address Country —Please choose an option— —Please choose an option— Textarea * Required Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ Contact Us To contact a member of our global Investor Relations team, email us. Email IR Email Investor Relations First Name Last Name Company Title Email Address Country —Please choose an option— —Please choose an option— Textarea * Required Sign up to receive news, updates and information. You may unsubscribe at any time. Sign up to receive news, updates and information. You may unsubscribe at any time. * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ Contact Us Investor Portal Privacy Terms Site Map © Copyright 2027 , Platinum Equity Advisors, LLC. All Rights Reserved. Contact Us We'll Be In Touch! First Name Last Name Company Title Email Address Sign up to receive deal announcements. You may unsubscribe at any time. Sign up to receive deal announcements. You may unsubscribe at any time. Country —Please choose an option— Textarea * Required By clicking “Submit” you agree to receive news, updates and information from us subject to our Privacy Notice . You may unsubscribe any time. We are strongly committed to protecting your privacy. By submitting your contact information, you acknowledge that you have read our Privacy Notice and that you consent to our processing of data in accordance with our Privacy Notice . reCaptcha Submit Swipe to Submit Submitting Δ © Copyright 2027 , Platinum Equity Advisors, LLC. All Rights Reserved. To view this video, the cookie consent must be accepted. You can still watch the video on Youtube. Watch on Youtube Post In Email Copy link Video tile goes here and can span multiple lines Ac tincidunt id pulvinar porttitor auctor dictum fringilla eros mattis. Learn More See all videos Post In Email Copy link Learn More See all audio"
     },
     "https://www.gtcr.com/gtcr-announces-15-7-billion-fund-xv/": {
       "category": "GP",
@@ -4655,7 +4663,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
       "last_error_type": "http_307_redirect",
       "fallback_attempted": false,
@@ -4731,7 +4739,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:58:05.755095+00:00",
+      "last_checked_at": "2027-01-01T12:44:06.596926+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
       "last_error_type": "http_307_redirect",
       "fallback_attempted": false,
@@ -4764,7 +4772,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:06.132219+00:00",
+      "last_checked_at": "2027-01-01T12:44:06.972800+00:00",
       "category": "GP",
       "institution": "TA Associates",
       "source_field": "Source",
@@ -4782,7 +4790,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:06.543842+00:00",
+      "last_checked_at": "2027-01-01T12:44:08.995599+00:00",
       "category": "GP",
       "institution": "TA Associates",
       "source_field": "Public Contact / IR Page",
@@ -4807,7 +4815,7 @@
           "bytes": 364033
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:21.254362+00:00",
+      "last_checked_at": "2027-01-01T12:44:23.254671+00:00",
       "category": "GP",
       "institution": "Hillhouse Investment",
       "associations": [
@@ -4826,14 +4834,14 @@
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://eqtgroup.com/shareholders",
-      "bytes": 374647,
+      "bytes": 374636,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:23.889613+00:00",
+      "last_checked_at": "2027-01-01T12:44:25.812834+00:00",
       "category": "GP",
       "institution": "Baring Private Equity Asia / EQT Asia",
       "associations": [
@@ -4859,7 +4867,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:28.271339+00:00",
+      "last_checked_at": "2027-01-01T12:44:30.260399+00:00",
       "category": "GP",
       "institution": "Macquarie Asset Management",
       "associations": [
@@ -4892,8 +4900,7 @@
           "bytes": 204177
         }
       ],
-      "last_checked_at": "2027-01-01T06:58:37.400164+00:00",
-      "last_error": null,
+      "last_checked_at": "2027-01-01T12:44:40.390588+00:00",
       "category": "GP",
       "institution": "Adamantem Capital",
       "associations": [
@@ -4904,7 +4911,8 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page"
+      "source_field": "Public Contact / IR Page",
+      "_content_sample": "Skip to Content Menu Menu Who we are About Us Team what we do Strategies Portfolio how we do it Investment Approach Sustainability what’s new Insights Connect Investor Login what’s new Insights Latest News, Insights and Submissions All News Insights Insights Notes from the road: SuperReturns International, Berlin 2026 July 1, 2026 Insights Modern Slavery Statement 2025 May 4, 2026 News Adamantem Welcomes PF Olsen and Forest360 to Investment Portfolio March 2, 2026 News Adamantem Welcomes Apiam Animal Health to Investment Portfolio February 24, 2026 News Adamantem Welcomes Solar Battery Group to Investment Portfolio February 2, 2026 News Adamantem Welcomes Nexon Asia Pacific to Investment Portfolio December 17, 2025 News Adamantem Capital to Acquire Majority Stake in Nexon Asia Pacific August 19, 2025 News Adamantem Environmental Opportunities Fund Media Release February 1, 2025 Insights Modern Slavery Statement December 1, 2024 Insights Adamantem Submission: ED SR1 Australian Sustainability Reporting Standards – Disclosure of Climate-related Financial Information February 28, 2024 Insights Adamantem Submission: Treasury consultation on Climate-Related Financial Disclosure: Exposure Draft Legislation February 6, 2024 Insights Modern Slavery Statement December 15, 2023 01 02 Next » Level 8, 167 Macquarie Street, Sydney NSW 2000 +61 2 9004 6060 info@adamantem.com.au Who we are About Us Team what we do Strategies Portfolio how we do it Investment Approach Sustainability what’s new Insights Connect Linkedin In the spirit of reconciliation Adamantem acknowledges the Traditional Custodians of country throughout Australia and their connections to land, sea and community. We pay our respect to their elders past and present and extend that respect to all Aboriginal and Torres Strait Islander peoples today. We also accept the invitation in the Uluru Statement from the Heart to walk together with Aboriginal and Torres Strait Islander peoples in a movement of the Australian people for a better future. © 2027 Adamantem Capital. All rights reserved. Privacy Policy Whistleblower Policy Terms of Use Investor Login To top Back to top https://adamantem.com.au/wp-content/uploads/2025/07/AdCap-Melior-Consultation-Response-to-AASB-ED-SR1_Submission.pdf 28 February 2024 AASB Sustainability Reporting Exposure Draft: Australian Sustainability Reporting Standards – Disclosure of Climate-related Financial Information This submission is made in response to the AASB Sustainability Reporting Standards Exposure Draft ED SR1 dated October 2023. This submission is made by our private equity business, Adamantem Capital, and our public equities business, Melior Investment Management. Rob Koczkar Managing Director Adamantem Capital Lucy Steed Chief Executive Officer Melior Investment Management Adamantem Capital Pty Ltd Level 8, 167 Macquarie St, Sydney NSW 2000 P: +61 2 9004 6060 | E: info@adamantem.com.au ABN: 91 614 857 037 Melior Investment Management Pty Ltd Level 8, 167 Macquarie St, Sydney NSW 2000 P: +61 2 9004 6071 | E: info@meliorim.com.au ABN: 16 629 013 896 Consultation on AASB Sustainability Reporting Standards Exposure Draft: ED SR1 Adamantem Capital and Melior Investment Management (the \"Adamantem Group\") submission Who we are Adamantem Capital Adamantem Capital is a private equity investment manager, established in 2016, specialising in the Australian and New Zealand mid-market. It invests with conviction behind clear, well-articulated and well-researched value creation opportunities. Adamantem Capital currently manages three private equity investment funds. Adamantem fully integrates responsible investing into its investment approach, focussing on delivering financial returns, including through a strong focus on creating positive environmental and social outcomes. Melior Investment Management Melior is a specialist equities manager founded in Australia in 2018 and is manager of the Melior Australian Impact Fund. Melior seeks to deliver long term competitive returns and contribute positively to the United Nations Sustainable Development Goals (SDGs). Melior’s investment philosophy is that investing in companies that contribute to the SDGs, and have strong financial and ESG credentials, has the potential for benchmark outperformance over time. Melior seeks to contribute to the SDGs through allocating its investment capital to positive impact companies, engaging management, and boards to improve their sustainability practices and company impact and publicly advocating for better social and environmental outcomes. Our response to prior related Consultations We have made submissions to the prior Treasury consultations on the introduction of climate-related financial disclosures in Australia: ‘Climate-related financial disclosure’ and ‘Climate-related financial disclosure: Second consultation’, and the recent Treasury consultation on ‘Climate-related Financial Disclosure: Exposure Draft Legislation’. Our Response to the Consultation This submission outlines elements of the Australian Sustainability Reporting Standards (ASRS) Exposure Draft and accompanying explanatory materials which we support, suggest require further consideration, or feel need additional detail or review prior to finalisation. Elements of the Exposure Draft that we support We are supportive of the following aspects or options of the Exposure Draft: Two ASRS Standards: We endorse the idea of maintaining distinct core content disclosure requirements for IFRS S1 and IFRS S2 within two ASRS Standards. Ensuring international alignment of the ASRS Standards to the greatest extent feasible is crucial. The establishment of the International Sustainability Standards Board (ISSB) was primarily driven by the necessity for globally interoperable sustainability reporting. Consequently, should the ISSB determine it prudent to segregate sustainability reporting from climate-focused reporting, we propose that the AASB follows suit with a harmonised approach. Further discussion of the importance of alignment with IFRS S1 and IFRS S2 is included later in this submission. Climate resilience: We endorse the mandate for reporting entities to disclose climate resilience assessments against a minimum of two potential future scenarios, with one aligning with the most ambitious global temperature goal specified in the Climate Change Act 2022. It is imperative that Australia's climate objectives and expectations for businesses remain consistent across legislation and reporting standards. Cross-industry remuneration disclosure: We endorse the necessity to incorporate a metric mandating disclosure of climate-related factors in executive remuneration, particularly for publicly listed companies. However, further elaboration is required on best practices, including necessary governance structures. The integration of climate-related considerations into executive remuneration is anticipated to enhance the efficacy of climate management for reporting entities and should thus be regarded as a valuable metric for users of the ASRS Standards. Definition of greenhouse gases: We advocate for the adoption of the IFRS 2 definition of greenhouse gases, which is in line with the definition outlined in the Kyoto Protocol. Prioritising alignment with IFRS 2 and internationally accepted definitions must be emphasised throughout the ASRS Standards. Providing relief relating to Scope 3 GHG emissions: we are supportive of providing relief for reporting entities to disclose the current reporting period Scope 3 GHG emissions using data from the immediately preceding reporting period, if reasonable and supportable data related to the current period is not available. It is crucial that if this flexibility is utilised, reporting entities clearly specify which elements of the Scope 3 GHG emissions data pertain to each reporting period. Elements of the Exposure Draft that we suggest require further consideration Deviations IFRS S1 and S2: the main point of concern with the draft standards is the deviation from the ISSB baseline in a number of areas. Consistency with ISSB as much as possible is important given the international applicability of IFRS, to both reduce the compliance burden on companies but also to ensure comparability of information for investors to support the efficient allocation of capital across global markets. Scope 1 and 2 Emissions Methodology: As expressed in our previous three consultation submissions on climate-related financial disclosures, we acknowledge the preference for utilising NGERS methodology for Scope 1 and 2 emissions. However, the scope of entities subject to mandatory climate disclosures in the final state will significantly surpass those currently covered by NGERS legislation and we believe a key priority should be to ensure an alignment of Australian greenhouse gas emissions reporting with internationally recognised and accepted frameworks, for similar reasons to the above. Additionally, it is worth noting that NGERS doesn’t encompass international emissions, which will be pertinent under the mandatory climate reporting framework. Elements of the Exposure Draft legislation that we suggest require further detail Entities that do not have material climate-related risks and opportunities: We endorse the proposed materiality-based exemption for smaller Group 3 entities outlined in the current draft legislation. However, in order to ensure this exemption is appropriately and transparently applied, and to provide confidence in the robustness of Australia’s mandatory climate disclosure framework, the ASRS Standards should provide clear and detailed guidance on determining \"material climate- related risks and opportunities\", including whether any such determination will require independent third-party validation. Additionally, clear instructions are needed regarding the analysis and disclosure requirements for entities that deem climate-related risks and oppo"
     },
     "https://www.kyobo.com/dgt/web/notice-management/fixed-term/last-fiveYear": {
       "sha256": "f950a80d09639f1e99dd88b7708b6f4871862a2da7299606b168fdc6348d68a7",
@@ -5033,7 +5041,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:34.472829+00:00",
+      "last_checked_at": "2027-01-01T12:45:33.294202+00:00",
       "category": "LP",
       "institution": "Fubon Hyundai Life Insurance",
       "source_field": "Source",
@@ -5075,7 +5083,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:39.718991+00:00",
+      "last_checked_at": "2027-01-01T12:45:38.775892+00:00",
       "category": "LP",
       "institution": "DB Insurance",
       "source_field": "Latest LP Report URL",
@@ -5117,12 +5125,12 @@
       "final_url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
       "bytes": 984017,
       "document_type": "html",
-      "attempts": 2,
+      "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:48.110211+00:00",
+      "last_checked_at": "2027-01-01T12:45:44.459354+00:00",
       "category": "LP",
       "institution": "Hyundai Marine & Fire Insurance",
       "associations": [
@@ -5170,7 +5178,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -5388,7 +5396,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:09.774079+00:00",
+      "last_checked_at": "2027-01-01T12:47:01.414314+00:00",
       "category": "LP",
       "institution": "Korea Asset Management Corporation",
       "source_field": "Source / Contact Page",
@@ -5451,7 +5459,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:12.475587+00:00",
+      "last_checked_at": "2027-01-01T12:47:03.778510+00:00",
       "category": "LP",
       "institution": "Korea Hydro & Nuclear Power",
       "source_field": "Latest LP Report URL",
@@ -5507,7 +5515,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T07:01:13.984168+00:00",
+      "last_checked_at": "2027-01-01T12:47:04.931554+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'with.khnp.co.kr'. (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -5677,7 +5685,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T07:01:59.185405+00:00",
+      "last_checked_at": "2027-01-01T12:47:47.680928+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -5861,7 +5869,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:37.444512+00:00",
+      "last_checked_at": "2027-01-01T12:43:37.111839+00:00",
       "category": "GP",
       "institution": "Ares Management",
       "source_field": "Latest GP Report URL",
@@ -5920,7 +5928,7 @@
         }
       ],
       "error_group": "page_extraction",
-      "last_checked_at": "2027-01-01T06:57:38.001086+00:00",
+      "last_checked_at": "2027-01-01T12:43:37.681436+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "fallback_attempted": true,
@@ -5951,7 +5959,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:33.043687+00:00",
+      "last_checked_at": "2027-01-01T12:44:35.985504+00:00",
       "category": "GP",
       "institution": "QIC",
       "source_field": "Latest GP Report URL",
@@ -5969,7 +5977,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:34.408008+00:00",
+      "last_checked_at": "2027-01-01T12:44:37.285154+00:00",
       "category": "GP",
       "institution": "QIC",
       "source_field": "Public Contact / IR Page",
@@ -6024,7 +6032,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "category": "GP",
       "institution": "Adamantem Capital",
       "source_field": "Latest GP Report URL",
@@ -6097,7 +6105,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "category": "GP",
       "institution": "TPG",
       "source_field": "Latest GP Report URL",
@@ -6195,7 +6203,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:43.566774+00:00",
+      "last_checked_at": "2027-01-01T12:43:43.875058+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "associations": [
@@ -6389,7 +6397,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:44.568008+00:00",
+      "last_checked_at": "2027-01-01T12:43:44.881472+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -6420,7 +6428,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:57:51.645064+00:00",
+      "last_checked_at": "2027-01-01T12:43:52.160047+00:00",
       "category": "GP",
       "institution": "Ardian",
       "source_field": "Latest GP Report URL",
@@ -6456,7 +6464,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_error_type": "http_429_rate_limited",
       "fallback_attempted": true,
@@ -6631,7 +6639,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:58:00.503923+00:00",
+      "last_checked_at": "2027-01-01T12:44:01.212638+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -6680,7 +6688,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:58:56.621981+00:00",
+      "last_checked_at": "2027-01-01T12:45:00.083587+00:00",
       "category": "LP",
       "institution": "The-K Teachers' Credit Union (KTCU)",
       "associations": [
@@ -6917,7 +6925,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:14.904567+00:00",
+      "last_checked_at": "2027-01-01T12:45:15.306052+00:00",
       "category": "LP",
       "institution": "Firefighters Mutual Aid Association",
       "source_field": "Source",
@@ -6962,7 +6970,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:27.252848+00:00",
+      "last_checked_at": "2027-01-01T12:45:26.639063+00:00",
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
       "source_field": "Latest LP Report URL",
@@ -7010,14 +7018,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error [Errno 104] Connection reset by peer>",
-      "last_error_type": "network_url_error",
-      "fallback_attempted": true,
-      "fallback_status": "reachable_pending_manual_verification",
-      "fallback_errors": [],
-      "fallback_success_url": "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc"
+      "manual_content_verified": false
     },
     "https://www.yna.co.kr/view/AKR20261116164900002": {
       "sha256": "3ee26b4eef9feca80cd069dbca8aa3187bf91bcc7c5d76a66856770d0bd76250",
@@ -7049,7 +7050,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:35.821123+00:00",
+      "last_checked_at": "2027-01-01T12:45:34.691038+00:00",
       "category": "LP",
       "institution": "Hanwha Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -7173,7 +7174,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T07:00:12.164669+00:00",
+      "last_checked_at": "2027-01-01T12:46:08.429863+00:00",
       "last_error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -7204,7 +7205,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:00:17.490230+00:00",
+      "last_checked_at": "2027-01-01T12:46:13.959481+00:00",
       "category": "LP",
       "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
       "source_field": "Latest LP Report URL",
@@ -7271,7 +7272,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -7310,7 +7311,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:00:41.152883+00:00",
+      "last_checked_at": "2027-01-01T12:46:31.064634+00:00",
       "category": "LP",
       "institution": "Korea Workers' Compensation & Welfare Service",
       "source_field": "Latest LP Report URL",
@@ -7361,18 +7362,18 @@
       "fallback_status": "success"
     },
     "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030": {
-      "sha256": "1f4579b9bcc927581796601e6b5194e20d781cdf84108420cb5082904322842e",
+      "sha256": "327b17a66ceb6fea75082f9fda7545945155c79b84b988b57127fa2330b23083",
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
-      "bytes": 399260,
+      "bytes": 399214,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:00:46.891562+00:00",
+      "last_checked_at": "2027-01-01T12:46:34.792877+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
@@ -7387,18 +7388,18 @@
       "source_field": "Latest LP Report URL"
     },
     "https://yumam.kbiz.or.kr": {
-      "sha256": "c23b86b3dbd45b0b78246ec57ac894983522fbed3a162e870d2dad8aa3c294f7",
+      "sha256": "c6ae0a3f956e6e3ee49195425f884a547018d7804b20eff5d4b83a9a63307afc",
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://yumam.kbiz.or.kr",
-      "bytes": 524765,
+      "bytes": 524717,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:00:49.004193+00:00",
+      "last_checked_at": "2027-01-01T12:46:36.885457+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
@@ -7431,7 +7432,7 @@
           "bytes": 235548
         }
       ],
-      "last_checked_at": "2027-01-01T07:00:57.353684+00:00",
+      "last_checked_at": "2027-01-01T12:46:45.273042+00:00",
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
       "source_field": "Latest LP Report URL",
@@ -7450,7 +7451,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:07.161301+00:00",
+      "last_checked_at": "2027-01-01T12:46:58.699753+00:00",
       "category": "LP",
       "institution": "Korea Asset Management Corporation",
       "source_field": "Latest LP Report URL",
@@ -7520,7 +7521,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -7559,7 +7560,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:01:50.107667+00:00",
+      "last_checked_at": "2027-01-01T12:47:38.319166+00:00",
       "category": "LP",
       "institution": "Heungkuk Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -7702,7 +7703,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -7875,7 +7876,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T06:59:17.190569+00:00",
+      "last_checked_at": "2027-01-01T12:45:17.458156+00:00",
       "category": "LP",
       "institution": "Firefighters Mutual Aid Association",
       "associations": [
@@ -7917,7 +7918,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -7966,7 +7967,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -8033,7 +8034,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00",
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -8066,7 +8067,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T07:00:14.483032+00:00",
+      "last_checked_at": "2027-01-01T12:46:10.801130+00:00",
       "category": "LP",
       "institution": "Korea Post",
       "source_field": "Korea Post official deposit-fund detailed management status",
@@ -8127,7 +8128,7 @@
       "source_field": "Latest LP Report URL",
       "source_role": "official_source",
       "manual_access_status": "manual_verified_dashboard_data",
-      "last_checked_at": "2027-01-01T06:57:14.980974+00:00"
+      "last_checked_at": "2027-01-01T12:43:14.037979+00:00"
     },
     "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc": {
       "sha256": "582cf0ec3ff90a859bc22d7e757668c9f0f6b6a8c9c36765236646c6d909efc5",
