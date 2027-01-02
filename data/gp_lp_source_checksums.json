@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T18:35:17.706497+00:00",
+  "updated_at": "2027-01-02T00:40:43.174166+00:00",
   "sources": {
     "https://ir.kkr.com/media/document/39297093-8255-4c8f-aae0-597950d1d2e8/assets/KKR_Q326_Earnings_Release.pdf?disposition=inline#page=6": {
       "sha256": "7bfef6e42b6a4e68d59d44d9809d1e34180528c490f4391d93db5ddcc2323a23",
@@ -14,7 +14,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:19.885031+00:00",
+      "last_checked_at": "2027-01-02T00:40:45.889985+00:00",
       "category": "GP",
       "institution": "KKR",
       "source_field": "Latest GP Report URL",
@@ -32,7 +32,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:23.524309+00:00",
+      "last_checked_at": "2027-01-02T00:40:50.400960+00:00",
       "category": "GP",
       "institution": "KKR",
       "source_field": "Source",
@@ -50,7 +50,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:24.645870+00:00",
+      "last_checked_at": "2027-01-02T00:40:51.597978+00:00",
       "category": "GP",
       "institution": "EQT",
       "associations": [
@@ -76,7 +76,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:25.734849+00:00",
+      "last_checked_at": "2027-01-02T00:40:52.693711+00:00",
       "category": "GP",
       "institution": "EQT",
       "associations": [
@@ -113,36 +113,45 @@
       "last_error_type": "http_403_forbidden"
     },
     "https://www.thomabravo.com/contact": {
-      "sha256": "cf3bc7b54813158b6bcb71fa09db69186a1644f101b0c3f09557ece9f0ba50c3",
+      "sha256": "0ba4f2471c17112652a1f4953511df60e9dcc7c5ac3d7b675f13bc7ca752f60b",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.thomabravo.com/contact",
       "bytes": 165595,
+      "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:35:27.148412+00:00",
+      "linked_documents": [],
+      "last_checked_at": "2027-01-02T00:40:54.036345+00:00",
+      "last_error": null,
       "category": "GP",
       "institution": "Thoma Bravo",
-      "source_field": "Latest GP Report URL",
-      "document_type": "html",
-      "linked_documents": [],
-      "_content_sample": "Skip to Content Thoma Bravo Homepage Portfolio Firm Team Media Podcast Contact Login Open menu Thank you for your interest in Thoma Bravo Get in touch * Required First Name * Last Name * Email * Phone Number Area of Interest * Select an interest General Investor Relations Privacy Inquiries Accessibility Requests Private Wealth Message * Maximum 2,000 characters Submit Chicago 110 N. Wacker Drive 32nd Floor Chicago, IL 60606 Call Chicago at +1 (312) 254-3300 Dallas 1925 Cedar Springs Road Suite 205 Dallas, TX 75201 Call Dallas at +1 (214) 971-7777 Hong Kong Suite 928, Level 9 One IFC 1 Harbour View Street Central Hong Kong London Norfolk House 31 St. James’s Square 6th Floor London, SW1Y 4JR UK Miami 830 Brickell Plaza Suite 5100 Miami, FL 33131 Call Miami at +1 (786) 785-5800 New York 375 Park Avenue Suite 3603 New York, NY 10022 Call New York at +1 (212) 292-7070 San Francisco One Market Plaza Spear Tower Suite 2400 San Francisco, CA 94105 Call San Francisco at +1 (415) 263-3660 Investor Login Disclaimers Disclosures Fraud Notice Privacy Notice Terms of Use Thoma Bravo UK Advisers LLP is authorised and regulated by the Financial Conduct Authority (Firm Reference Number 1016286). © 2026 Thoma Bravo, L.P."
+      "associations": [
+        {
+          "category": "GP",
+          "institution": "Thoma Bravo",
+          "source_field": "Latest GP Report URL",
+          "source_role": "contact_ir"
+        }
+      ],
+      "source_field": "Latest GP Report URL"
     },
     "https://www.thomabravo.com": {
-      "sha256": "050534dcb5e2b835a2e7d3ab82f6524250d412548aeba03dc6fa0276dc44646e",
+      "sha256": "da1bc05da4340154b64fef2f300a745011e855c0636d735f9256ce7aedaedad7",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.thomabravo.com",
-      "bytes": 505651,
+      "bytes": 505750,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:27.600739+00:00",
+      "last_checked_at": "2027-01-02T00:40:54.473138+00:00",
+      "last_error": null,
       "category": "GP",
       "institution": "Thoma Bravo",
       "associations": [
@@ -153,8 +162,7 @@
           "source_role": "homepage"
         }
       ],
-      "source_field": "Homepage",
-      "_content_sample": "Skip to Content Thoma Bravo Homepage Portfolio Firm Team Media Podcast Contact Login Open menu THOMA BRAVO software keeps redefining the enterprise the world's largest software-focused investment firm Orlando Bravo on agents becoming a new class of software users Seth Boro Managing Partner Holden Spaht on the Diligence of AI Scott Crabill Managing Partner Recent News and Insights Press Release December 28, 2026 Proofpoint Completes Acquisition of Varonis Learn More Beyond the Deal December 17, 2026 From Product Builder to Hyland CEO: Jitesh S. Ghai on Leadership in the AI Era Watch Listen Press Release December 11, 2026 Thoma Bravo Completes Strategic Growth Investment in Tanda Learn More Behind the Deal December 10, 2026 Hyland: Building the Content-Powered Agentic Enterprise Watch Listen Behind the Deal December 3, 2026 Was It a Cyberattack? Kevin Mandia on AI and Cyber's High-Alert Moment Watch Listen News December 2, 2026 Thoma Bravo Named to GrowthCap's List of Top Private Credit Firms of 2026 Learn More Behind the Deal December 1, 2026 Thoma Bravo's Behind the Deal Returns for Season 5 Watch Listen Ideas November 24, 2026 A.J. Rohde Talks Cutting Through the Noise in PE on High performance Watch Learn More Behind the Deal November 19, 2026 A.J. Rohde on 'Joys of Compounding': Thoma Bravo’s History, Culture and the Future of Software Watch Listen News November 4, 2026 CNBCs 'Squawk on the Street': Orlando Bravo on cybersecurity, AI and the software outlook Watch Learn More At a glance $175B+ assets under management ~80 number of current portfolio companies 600+ total number of transactions $325B+ aggregate enterprise value * As of 9/30/2026. The total number of transactions and aggregate enterprise value of the transactions include control and non-control investments, as well as add-on acquisitions. FEATURED PORTFOLIO COMPANIES Redefining the future of aviation technology Learn More Spearheading the technologies that enable electronic trading Learn More Less busywork. More HR. Learn More Powerful logistics. Powering your business. Learn More A leader in AI-native cybersecurity delivering new innovations in securing AI Learn More Healthcare expertise with AI-powered technology Learn More Construction Accounting Software Built for Contractors Learn More Thank you for your interest in Thoma Bravo Get in touch * Required First Name * Last Name * Email * Phone Number Area of Interest * Select an interest General Investor Relations Privacy Inquiries Accessibility Requests Private Wealth Message * Maximum 2,000 characters Submit Chicago 110 N. Wacker Drive 32nd Floor Chicago, IL 60606 Call Chicago at +1 (312) 254-3300 Dallas 1925 Cedar Springs Road Suite 205 Dallas, TX 75201 Call Dallas at +1 (214) 971-7777 Hong Kong Suite 928, Level 9 One IFC 1 Harbour View Street Central Hong Kong London Norfolk House 31 St. James’s Square 6th Floor London, SW1Y 4JR UK Miami 830 Brickell Plaza Suite 5100 Miami, FL 33131 Call Miami at +1 (786) 785-5800 New York 375 Park Avenue Suite 3603 New York, NY 10022 Call New York at +1 (212) 292-7070 San Francisco One Market Plaza Spear Tower Suite 2400 San Francisco, CA 94105 Call San Francisco at +1 (415) 263-3660 Investor Login Disclaimers Disclosures Fraud Notice Privacy Notice Terms of Use Thoma Bravo UK Advisers LLP is authorised and regulated by the Financial Conduct Authority (Firm Reference Number 1016286). © 2026 Thoma Bravo, L.P."
+      "source_field": "Homepage"
     },
     "https://shareholders.tpg.com/static-files/18c5967d-6302-495a-90ad-7baf08a0b20a#page=20": {
       "category": "GP",
@@ -184,7 +192,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:29.280710+00:00",
+      "last_checked_at": "2027-01-02T00:40:56.151518+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "source_field": "Latest GP Report URL",
@@ -202,7 +210,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:29.859856+00:00",
+      "last_checked_at": "2027-01-02T00:40:56.914628+00:00",
       "category": "GP",
       "institution": "CVC Capital Partners",
       "associations": [
@@ -228,7 +236,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:31.215534+00:00",
+      "last_checked_at": "2027-01-02T00:41:02.553419+00:00",
       "category": "GP",
       "institution": "Hg",
       "associations": [
@@ -254,7 +262,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:31.768203+00:00",
+      "last_checked_at": "2027-01-02T00:41:03.128490+00:00",
       "category": "GP",
       "institution": "Hg",
       "associations": [
@@ -280,7 +288,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:32.497909+00:00",
+      "last_checked_at": "2027-01-02T00:41:03.798331+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
       "associations": [
@@ -306,7 +314,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:33.060675+00:00",
+      "last_checked_at": "2027-01-02T00:41:04.343395+00:00",
       "category": "GP",
       "institution": "Hellman & Friedman",
       "associations": [
@@ -332,7 +340,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:33.933490+00:00",
+      "last_checked_at": "2027-01-02T00:41:05.474349+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
       "associations": [
@@ -358,7 +366,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:34.801738+00:00",
+      "last_checked_at": "2027-01-02T00:41:06.515114+00:00",
       "category": "GP",
       "institution": "Clayton Dubilier & Rice",
       "associations": [
@@ -382,7 +390,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:35:35.175197+00:00",
+      "last_checked_at": "2027-01-02T00:41:06.915503+00:00",
       "category": "GP",
       "institution": "Insight Partners",
       "source_field": "Latest GP Report URL",
@@ -400,7 +408,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:35:35.508464+00:00",
+      "last_checked_at": "2027-01-02T00:41:07.265255+00:00",
       "category": "GP",
       "institution": "Insight Partners",
       "source_field": "Homepage",
@@ -409,18 +417,18 @@
       "_content_sample": "Go to home page Why Insight? Portfolio Team Ideas Events Go Login Why Insight? Portfolio Team Ideas Events Go Login ©2026 Insight Partners Scale Up, Take Off Scaling the future of AI. Previous slide Next slide Series A Insight Led Enterprise AI An AI operating system for the enterprise Series A / Series B / Series C Tel Aviv, Israel Read More Series F IPPE FRONTIER AI The Company Behind Claude Series F / Series G / Series H / IPO San Francisco, CA Read More Series A Definitive Agreement From Series A to $32B Acquisition A Landmark Journey Series A / Series C / Acq. Agreement Palo Alto, California Read More Series C AI SOFTWARE ENGINEERING Agent-Native Software Development Series C San Francisco, CA Read More Series H Insight Led DATA & AI Crossing $4B in Revenue Run-Rate Series H / Series J / Growth San Francisco, CA Read More Series A Insight Led AI AGENT INFRASTRUCTURE Cloud infrastructure for AI agents Series A San Francisco, CA Read More Series A Insight Led D2C E-COMMERCE Luxury Quality, Without the Markup Series A / Series B / Series C San Francisco, CA Read More Private Round Definitive Agreement Healthcare Digital Innovation in Science Private Round / Acq. Agreement Boston, MA Series C Insight Led FINANCE & ACCOUNTING AI Agents for Global Tax Compliance Series C San Francisco, CA Read More Series B Insight Led FINANCIAL SERVICES Giving Advisors Their Time Back Series B Draper, Utah Read More Series Insight Led HEALTHCARE Faster Decisions in Post-Acute Care Series A New York, NY Read More Series B Insight Led DEVELOPER INFRASTRUCTURE One Backend for Developers and Agents Series B San Francisco, CA Read More One Backend for Developers and Agents Convex brings database, server functions, real-time synchronization, workflows, search, and file storage into a single TypeScript-native platform. Instead of stitching together separate services, developers — and the agents writing code alongside them — express application logic in one language. In 2026, we led Convex’s $57M Series B round. SECTOR MARKET Data & Data Mgmt. INVESTMENT TEAM Teddie Wardi Read More 1 / 1 1 / 1 We scale ambition at every stage For over 30 years , Insight Partners has helped leaders tu rn their vision into reality faster and more seamlessly than would be possible alone. As the trusted partner for more than 800 transformative companies, our deeply experienced software operators, and our flexible capital across every stage of growth , provides everything leaders need to fly faster and further. Contact Us We scale ambition at every stage We know what it takes to scale, to be small, and to build an enduring business. This is why founders choose Insight as a long-term partner. Starting with product-market fit, we bring our operating excellence, our talent and customer networks and our capital to move companies from early to growth stage. W e have the team, data and expertise to ensure founders lay the right foundation for accelerated success – and we can support your future capital needs at every stage of your scale up journey. Contact Us We scale ambition at every stage We’ve chartered this course before and have the engine you need to truly take off. Tailor-made for companies at your stage and with deep expertise across every function of a software business, we fill your growth gaps to ensure you scale seamlessly. Our Onsite team of software experts, who’ve walked in your shoes, give you competitive advantage. We’re by your side as you outpace the competition and realize your company’s full growth potential. Contact Us We scale ambition at every stage Sophisticated and complex, your needs require nuanced support to drive impact. With the industry’s most experienced late-stage software experts, entrepreneurs and seasoned executive teams have a powerful partner in Insight Partners. Alongside a network of the industry’s most established private and public companies, late-stage leaders reach new heights with Insight. We focus on the product, M&A, efficiency and geographic expansion growth levers you can pull to unlock new areas of opportunity. Contact Us About Us Early Growth Late Stage Join our mailing list Learn how to unlock your ScaleUp potential Get our latest research and report Receive strategies, stories, analysis, invites and more straight to your inbox. Loading... Thank You! The form was submitted successfully. About Us Contact Us Join Insight Media Newsroom LP Portal Portfolio Jobs For Enterprise Responsibility *The portfolio companies and portfolio company executives presented are examples of portfolio companies that Insight has worked with to assist the company achieve business and capital raising goals and are not intended to be a representative sample of all portfolio companies. The statements by portfolio company executives are intended to highlight their experiences working with Insight as an investor in their companies. The experiences of other portfolio companies and portfolio company executives may differ from the experiences presented. Insight did not provide compensation to the portfolio company executives or portfolio companies in connection with the statements provided by such executives. There is no guarantee that Insight’s work with other portfolio companies will produce similar results to those presented. © 2026 Insight Partners / Terms of Use / Privacy Policy / Legal Disclaimer / Statement Disclaimer / Regulatory Notices / CCPA Notice / Cookie Settings"
     },
     "https://www.adventinternational.com/contact/": {
-      "sha256": "64dbb943a10aaf6f3837268cf3f53c1c9cd99306069df1fe77ebb1c5d3fff20f",
+      "sha256": "71b8ef00fc8bc9fc1072e70b55a712d1653e97fb74bf7e4b9e5de867e8b14336",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.adventinternational.com/contact-us/",
-      "bytes": 173425,
+      "bytes": 173294,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:36.372743+00:00",
+      "last_checked_at": "2027-01-02T00:41:08.554587+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Advent International",
@@ -435,18 +443,18 @@
       "source_field": "Latest GP Report URL"
     },
     "https://www.adventinternational.com": {
-      "sha256": "a949e001eb0d4178d895e7de118e8172d3dff0936a811d15ac8eb488c50c9abb",
+      "sha256": "4032326bb5ed93649c7aa06f80ad282f82ed7a384fa7084d1442c8b2df85a430",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.adventinternational.com",
-      "bytes": 216731,
+      "bytes": 217137,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:36.730420+00:00",
+      "last_checked_at": "2027-01-02T00:41:08.907735+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Advent International",
@@ -472,7 +480,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:37.841218+00:00",
+      "last_checked_at": "2027-01-02T00:41:09.648215+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
       "source_field": "Latest GP Report URL",
@@ -490,7 +498,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:38.778831+00:00",
+      "last_checked_at": "2027-01-02T00:41:11.079971+00:00",
       "category": "GP",
       "institution": "Apollo Global Management",
       "associations": [
@@ -570,7 +578,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:45.665351+00:00",
+      "last_checked_at": "2027-01-02T00:41:19.335733+00:00",
       "category": "GP",
       "institution": "Brookfield Asset Management",
       "associations": [
@@ -612,7 +620,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:47.605546+00:00",
+      "last_checked_at": "2027-01-02T00:41:22.518927+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "associations": [
@@ -785,7 +793,7 @@
           "bytes": 717235
         }
       ],
-      "last_checked_at": "2027-01-01T18:35:49.216887+00:00",
+      "last_checked_at": "2027-01-02T00:41:26.680893+00:00",
       "category": "GP",
       "institution": "General Atlantic",
       "source_field": "Latest GP Report URL",
@@ -810,7 +818,7 @@
           "bytes": 717235
         }
       ],
-      "last_checked_at": "2027-01-01T18:35:50.172116+00:00",
+      "last_checked_at": "2027-01-02T00:41:27.823114+00:00",
       "category": "GP",
       "institution": "General Atlantic",
       "associations": [
@@ -833,18 +841,18 @@
       "last_error_type": "http_404_not_found"
     },
     "https://www.silverlake.com": {
-      "sha256": "d34756c396b16ca181a53d423ba6e6815d60f0c4f48f8be89661d59af78a979d",
+      "sha256": "502821d2c44084f229f95062160a92ef3be5b221401400c8a588426f5eecd108",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.silverlake.com",
-      "bytes": 125045,
+      "bytes": 125336,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:50.990196+00:00",
+      "last_checked_at": "2027-01-02T00:41:28.695397+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Silver Lake",
@@ -870,7 +878,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:51.502755+00:00",
+      "last_checked_at": "2027-01-02T00:41:29.078148+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
       "associations": [
@@ -896,7 +904,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:51.865355+00:00",
+      "last_checked_at": "2027-01-02T00:41:29.416162+00:00",
       "category": "GP",
       "institution": "Vista Equity Partners",
       "associations": [
@@ -928,7 +936,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:35:53.941008+00:00",
+      "last_checked_at": "2027-01-02T00:41:31.360791+00:00",
       "category": "GP",
       "institution": "Partners Group",
       "source_field": "Homepage",
@@ -1001,7 +1009,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:36:03.226964+00:00",
+      "last_checked_at": "2027-01-02T00:41:41.025943+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
       "source_field": "Latest GP Report URL",
@@ -1021,7 +1029,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:03.600380+00:00",
+      "last_checked_at": "2027-01-02T00:41:41.481992+00:00",
       "category": "GP",
       "institution": "Blue Owl Capital",
       "associations": [
@@ -1063,7 +1071,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:04.832986+00:00",
+      "last_checked_at": "2027-01-02T00:41:42.749955+00:00",
       "category": "GP",
       "institution": "Audax Group",
       "associations": [
@@ -1089,7 +1097,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:05.321320+00:00",
+      "last_checked_at": "2027-01-02T00:41:43.239760+00:00",
       "category": "GP",
       "institution": "Audax Group",
       "associations": [
@@ -1115,7 +1123,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:05.743347+00:00",
+      "last_checked_at": "2027-01-02T00:41:43.726476+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
       "associations": [
@@ -1141,7 +1149,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:06.145151+00:00",
+      "last_checked_at": "2027-01-02T00:41:44.154087+00:00",
       "category": "GP",
       "institution": "H.I.G. Capital",
       "associations": [
@@ -1167,7 +1175,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:06.674441+00:00",
+      "last_checked_at": "2027-01-02T00:41:44.661443+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
       "associations": [
@@ -1193,7 +1201,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:07.197538+00:00",
+      "last_checked_at": "2027-01-02T00:41:45.200091+00:00",
       "category": "GP",
       "institution": "Genstar Capital",
       "associations": [
@@ -1219,7 +1227,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:07.568513+00:00",
+      "last_checked_at": "2027-01-02T00:41:45.690182+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
       "associations": [
@@ -1252,7 +1260,7 @@
           "bytes": 114553
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:08.237578+00:00",
+      "last_checked_at": "2027-01-02T00:41:46.287338+00:00",
       "category": "GP",
       "institution": "New Mountain Capital",
       "associations": [
@@ -1340,7 +1348,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:14.999430+00:00",
+      "last_checked_at": "2027-01-02T00:41:51.371113+00:00",
       "category": "GP",
       "institution": "PAG",
       "source_field": "Latest GP Report URL",
@@ -1358,7 +1366,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:15.729302+00:00",
+      "last_checked_at": "2027-01-02T00:41:53.241398+00:00",
       "category": "GP",
       "institution": "PAG",
       "source_field": "Homepage",
@@ -1376,7 +1384,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:19.098171+00:00",
+      "last_checked_at": "2027-01-02T00:41:57.990275+00:00",
       "category": "GP",
       "institution": "MBK Partners",
       "source_field": "Latest GP Report URL",
@@ -1394,7 +1402,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:21.686285+00:00",
+      "last_checked_at": "2027-01-02T00:42:00.349120+00:00",
       "category": "GP",
       "institution": "MBK Partners",
       "source_field": "Homepage",
@@ -1422,7 +1430,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:25.705940+00:00",
+      "last_checked_at": "2027-01-02T00:42:04.226181+00:00",
       "category": "GP",
       "institution": "Hillhouse Investment",
       "associations": [
@@ -1470,7 +1478,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:36:28.258085+00:00",
+      "last_checked_at": "2027-01-02T00:42:05.470276+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
       "source_field": "Latest GP Report URL",
@@ -1488,7 +1496,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:36:28.636907+00:00",
+      "last_checked_at": "2027-01-02T00:42:05.800784+00:00",
       "category": "GP",
       "institution": "Quadrant Private Equity",
       "source_field": "Homepage",
@@ -1501,7 +1509,7 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.pep.com.au/contact/",
-      "bytes": 66489,
+      "bytes": 66545,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "html_and_linked_pdf_text_extracted",
@@ -1515,7 +1523,7 @@
           "bytes": 12388504
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:31.647532+00:00",
+      "last_checked_at": "2027-01-02T00:42:08.648276+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "associations": [
@@ -1548,7 +1556,7 @@
           "bytes": 12388504
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:32.256937+00:00",
+      "last_checked_at": "2027-01-02T00:42:09.281266+00:00",
       "category": "GP",
       "institution": "Pacific Equity Partners",
       "associations": [
@@ -1571,18 +1579,18 @@
       "last_error_type": "http_404_not_found"
     },
     "https://www.macquarie.com": {
-      "sha256": "6e66d7df56d1ea2e971d132f456ba15a6c7c4c5f3359ad4740146a83c5c9236e",
+      "sha256": "b0bb4f6cb5f55fb89c75f0574fa4c77e7698c2cb1efa3c3c8a37ec189aa81d37",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.macquarie.com/us/en.html",
-      "bytes": 13419,
+      "bytes": 13439,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:33.658086+00:00",
+      "last_checked_at": "2027-01-02T00:42:12.234113+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Macquarie Asset Management",
@@ -1615,7 +1623,7 @@
           "bytes": 95645
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:34.918223+00:00",
+      "last_checked_at": "2027-01-02T00:42:13.574430+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Latest GP Report URL",
@@ -1631,7 +1639,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:36:35.559924+00:00",
+      "last_checked_at": "2027-01-02T00:42:14.149347+00:00",
       "category": "GP",
       "institution": "IFM Investors",
       "source_field": "Homepage",
@@ -1773,7 +1781,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:42.322202+00:00",
+      "last_checked_at": "2027-01-02T00:42:21.462780+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
       "associations": [
@@ -1799,7 +1807,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:43.875946+00:00",
+      "last_checked_at": "2027-01-02T00:42:23.239039+00:00",
       "category": "LP",
       "institution": "National Pension Service (NPS)",
       "associations": [
@@ -1823,7 +1831,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:55.933440+00:00",
+      "last_checked_at": "2027-01-02T00:42:35.448440+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
       "source_field": "Latest LP Report URL",
@@ -1862,7 +1870,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:36:57.438274+00:00",
+      "last_checked_at": "2027-01-02T00:42:36.988819+00:00",
       "category": "LP",
       "institution": "Korea Investment Corporation (KIC)",
       "source_field": "Source",
@@ -1896,7 +1904,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:59.918771+00:00",
+      "last_checked_at": "2027-01-02T00:43:02.329964+00:00",
       "category": "LP",
       "institution": "The-K Teachers' Credit Union (KTCU)",
       "associations": [
@@ -1965,7 +1973,25 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false
+      "manual_content_verified": false,
+      "error_group": "access",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100101",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100301",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "fallback_success_url": null
     },
     "https://www.poba.or.kr": {
       "sha256": "0c9405b2d930ba988c341ffde5d81835c04bd29be3c5d823c63b8f53febb6b13",
@@ -1977,7 +2003,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:37:02.899938+00:00",
+      "last_checked_at": "2027-01-02T00:43:03.531431+00:00",
       "category": "LP",
       "institution": "Public Officials Benefit Association (POBA)",
       "source_field": "Latest LP Report URL",
@@ -1993,12 +2019,12 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.mmaa.or.kr",
-      "bytes": 22675,
+      "bytes": 22771,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:37:11.582352+00:00",
+      "last_checked_at": "2027-01-02T00:43:05.273847+00:00",
       "category": "LP",
       "institution": "Military Mutual Aid Association (MMAA)",
       "source_field": "Source",
@@ -2051,14 +2077,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": false,
-      "fallback_status": "no_alternatives_registered",
-      "fallback_errors": [],
-      "fallback_success_url": null
+      "manual_content_verified": false
     },
     "https://www.sema.or.kr": {
       "sha256": "076b63adde2c32c4ffed825f42e2c33d23398b57a804d89d52e1bc6da1d8adde",
@@ -2070,7 +2089,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:37:12.841104+00:00",
+      "last_checked_at": "2027-01-02T00:43:06.679395+00:00",
       "category": "LP",
       "institution": "Korea Scientists & Engineers Mutual Aid Association (SEMA)",
       "source_field": "Latest LP Report URL",
@@ -2091,7 +2110,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:37:14.196432+00:00",
+      "last_checked_at": "2027-01-02T00:43:15.482138+00:00",
       "category": "LP",
       "institution": "Korea Police Mutual Aid Association",
       "source_field": "Homepage",
@@ -2176,7 +2195,25 @@
       ],
       "manual_alternative_available": true,
       "manual_verified_data_available": true,
-      "manual_content_verified": true
+      "manual_content_verified": true,
+      "error_group": "access",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "manual_verified_dashboard_data",
+      "fallback_errors": [
+        {
+          "url": "https://www.pmaa.or.kr/www/1461131407276/content.do",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.pmaa.or.kr/www/1461131418076/content.do",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "fallback_success_url": "https://www.pmaa.or.kr/www/1461131080634/content.do"
     },
     "https://www.cw.or.kr": {
       "sha256": "e12f6e2858b2633e73fdbd1ec62e6254e50ff6edf9bc9a4f23b85c3fef8aaaa6",
@@ -2190,7 +2227,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:17.052930+00:00",
+      "last_checked_at": "2027-01-02T00:43:34.704566+00:00",
       "category": "LP",
       "institution": "Construction Workers Mutual Aid Association",
       "source_field": "Latest LP Report URL",
@@ -2225,7 +2262,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:37:26.093890+00:00",
+      "last_checked_at": "2027-01-02T00:43:42.002603+00:00",
       "category": "LP",
       "institution": "Korea Local Finance Association",
       "source_field": "Latest LP Report URL",
@@ -2246,7 +2283,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:37:27.474980+00:00",
+      "last_checked_at": "2027-01-02T00:43:43.382210+00:00",
       "category": "LP",
       "institution": "Teachers' Pension (TP)",
       "source_field": "Latest LP Report URL",
@@ -2267,7 +2304,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:37:52.855281+00:00",
+      "last_checked_at": "2027-01-02T00:43:46.743344+00:00",
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
       "source_field": "Homepage",
@@ -2321,25 +2358,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://www.geps.or.kr/bizInformation_financialAsset_financialCondition_tradingInstitution_selectionCmc",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null
+      "manual_content_verified": false
     },
     "https://www.samsunglife.com": {
       "sha256": "d1b5c63cba6a4d1a1c33bc9de51adfb73378358117af70ca03c5c7e6b66bc1ea",
@@ -2351,7 +2370,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:37:54.673507+00:00",
+      "last_checked_at": "2027-01-02T00:43:48.565767+00:00",
       "category": "LP",
       "institution": "Samsung Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -2417,7 +2436,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:37:58.663820+00:00",
+      "last_checked_at": "2027-01-02T00:43:52.147997+00:00",
       "category": "LP",
       "institution": "Mirae Asset Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -2438,7 +2457,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:37:59.933365+00:00",
+      "last_checked_at": "2027-01-02T00:43:53.243427+00:00",
       "category": "LP",
       "institution": "Samsung Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -2453,7 +2472,7 @@
       "category": "LP",
       "institution": "DB Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:01.993807+00:00",
+      "last_checked_at": "2027-01-02T00:43:55.301247+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -2494,7 +2513,7 @@
       "category": "LP",
       "institution": "Hyundai Marine & Fire Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:06.777088+00:00",
+      "last_checked_at": "2027-01-02T00:44:02.504400+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -2535,7 +2554,7 @@
       "category": "LP",
       "institution": "KB Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:16.151429+00:00",
+      "last_checked_at": "2027-01-02T00:44:11.288099+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -2616,12 +2635,12 @@
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.meritzfire.com",
-      "bytes": 638,
+      "bytes": 637,
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:38:16.981982+00:00",
+      "last_checked_at": "2027-01-02T00:44:12.107005+00:00",
       "category": "LP",
       "institution": "Meritz Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -2636,7 +2655,7 @@
       "category": "LP",
       "institution": "NH NongHyup Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:25.806776+00:00",
+      "last_checked_at": "2027-01-02T00:44:21.091138+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -2696,9 +2715,9 @@
       "category": "LP",
       "institution": "Korea Post",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:51.506584+00:00",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
+      "last_checked_at": "2027-01-02T00:44:27.414469+00:00",
+      "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
+      "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
       "review_priority": "low",
       "alternative_sources": [
@@ -2736,22 +2755,11 @@
           "for_source_field": "Homepage"
         }
       ],
-      "error_group": "access",
+      "error_group": "page_extraction",
       "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://www.koreapost.go.kr/kpost/subIndex/322.do",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://www.kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=409&mid=a10510000000&nPage=1&tag=",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null,
+      "fallback_status": "reachable_pending_manual_verification",
+      "fallback_errors": [],
+      "fallback_success_url": "https://www.koreapost.go.kr/kpost/subIndex/322.do",
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
       "associations": [
@@ -2768,7 +2776,7 @@
       "category": "LP",
       "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:38:55.898090+00:00",
+      "last_checked_at": "2027-01-02T00:44:30.220696+00:00",
       "last_error": "HTTP Error 400: Bad Request",
       "last_error_type": "http_400_client_error",
       "source_role": "homepage",
@@ -2819,7 +2827,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:38:57.587340+00:00",
+      "last_checked_at": "2027-01-02T00:44:31.875421+00:00",
       "category": "LP",
       "institution": "National Agricultural Cooperative Federation / NH Financial Group",
       "source_field": "Latest LP Report URL",
@@ -2851,7 +2859,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:38:59.913237+00:00",
+      "last_checked_at": "2027-01-02T00:44:34.073512+00:00",
       "category": "LP",
       "institution": "Korea Development Bank",
       "source_field": "Latest LP Report URL",
@@ -2877,7 +2885,7 @@
       "category": "LP",
       "institution": "Export-Import Bank of Korea",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:39:04.496220+00:00",
+      "last_checked_at": "2027-01-02T00:44:38.738819+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "source_role": "homepage",
@@ -2965,7 +2973,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:39:09.477048+00:00",
+      "last_checked_at": "2027-01-02T00:44:42.410855+00:00",
       "category": "LP",
       "institution": "Korea Trade Insurance Corporation",
       "source_field": "Latest LP Report URL",
@@ -2986,7 +2994,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:39:29.175488+00:00",
+      "last_checked_at": "2027-01-02T00:44:45.305089+00:00",
       "category": "LP",
       "institution": "Korea Workers' Compensation & Welfare Service",
       "source_field": "Homepage",
@@ -3044,20 +3052,9 @@
       "last_error": "HTTP Error 400: Bad Request",
       "last_error_type": "http_400_client_error",
       "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0035&disclosureNo=&reportFormRootNo=2020",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        },
-        {
-          "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0035",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null
+      "fallback_status": "reachable_pending_manual_verification",
+      "fallback_errors": [],
+      "fallback_success_url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0035&disclosureNo=&reportFormRootNo=2020"
     },
     "https://www.8899.or.kr": {
       "sha256": "9ac9f758914850207b9a8796950d1dad80a4de9e6a8b64c21cd10a0d4ca7ccc0",
@@ -3087,7 +3084,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:39:33.712396+00:00",
+      "last_checked_at": "2027-01-02T00:44:49.634182+00:00",
       "category": "LP",
       "institution": "Korea Federation of Fisheries Cooperatives",
       "source_field": "Latest LP Report URL",
@@ -3102,7 +3099,7 @@
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:39:40.992164+00:00",
+      "last_checked_at": "2027-01-02T00:44:56.947362+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -3152,7 +3149,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:39:42.476176+00:00",
+      "last_checked_at": "2027-01-02T00:44:58.402821+00:00",
       "category": "LP",
       "institution": "SGI Seoul Guarantee Insurance",
       "source_field": "Latest LP Report URL",
@@ -3175,7 +3172,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:39:46.419316+00:00",
+      "last_checked_at": "2027-01-02T00:45:02.468893+00:00",
       "category": "LP",
       "institution": "Korea Deposit Insurance Corporation",
       "associations": [
@@ -3251,7 +3248,7 @@
       "last_error_type": "html_extraction_empty"
     },
     "https://www.kdblife.co.kr": {
-      "sha256": "eb4b778a001376543a8c45fe4c66afa9cd86bdfe66ecf73c4ac96bbe90581734",
+      "sha256": "0d9a0d519101b45a5add6aa6acb5835dda62dbabe853dfddbc244d88efe63614",
       "status": 200,
       "content_type": "text/html",
       "final_url": "https://www.kdblife.co.kr",
@@ -3262,7 +3259,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:40:07.640035+00:00",
+      "last_checked_at": "2027-01-02T00:45:10.121848+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "KDB Life Insurance",
@@ -3286,7 +3283,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:40:08.706671+00:00",
+      "last_checked_at": "2027-01-02T00:45:11.191503+00:00",
       "category": "LP",
       "institution": "Heungkuk Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3309,7 +3306,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:40:13.173688+00:00",
+      "last_checked_at": "2027-01-02T00:45:17.212404+00:00",
       "category": "LP",
       "institution": "Shinhan Life Insurance",
       "associations": [
@@ -3333,7 +3330,7 @@
       "category": "LP",
       "institution": "Hana Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:40:17.666358+00:00",
+      "last_checked_at": "2027-01-02T00:45:21.925482+00:00",
       "last_error": "Remote end closed connection without response",
       "last_error_type": "other_error",
       "source_role": "homepage",
@@ -3383,7 +3380,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:40:19.193023+00:00",
+      "last_checked_at": "2027-01-02T00:45:23.414763+00:00",
       "category": "LP",
       "institution": "ABL Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3404,7 +3401,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
-      "last_checked_at": "2027-01-01T18:40:19.780726+00:00",
+      "last_checked_at": "2027-01-02T00:45:24.335970+00:00",
       "category": "LP",
       "institution": "MetLife Korea",
       "source_field": "Homepage",
@@ -3454,7 +3451,7 @@
       "category": "LP",
       "institution": "LINA Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:40:21.137722+00:00",
+      "last_checked_at": "2027-01-02T00:45:25.664515+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "source_role": "homepage",
@@ -3499,8 +3496,8 @@
       "category": "LP",
       "institution": "Tongyang Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:40:31.388542+00:00",
-      "last_error": "<urlopen error Source request exceeded 10.0s total deadline>",
+      "last_checked_at": "2027-01-02T00:45:34.196143+00:00",
+      "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
       "review_priority": "low",
@@ -3546,7 +3543,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
-      "last_checked_at": "2027-01-01T18:40:32.357215+00:00",
+      "last_checked_at": "2027-01-02T00:45:35.153212+00:00",
       "category": "LP",
       "institution": "KB Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3572,7 +3569,7 @@
       "category": "LP",
       "institution": "NH NongHyup Property & Casualty Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:40:33.972962+00:00",
+      "last_checked_at": "2027-01-02T00:45:36.638235+00:00",
       "last_error": "HTTP Error 400: Bad Request",
       "last_error_type": "http_400_client_error",
       "source_role": "homepage",
@@ -3642,7 +3639,7 @@
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "euc-kr",
-      "last_checked_at": "2027-01-01T18:40:35.221720+00:00",
+      "last_checked_at": "2027-01-02T00:45:37.861570+00:00",
       "category": "LP",
       "institution": "Lotte Non-Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -3665,7 +3662,7 @@
       "category": "LP",
       "institution": "AIG Korea",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:40:57.920804+00:00",
+      "last_checked_at": "2027-01-02T00:46:00.311876+00:00",
       "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "source_role": "homepage",
@@ -3764,7 +3761,7 @@
       "category": "LP",
       "institution": "Fubon Hyundai Life Insurance",
       "source_field": "Homepage",
-      "last_checked_at": "2027-01-01T18:41:06.422486+00:00",
+      "last_checked_at": "2027-01-02T00:46:08.755234+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "source_role": "homepage",
@@ -3830,7 +3827,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": true,
@@ -3869,7 +3866,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:26.548198+00:00",
+      "last_checked_at": "2027-01-02T00:40:53.514479+00:00",
       "category": "GP",
       "institution": "Blackstone",
       "source_field": "Public Contact / IR Page",
@@ -3894,18 +3891,19 @@
       "_content_sample": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�}�r�ȱ�� < \u0005����Z��7)y�]Y�m%�������\\,| IX \u0000�4�qU���:U�T��}� .�8r.���:\u001a��co�� �f\u0004A < �|a\bS8\u00064�ն\u0002ޘ| \\E��]w < ��:�����Q�_^�6�֕��~�h :��\u0003��;�ĝ_�mw~������G1\u001b���7, ���ܦ3�} �\u0005\u0006�\u0004�QP������F� \u000e�\u0006V\u0002 �\u000e�\u0006��õK@iu����\u001b�~9 n %�|��4�R��z�Ix� ���5��;0�Ќ�~\u0014^n ��\u0019]}�����a#�\u001aJ]��Ů�y\u0018E�`k(�ϣ��ҚL��ˏ[C�\u001b�zw\u001a�\u0007���c�캮y�;zk0�m\u000f������\u001a����PZcӚ��jo�~ ��Ҩ�z��;m���n �5��ܑ��4��\u001aJc� \u0005���{�B�+����>��2�u�1�a:�d\"i�rmII��j`}\u0016�f~�����%C+�������\u001b��\\���-�T~�4?\u0014�Ҭ7��)�l��\u0017\u0005 ���uҍ���a�N ���(�|�1��p\u0015�1�gЂ�\u000e�\u0001��\\|�\u0002� �O�\u0011�:��[���%�t�\u00185������\u0007?�ᛇUESlPO-g��lW�lE�\u0001O\u0007�3\u0015@�@��Ds@��\u0000\u000e���'U%tMm\u000e��\u000e S��+��E��O������p,�?����p@3V�DV�\u001b��:\u0016��(��� �vvf�Y-�F5Ý�8b\u0006��\u001b��p�\u0012dUBV���l|'\u00194�w=��\u001a����)��\u001b�|X��C�b�8��cM9PL��e�g�U\u0001��a�\u0015+P�)�'�( �n4\u001a\u0013�cg*�\u0010Zy#l*\u001a��dP w����_�+PfB\u000f\u0000/E�Y\u000f��\u0018�1 � �\u001a\u0010翑6����>�\u000eT\u0016� A�\u0007zd�B��6�\u0002\u0004{�\u0007m�=\u001a ۶�G �G2���\b� �a�\u00068��ܗ_�vѲK�\u0014���Y~Yk\u0002㞃�1I�3�T�}'�P\u0016��\u0002(�Ի;8��:\u0014\u001a(\u0018�T�?�a ���`\\���\u0004�}�QY-�����E�m��h\u000eB+C\u0004�]��6w�\u001b��Vg�^W�m�wI�3+\u0004Z�\u0019�o��\u0007�d���\u0001�)#1`b�W����\u0002�ן�\u0005 �\u001a�X\u0016,\u0003�]\u0011J���\u0003�S�iS��N�j���\u0004�����\u0016���\u0007��!y�`V5�AծZ\u000f���?��?���\u000f��G͋��_��I 4\u0007?���;\u0010 �S-\u0014\u000f �F\" < \u0007�~�*��� ��\u0018�����T�ᾉE�l\u001a����\\\u001b�\u0002�>\b �����#|7| ��E�Cմ�����G\u0003�D� �����`����޻���\u001a� < �`�\u0007ԕ~w?-�F�;�a�F�\u001b>�����2\u0001���i?\u001a� < \u0010�N��5E�r\u0002��O\u0004��x�:|��w_ >�Y��\u0002m\\#B̪��p��)̪����T߽�}���\u0017� >�@��\u001b�\u001bf}2�\u0006W=R� ��kF���s;�D�]s��\u0007Ӛ*c�\u0004�� �^U�*�ݡ ;P��\u000f�\u001bW��>�[!\u0011�_yN�Q`\u0010��L� #x-\u0001����B�`����\u0002=G��zEa� �\"�\u0011t9+�lm�\u0007\u001a�x4�\u0002K�l0Z��\u0003�GF\u000f~,0�.� �\u0002k0Ԇő,es\u0014�L��}��Z��5.�/� �K�;��\u0014O��&���3��� >��P�m < ����_ �@B\u0003�a��|�/�^���c�r����'i� fa���@o}�\u0018\u001a�����\u001b�\u000eM@QOs�]�qͶ�k~%�3��vG.w ��\u0000DGi�\u0012t���\"5}�\u0019LG9ue�����6 D\\\u0013�FP����OU��P\u00009r:zLdr��\u0002� ;�z��K� �+Kmҫ4��\\\u0016\u001b�W˞X`V� \\�t �\u000e��( A�b7\u001b?䴙\"��\u00044&��P�\u0003!�����,�f� ��J#���\u0018����\u001ah�0�0��ߍ]�P\u000e|��\u000e7 İ��\u0012��:lA�\u0004t���]f�\u0004��Fb���Y�\u0001��c5p�\u0014^���p��/�Y����:l�v�kG�L��og�����\u0002%]!u ��\u0000�R���Nd��զy�&�L�7 a�P\\'sr�A�\u0012ا\u0010\u0015Q\u0010i\u0003����\u0018�\u0005}�\u0001����:\u0014���� v�����]B�� �g$\u0001���^��-��S��aewʍY��eǭ=���ۨ��\u000fm ��\u0013w\u0004��\u0018���Z��K-�L-N�j�ϙuʂ��e\u0014F\u001b%x ׵���u�:��Awt� ( < #� TФħ�X�2?'�\"/A�\u0006���\u00130M-C\u00045\u0004\u000e��Xs@� �%b���|EN\u0001ھvv\u001a��v�׬ < \u0006\u001bE\u001a l�\u0007?\u0004�[�A���?Ϯ\u0006>\u0018 ��fj��e5����^b�����,�����򼼎��\u0015S��\u0004GM�7]�� \u000f����!X �� ��\u0011��⟁�,>I�^ < �� ��|c|�F�() < �J�5y�6\u0013#9� \u0003{nϽ�\u0006��ZK�I\u000f��\u000e�}�������_\u0003�(\\9!d�\u0018\u0011 KP\u000e\u0014�h\u001b��U� �\u0003�V��\u0002+�U\u0004�/n~���c7\u0004@�a ���\u000e�u�:\u0007���\u0006eBC�\u0015@��#tx��3 Lc\u0000��*�_��&�xd��D.�ר=�J\u0007������5�k;p4\u0017:b��\u0014�ިQ -\u0010�\u0003>����RI < ����\u0007r$�s\u001a�\u00178\u0012�i < \u0012�+\u0018 �i2\u0012�)�\u0004\u0018=�# \u0005GB�\u0019F� G�z�\u000e]\u000fz�T\u0018�'�l��E���tE�\u0010�u}u�n��� �f�\u000f���F^j�,͔\\�����l4\u000f� ɏ��Mq� \u0018�p�� C/�#z�de ��'\b�\u0015�e\u0003\u00147�\u0003dk)���;mĩ��+�:�O����u/+�7�#��Z�' 4l���|)��>���/����c#���~�6� \u0016T��ˑEK�\u0019�SΒw7�x#M�Z�i� P���Y+\u0010Kkc�2�v27��d΋ 0���e�~|��Y��v6h�\u000e�=\u0003�O�\u0005h��↜s�9+qt=T?\"\u0007�e\u0019jB����J��[�{ù)Q�p�^�A 0ա�h���~@o1��T���\u001bb{�y)�5l�����7�\u0013\u001b���L@ �T�a2�/�%�pe���\u0019�oBf��M��Q ���\u0019|��#�u�xH\u0016д {+�� EI\u0011� ��\u0011�\u0016dI\u001aa�\u0019�\u001a,�*: {�yq���&��T��[�R\u0001[�K�F'� ����� f\u0019X�h+�{v��F{\u0005k��7�� ��J @ŷB`E��� z���,;6V�\u0010�\u0018��;5\u0010�,�-|A7t�Z\u000e�'a�\u0011�j��D�8�%�1t����Xz\u0015���\u0007&(|f\u0003c�8���.�\u001b1�*֬ta�fN����,~� ȗ���F�>��;�e�\u0003��=���\u0007j�ȑ���҃��� �@ ��D�xI5GMk\u000e\u0018��a�y��\\���lOm�Ĺs��y7�e�\\�\u0018��d� s(.�\b=��\u0018��^��@���sJG\u0006�øD�\u000e� \u0010��3Ea�N\bw� '�iMF\u0018o (�\\��)r(H\u000e%㪄^�u��19\u0012�#���8a�@����Z���\b'A���&�Y \\٨�q\u0004a}�\u0014\u0002+;\u0000�Û�c1M��A��{����Y8�#W��V�� � wJ��g\u0001���)�\u0012�\u0006%k��U\"�Ώ�o��d����4���S1��J�\u0007\u0019� ��] \u001aM�\u0007��\u000f��L0\u0015ɥ2���q4� Ͳ�F���\u001bQ@�l��oӯ��ݺ\u0002\u000f����#�m�\u0017H��7�T��B � ����\u0002)x�&����� �� ���4Z��m�\u0005�(�\u0016 < }\u0013h5��\u0014k��7�\u0016��\u0014�����7\"K\u0017�a.ȵ�_��V��h�ߑ\\,�3x@!U׷ �&oS\u001b��Q�z �{�Q0#�� b#�\u00172L�v]2p�\u0005 Ba� X�Gs < E�CD\u0017�\u001b��Ci$+�芪�G\u0001�R�Z����4���\u0005m��m[F|�\u0011�\u0012�ĳW�\u0011\u0002(kN��eU_�v��a=t��⻨��̶�1N���\u0002 < $� �N&;6S�\u0004 b�\u0002>�O�\u0001�\u001b?e\u0010��|�n\u000e�\u0014 / cW�l�����x��*�gk���ܯ \u0004�0*�p ���j\u0015�\u0004>�M��IP��n�GJr�Ŝ%��i�,�'V���Oٙ!�\u0010��#�?S���/R�\u001b��e ��e�E�˼��\u0007:�\u0003 �9�C 5��\u0013�_(\u0010�\u000fc�u�6��\u0018��|�k�'��)��-6����h5� U���F��+{�(�\u0002�W���\u0003y\u0002\u0014\u0014��T�mO��NK\u0000Z\u0001Zί���_o x�K��E���\u0011&�ʵWy�}Z��w�\u000e;�\u001b 4��Z�VW�}s�\u0014�^���\u000f��� `�>6��C\\�W���j\u0005,\u0016q\u001a��\u0005\u0015S\u0007d5�|@���: ��eA�[C+U��6z���^����M�\"c 9!\b���S4�n�� \u0000�C�\u000f�mz�f�\u0012 ��o�;�)0 ?\u0013\u0017\" >^��P�N&�2X� ���[�N�/u�T�ӫ�\u0007Ή�\"�FE8��3hw1W� ��k�\u0004�e�Q�K�\u0002\u0004@rB���r\u0013�;y� \u000e� \u0016�B�6;���??OݑH�Aw1 ��E꤀~ɝ 0�.R��l�uʬ%o��| ��\b(�~c�* �|HOC� < �����[��\u0019nY����#��� 9�@�w긬�������D}� =���\u001a S,\u0005c\u0015� ��'�e�\u0007��1D�c����H\u0004� < \u001b�!\u0014��\u0011չК 4�2�\u0007���ka�6\u0015�Y^�%� ��Z�%\u0016�k����GI�:�r�r�:u�`i Tyf�ԥ-W�\u0015��� ��+\u0012!\u0017.+�?^��ʿ\u0006��d\u0000\u0006 \u0018\u0003_��U$��J�\u0006@�֡�\u0007\\��(\u0014_�����b�����@�Nwq�ȸْ�!X7Vt(]�R7\u0012i�r�P�cg;i��c�`̓\u00189��}\u0002�\u0016go��z�\u0013�'OἉ�ڨ\u0019)���Bvу����.�+� �\u00060p\u0007��b��`´�@ ���9�Q��W>�H��f/3S�2��\u0016`ħ�j𥱻�ā5q����\u0007�T �K� �����)|��d\u0015\u0010�`�*�|��6�!�8�z�wO��)�/e������Z�y[�\u0005� }*`�N5� �\u0015��1ڝv�Q\u0017u���E|��\u0018\u0002C�Eo���F���[z[3wEO�����[=�ר�;F��`��\u0007s2���?Z�\u0006_��� �U\u0011Hf\b\u000e�\u0017Xy~H�d� \u0013z�� a�1����I\u0019� d�;�-#+[x�Q�\u0017 < �\u0018>xK�Qۭ < ~}x���ћ� < � v��C2n,�\b\u0017�+\\����3n�a\u0013j�����������2R���\u000f�#�O� �md@�ox��RD��-\b\u0000�Q�]�\u0012��5�� < �\u0001V.�\u0019=�� ��mA8 �[ < �Z G�������#�\u000e��~4�?���ޜ'�L\\�b4Q4�b�z�$�aE>�����(�A\u0016\u0013\u0018�\u0005]r#��2��PxG\u001b#������(�f�� ���p��}0\u0019����\u0012C��\u0013\b\u0019\u001aP>GǧC��� �P\u0000��ླྀ��+ �\u0004�+1�9\u000e7\u0003\u001axa��R��L�΁\u0011҆\u0001�\u0007z�ņ����\u0015 AX�C\u0000�:uE�l�6\u00180 p\u000e�[�C��5:�7��|�`K����95�\\��n&�\u0011�\u001a�*J�\u001a\u0010\u0003`i�������w�rо��\u0015ϝ�{\u00120���Gw#�\u0000U ��D�̖\u0006N e\u0002u\u00178 �ض\u0012�\u0000�(�]j\u0004�g�\u001b�::S �#ѕ���C�\u0015��SQU�\u001b 8ox��˄Ya���i,5�ZST.�D\b��� < >\u0006�b (Dl �\u001b�aJ�4t�Z����� _ \"X��0�&�g���%�B�\u0001��a���\u0003�9�T3ً�j�ܩ� R�U\u0015O����|�Ϭ)9c� ��\u0010�/��f�[�g\u0006�\u0003} `\u0010q��� �FÊ\u0002\u0002���\u0005�����Fc�^W��rt^��ߔc��sE\u0007�1 �9PZG\u0002\u0003�� yЯ� *�v\u0007��vOy�� \u0000ٶ:�x�\u0000 \u000e �\u0000 G� X�ӯ9���D,�\u000e\\�j\"ŉ�a����� ����\u0006z\u0013:��D3��,X���*,v���\b� Y�\u000f\u0002 < �;�6fB\\\u0013�X�� aI�U+�\u0005�$��m�3r��\u0005���\u0006�ØZ,�Q�_�(� �I�fDM�Y��*�Ւ\u0015N�e�� �!y 2���\u0007E6�����\u001b1�s ��P\u0000C\"\u000eGS�q�ʋ\b,��^���\u00030;\u0007��і\\�f��� ��4� ����Kˊ�b\u0017�㼷��_\u0006���\u0014¹a�O�K� < �|_��$�lKS�"
     },
     "https://www.tpg.com/news/": {
-      "sha256": "701cb72ede575e4491bbd02a9228d6280daef8bc560051258411bc88e7465f8e",
+      "sha256": "b7df1f288f7e90cb956bce00cfb6e9a0e13d8b41a1b80212566848e441dd58ac",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.tpg.com/news/",
-      "bytes": 17294,
+      "bytes": 17282,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:28.260777+00:00",
+      "last_checked_at": "2027-01-02T00:40:55.139721+00:00",
+      "last_error": null,
       "category": "GP",
       "institution": "TPG",
       "associations": [
@@ -3916,8 +3914,7 @@
           "source_role": "contact_ir"
         }
       ],
-      "source_field": "Public Contact / IR Page",
-      "_content_sample": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�}�r�8���} �fv�Ԉ�H}Xr�޵���\u0019;��Nrv㔊 �D�\"i~XVfSu��Vݪ�\u001a�Q��n\u0000��/����go�fb�\u0004\u001a�F���@7~������������\u0015��l�\u0019m׈S� [ ��ڀ\\��\u000f\u0006��oi�M��=��w�9 ��to��dj�&{ڈȶ���ܮ�~Dj\u0000�h�ί\u0013\u0012j�1��s\u0012nעp(�j\u001b���M�v��\"S��C@�uB�@��e��m��Z\u0006��C]� +�4[\u000e �&� \u0002�-�Z�]��_h�&�}2ܮm r\u0017n\u0004�\u0016Z�Ƅ�����\u0005� �c/-c���r��\u001a�>�{�f{�u;Qc�\u000e�jMҀ\u0010C@\u0006P�� p}kd9۵�\u0014� < �>m������wC\u0012\\\u0003\u0016�I�h��Wc�� �k��8�F㐢�n��S{�Ѡ=���h ûhB�PGJ���h�G=��[�qFF����;�[�#ݖ�ߌ�\u0007\"\u0012�3�\u0004cB�b\\�q�\\\u0007\u001bMy4�6�޴�\u0019^�\b�x��� &q h\u0002�� �2�2���W]w|�];�����Q�_߬\u001bx�F��V/RZ���v��qǝ��\u001b���� \\��޼\"����z�u\u0003oݵ�Aw�:SW];�ʗ�D��@4yf�2�d�� < ��! ��o�d g�5۝.�V[5��^ z�L\u001bW\u0001��@I�o�Tj��~ol������J��́Ұ\u0018m��\u0015����^�� S� \u000f� %�|��4�Znnn�'�?6�+�����4B3j�Qx}o(�����L\u000f���Jto(Mm�$}��0�����(_F��kk2�n��� �i�w��m0\u001bL\u0007� ���\u0014t\u001a=lN��ro(j�u�\u001b��[����PZcӚM���T� � E��Dq۝�B���\u001b��t���;m���� �5��ܑ�oj�}o(�H 0��{�Rޭ����>��1gMM��0��|�2 �cFI��r`}!�f^E���b�� m�s� �ΈM@�\b�I\u0017�\u0007�n�o\"0�0|-�\u0011��\u0013\"�c\u0002*9�!�4����9�\u001b���@�@\u001a��\u0004a6�\u0002�� ױ@-�;;\u000eC/��ؘN���\u001b5 w��i��t��]��(���\u0016EP@$ݍ�:k�B l��\u0002�\u0015�\u0011X!\u0019 �\u0005\u0010�Tqa�E;B(I������\u0004̛\u0002��I��5�d�}#��`\u000e6�l��\u0001�и�F%#\u0000��h�\u0010 ��a�pj�!� �7��A4�h�l\u0000*눰�J*V �t�� t\u001a�i:� ����'B\u0015���\u0006�+��n\u0011�|�� E���e��9��\u0006��|\b�D� < ���zP��֋?������Ͽ����K���`���g�p�\u0000��϶�\u0004�+�\u0002�=�\u0018����:�\u0005d�h�����\u0017/�����&\u0016ym3z��.��;����ŧ�������\u0013�ŋ���io��~�Jڑ6#���=�����\u0017{�ٳ�W &0� < �\u0007��z&N���l\u0018��Ds��>%\u0017��o� `�_L���i>���5I�r\u0002`�=2t}���>|��O__ < �Z��\u0002m\\#B���\u0018��\u0005���\u000e.��g���?߼}��� KA������mg4�٤K�� �fd��j��\\\u0010�k�v~5�[il����B��e��ݠ?6��ί�\u001bW��>�[��f�v@i#� Hǌ:5��R\u0002:A\u0003=-HA����\u0004���Z�&1\u0007��k\u000f�\u0010V���l \u0004;yyk\u0005�n٠8o�\u000e` \u0019z�c�1v��ؕ�L < ��L[7GA��\u0012�\u0017z�%~��q=|�q\u0010\\[�\u0011L�x �4�,'�1��s�,���o����Ƽ=ď��\u00063� �ˤW�l��ˬ�[M�\u001b\u0014��0P�W�o}�\u0018\u001a�����\u001bV �����\u0010���5ݪ��5�g���\\�1t]\u0001\u0010 �\u0005Lyi����\u0004�\u0019܎ ��z1 q'W\u0014��&���\u0001�\u0002Q#�*@s(� y;ڡdr�[ 8�w\u0014,) �� �k�6�+\u0011�SV\u0016\u001b��e�,PJP\u000e�? ¸�'= C��N �PЦ@\"r\u00074� ��f\u0007���A�]\u001bY�l���@�#!7�\u0018�\u0016X�( A1�1����8v��D��ɯ\u001b�a �m}Ol�E�j!��ʭ�m��\u0012�J\u001a�yfd��f�S��p,\u0007� a1Ppv\u000e�\u0017�\u0003�H��\u0017�D˰ydڵ���9�o��X���}\u0007ڤ�Wm⽔\u000e�\u0000�R�A{#�Q�j�E�&�LR4 a�P\\'s2� I �S��\u001b���nk�L�\u0018�\u0005\u0005�\u0001����:$����\u0002v��5xyK\u0012��U�` ��صA��u!����\u0005���}\u0005J+��N�1K��긵'70r+�tg߶�t�`\u0014�� �L7���ZX��W��S�\u0005C��Q\u0018m��\u0002� \u001b9���2���K,�\u0005\u0014�\u0011h\u00102hR�n+�����u�-A� ��� ���A�\u0006\u0002'w�Xs@� Z�a���|EN\u0001ڞ8\u001bJ��V7���\u001b�G� �} �� �\u0013\u0000nq\u0007ͽW��� | ���USXayY������XZ^�q|��,b�S��\u0017�]y �[1�\u001aHp�\u0014|�u(���r�����i�`Z��q�\u0000�5X\u0015^�>L�'P��O�Zϟ+Ȏ�h�1�pG#�T\u0014 \\�b5ِ�&F \u0014?\u0006���y�\u0015��je(#\u000e\u0011�\u000e�}����-��O�q$V9!d�\u0018Q\u001aV� (��}�&��E�@��\u0012\u0002��z䣹t?j �\u0012Z\u0014,Ǒ?� \u0002.��**�p��= � l\b� ��\u000e�o��X��qh/�=����2�\u001b���I\u0001:�b侲> �\u0016\u0012͵ Mw�\u0010\u0016�]�+�_���\u0003�%\u0002q\u0019rn�˚���f�\u0001Ǔȗv��z�T ��M�E0� < ��Q�b��� ��G\\�& �S��^ �\u000f��\u0000%\u0013H\u0007\b�_�Ů�0���\u0010� $ ��^�\u000f�\u000e\u00055,TH;�+5��z�\u0000�X �\u0016F>\u0001Z�� �|)ò`G\u0013g�(����x�wh#�D�ӆr`�\u0012��� {\u0013��\u001b�!�'�� \u0001\u0010 �\u0019����\u000e�u�:\u0007\u000e��\u0006eBC�\u0015@��#t�d��\u0016��\u0000ƁU���\u000e\u001aa�Hwy�/�KԞt��uk? �s���\u000e��\u0011 ��{I>s�/\u0007|A}�;\\I|MG\"�+��.�H�ő�N㑐��HH����Nq$��� �HH8\u0012��0\u0012�8\u0012ˑ�w=��+b��\u000e �ڪK�jO�sAWd\u001ab����n�Q��4c��h) �n� s'3S U\u001aZ�\u000e�J�p����\b��-N1\u0002�\u001a�6�c� �5}���(��OP�r:� (��\u0007��\u0004����n]Ɇ�ɹN �O��'\u0015u/-�W�%�`)�\u0013\u0010\u001a6�A}�&a�\u000f���1���~��;,�G\u0000V� \u0016T��ˑE��s�N:O�=\u0010�4��\u0018��\u0003� U \u0014}gV@2kc�2�p2+�|2\u0017mt\u001b���e��x�����lМ �rF��+�\u00024g�⁜��9�qt=T?\"\u0007�e\u0019rB�\u0013�$����>pnrԠ\u0010�\u0014 �\u0000S Z��\u0018���-�[5�7��\u0003�}���\u001a�K�����ʉ�t�R|&�\u000eX2�a2���%%an��+3�'!3��M{��@�?���IK\u000f\u0011k�xH\u0016PQ�]˲�@QR�p�a\"�OA��\b[���`�� T�\u0001��ԋ�O�֓� \\\u0019\u0013�T�\u0002��K}��\"�?(g�c�Y\u0006�4��b�����^����\u0015���y��\u0003��V\b��>0\u0010}#���:6r[\b �֣\u001a�E\u0016�=|A\u000ft�Z\u000e�'!%&P1�F��X�\"l �Փ�\u0012K籟�}`��gf`�}\u0010����b�\u0012\u0013�fJ\u0017F�i�\u00150r��_J���zq^I� 8�wG��逧��� }�\u0016?9�!z-=��\u0011��\u0018�x\u0018VNyI5G\u00165\u0007 < ��@����ω�rZ�ąst�| �e����Ȃ��w�N�� ��\u0015 ��Зc-�m�ˌ\u0006s��a\\�X��\u0006�����0U'\u0014w�\u0016NFӚ�$���ł��T Gr6x^�:�IL���\bm�0N\u0018r��cb�\u0016��\"��!J��Ň+�f\u000fG\u0010�GV� �� \u0000���ܱ(\u00120a\u0010���ר��8�KW�B+wh�[�{K�7Z_\b�o��x��7h�+?�JI��ȷ��d�Kk�/�\u001b�O8� O�S����%�/t�� E��t���\b&#�dF.�b MtG�lYQ�@4=�4�n�����v�)�ô.}���� )xx\u0012Hmv\u0004���I �S{s���I ��i�\u0015>= �Ԧ�\u0016 < = �@\u0016 h�ӓ@Km�\u0005�§'�\u0016�(�Z����\u0013��s�0\u0016d����؊\\�f� ��rNw\u0006w鑪�-��uj\u0003�\u001be[���\u0014��@B\u000f �*�C)ۋ7�\u0011\u0005uiJ� !!��d����;u�e0� \u00156�)lR��I��ֈ\u000f��\u000e�\u0011;\u0004����x�\b ��^� s\u0003 ��\u00034��ҙe�\b�[��P�|\bRl!ǈ�\u0017�\u0012���߳���\"����L+��\u00054J�V�#���Aoh\u0014h� G\u001a\u0000\u0000�j��\u0014����\u000ef[B�X\u0003\u0000��%r\u0007��0�[���5�^�]g�Ǡ9�\u001a���m��a�3+���k��q�uڍ\u000f��\u0013 a���\u0012j�tom���\u0002 ׋�\u0003��\u0004a+�P�@ha�=\u000e��k�/� ���!J���̥�j�]Xi�g\u0011�\u0000��\u000f\u0000\u0006�=\u0001ߖ�i\u000fR _�\u0017��6�\u0004��)���i��G�b�'\u0016c� �~��\u0006��\\0�q�N\\�؁ < \u0013�Ț%S�O�o �x�ȿ�?a�v��hǴ�[�G쯴{(}�K ʧ@:��Vw\u0018����0h��� \u0006H\u0011y�PPki�,\u0013C�����\u0002*��9P\u0001�o�\u0012��ʷr\u0004T@�ۙ�U��fF\u0015d���_\u0001�og�W@�\u001b���b���1�����&�J �r��F� ���M\\\u0001��D��Z�h�Ҡ-\u000f\u000f�a6H\"i�K3��).s�_JNw�3 �~ �� ���i��\u0000mى \u0018�\u000e�M�\u001a�9�U�Y��G\u0018 f��d��p� ?:m�.5z�9 Bb� X�G�^\u0018\u0010{��~\u0003:{� g)}�.�Q\u0000�\u0014��Lic\u00166� \u0002�ڦv�m\u0019�DG���6-̩\u0012!��&va < \\Z f�N�al\u000f]\"�.* < < �-3�I �^ Q�\u0003�����M�=x�\u0001 � \u0001 \u0010`Eк�S �T�7��@M��0v/�X��\" \u000f�VM�l��{�۵��\u001aFe\u0016���F��8��z�1x �~�m�HIv\u0002c�$��j� < �'V���3����\u0003F\u0010)�L�M��\"�q����� �4��\u0019���J�z \u0001SY?�Pөu\u0002� = �\u0012���\bܺa��\\\u0005 'w����V� k[�MfcL&Z��G�z��#_�Ƶ�OP��?ڪ}$�)�\u0013��2�z��O?M��0jAI(A\u0013Bme� �kV���ɰ��ǂ�~�s1}���\u0006 ��n[��`y\\y�fOVz\u0017�������/��V�YceAFZCk^TQdU��\u0012�Ζ�΋ \u0019��VʬT�� 6LÇ�nq7\u0018ل�� �9ҜQ�tܪ\u0011G~\u000e\u0000=\u0017G��l��M��\u0019���5v�\u0000�/ �篟�������Wn�0 �\u0002�!�`=��(�\u0019���$�\u0003��0W��� ^\u0018���j\"����2NJ�\u0011x� �eQ�\u0012�Z��sƅ��1ɮ 롣�� < �`��\u0000� �S�% \u000e�\u0011,�/t\u0002#[�8`�9&\\r,P\b�I���l��~ \u0000��\u0000VA��_��MD��L%6@�K�ɒ��k���)A�%Ԓ\u000e ��\u001a�\u0013�� G�M�L �����~\u0004JQ�� ��k%�/��KJL\u0006�r�8�~Ŕf�\u000f*\u00111� o$ \u0001�yR3��l��� < �Y��A��f�ץ�\u0005 �5�t�\u000f�\u0016�7�\u001b\u0007�:�\u0016so\u0011��j\u0000\u0003�\u001bd�\u0013z\u0017�i�L \u0006=m�BH����g\u0018I2��,3�kCtZ\u0001#�\u0002V�/J�����8U@�������~T%ƙȟ\u000f_��w��v�Bˀ�\\ f\u0013ݵ� �/⮃H�5Ib&(=��}!\u0007\u0003\u000f\u0005�.�\u0010���35����'Y�߲Y��ë��6��0\u00174\bP�Bߕ�[Ԣ}�\u0006Ah�H�~)��W�����C�8���e�N \u0010���� ��NN���\u0000U%S\u0014qǩ��Î�Xo�B\u0017��\u000e��n䗯� �nF\u0003 X��\u0018�s��?=-�X�'�mK� �V� t�0~1�-�\u0004�c즅�O�� )\u000eQ\u000e\u0010��� LU}F5X�kG��Zl�1��Ǆ���9\u0012C�l &�R��\bd��;��ӷ� W\u0001)2������r�>\u0007\u0013��R�E ?�� ��l���Ӻ������V����>6�6���� 7�=���5:}��4��]�Q��'��0��\u0019�\u0004�\u0000��&l�Vu��\u0003n%O�=�Vr�"
+      "source_field": "Public Contact / IR Page"
     },
     "https://www.sec.gov/Archives/edgar/data/1176948/000162828026067994/a2026q3-ex991.htm": {
       "category": "GP",
@@ -3976,7 +3973,7 @@
           "bytes": 3016917
         }
       ],
-      "last_checked_at": "2027-01-01T18:35:45.234920+00:00",
+      "last_checked_at": "2027-01-02T00:41:18.910732+00:00",
       "category": "GP",
       "institution": "Brookfield Asset Management",
       "source_field": "Latest GP Report URL",
@@ -4050,7 +4047,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": true,
@@ -4104,7 +4101,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:46.317416+00:00",
+      "last_checked_at": "2027-01-02T00:41:21.271607+00:00",
       "category": "GP",
       "institution": "The Carlyle Group",
       "source_field": "Public Contact / IR Page",
@@ -4388,7 +4385,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:50.649272+00:00",
+      "last_checked_at": "2027-01-02T00:41:28.360619+00:00",
       "category": "GP",
       "institution": "Silver Lake",
       "associations": [
@@ -4414,18 +4411,18 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:52.759661+00:00",
+      "last_checked_at": "2027-01-02T00:41:30.723732+00:00",
       "category": "GP",
       "institution": "Partners Group",
       "source_field": "Latest GP Report URL",
       "_content_sample": "Skip to main content EN-Global EN-Global JP-JAPAN Click here to open search box search input {{ key }} ({{ value }}) Link to Homepage About Us About Us At Partners Group we see things differently. So differently in fact, that we built our company around a uniquely integrated investment platform, forged to leverage the new age of private markets. Our Approach Our Heritage Our Sustainability Our Team Follow our updates on LinkedIn close icon Our Investments Our Investments We think like entrepreneurs, with a thematic investing approach that seeks to find attractive companies and assets and to transform them into market leaders. Private Equity Infrastructure Real Estate Private Credit Royalties See our latest investment news close icon Our Solutions Our Solutions Our investments are the building blocks for a wide range of private markets solutions for investors, encompassing tailored mandates, evergreen funds, and traditional closed-end limited partnership and SICAR structures. Institutional Investors Private Wealth Investment Options Client Access See our latest private markets perspectives close icon The Campus Welcome to The Campus Partners Group is collaborative by design. Our headquarters is built as a campus where we can share knowledge, foster insights, and create innovative ways to deliver for our investors. The Campus is our way to bring this experience to wealth advisors. Read on to learn how we select investments, create value, and develop evergreen fund solutions for individual investors. Investment Process Value Creation Portfolio Solutions Advisor Resources Five lessons from 20+ years in evergreens close icon Shareholders Shareholders Partners Group Holding AG listed its shares on the SIX Swiss Exchange in 2006. As a firm, we are committed to meeting high standards of corporate governance, with the aim of guiding our company to further success. View more Share Information Reports & Presentations Annual General Meeting Financial Calendar Analyst Coverage Corporate Governance See our latest corporate news close icon News & Views News & Views Catch up with the latest Partners Group press releases, content and research. View more Perspectives Press Releases Videos Firm Updates In the Media Subscribe here to receive updates from Partners Group close icon Careers Careers Build your career at Partners Group. Join the Investment, Client Solutions, or Operations & Corporate team to unlock your potential and create lasting value. Welcome Career Opportunities Investment Client Solutions Operations & Corporate Work@PG Financial Analyst Program How We Hire Open Positions Partners Group Portfolio Companies Five lessons from 20+ years in evergreens close icon EN En JP Click here to open search box Open and close mobile menu About Us Our Approach Our Heritage Our Sustainability Our Team Our Investments Private Equity Infrastructure Real Estate Private Credit Royalties Our Solutions Institutional Investors Private Wealth Investment Options Client Access The Campus Investment Process Value Creation Portfolio Solutions Advisor Resources Shareholders Shareholders Share Information Reports & Presentations Annual General Meeting Financial Calendar Analyst Coverage Corporate Governance News & Views News & Views Perspectives Press Releases Videos Firm Updates In the Media Careers Welcome Career Opportunities Investment Client Solutions Operations & Corporate Work@PG Financial Analyst Program How We Hire Open Positions Partners Group Portfolio Companies Shareholders Share price View share information At Partners Group, our shareholders support our business. We are committed to meeting high standards of corporate governance and guiding our company to further success. Partners Group Holding AG listed its shares on the SIX Swiss Exchange in an initial public offering (IPO) on 24 March 2006. Today, Partners Group's employees remain the firm's largest investor group. Reports & Presentations View all Interim Results H1 2026 Audio 2026 Interim Financial Results Report PDF 2026 Interim Financial Results Presentation PDF 0:00 Audio player close icon Financial Calendar View all 13.01.2027 06:15pm CET Announcement of AuM as of 31 December 2026 16.03.2027 09:00am CET Publication of Financial Results as of 31 December 2026 18.05.2027 4 : 30 PM CET Annual General Meeting of Shareholders Currently there are no upcoming events. Ad Hoc Announcements (Art. 53 LR) View all {{ formatDate(item.date_published) }} {{ item.title }} Download Explore Further Annual General Meeting of Shareholders Learn more Analyst coverage Learn more Shareholder relations contact Learn more 0:00 Audio player close icon Sign up to the latest Partners Group updates Receive our press releases, corporate news and updates to your inbox. Subscribe Link to homepage Partner's group logo Client access Contact Us Cookies notice Careers Our offices Privacy notice Shareholders Subscribe Disclaimer Sitemap Disclosures Fraud Prevention Linkedin Twitter Instagram © Partners Group AG, all rights reserved back to top You are leaving this website × You are about to leave this website and visit an external page. Please note that PGPE Ltd is not responsible for the content or security of external sites. Stay on this Page Proceed to External Site"
     },
     "https://www.ardian.com/investors/investor-relations": {
-      "sha256": "b39bae24cd4c8e2ae8735b8a82f0e49a04a931a70eed842b3676e3a4554fba97",
+      "sha256": "98efae38670a2aae729d3d3ae6d9073b9cc511c5d22390ab0f8d743218c5caeb",
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "final_url": "https://www.ardian.com/investors/investor-relations",
-      "bytes": 150387,
+      "bytes": 150394,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "html_and_linked_pdf_text_extracted",
@@ -4439,7 +4436,7 @@
           "bytes": 4949532
         }
       ],
-      "last_checked_at": "2027-01-01T18:35:59.861619+00:00",
+      "last_checked_at": "2027-01-02T00:41:37.618372+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Ardian",
@@ -4535,7 +4532,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:36:02.648288+00:00",
+      "last_checked_at": "2027-01-02T00:41:40.381247+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_error_type": "http_429_rate_limited",
       "fallback_attempted": false,
@@ -4635,14 +4632,14 @@
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.platinumequity.com/contact-us/",
-      "bytes": 224008,
+      "bytes": 224006,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:08.768854+00:00",
+      "last_checked_at": "2027-01-02T00:41:46.798930+00:00",
       "category": "GP",
       "institution": "Platinum Equity",
       "associations": [
@@ -4668,7 +4665,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:09.073882+00:00",
+      "last_checked_at": "2027-01-02T00:41:47.103097+00:00",
       "category": "GP",
       "institution": "Platinum Equity",
       "associations": [
@@ -4710,7 +4707,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
       "last_error_type": "http_307_redirect",
       "fallback_attempted": false,
@@ -4786,7 +4783,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:36:09.767923+00:00",
+      "last_checked_at": "2027-01-02T00:41:47.822459+00:00",
       "last_error": "HTTP Error 307: Temporary Redirect",
       "last_error_type": "http_307_redirect",
       "fallback_attempted": false,
@@ -4819,7 +4816,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:10.334824+00:00",
+      "last_checked_at": "2027-01-02T00:41:48.369660+00:00",
       "category": "GP",
       "institution": "TA Associates",
       "source_field": "Source",
@@ -4837,7 +4834,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:12.610967+00:00",
+      "last_checked_at": "2027-01-02T00:41:48.879172+00:00",
       "category": "GP",
       "institution": "TA Associates",
       "source_field": "Public Contact / IR Page",
@@ -4862,7 +4859,7 @@
           "bytes": 364033
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:24.098838+00:00",
+      "last_checked_at": "2027-01-02T00:42:02.621328+00:00",
       "category": "GP",
       "institution": "Hillhouse Investment",
       "associations": [
@@ -4888,7 +4885,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:27.780901+00:00",
+      "last_checked_at": "2027-01-02T00:42:05.065548+00:00",
       "category": "GP",
       "institution": "Baring Private Equity Asia / EQT Asia",
       "associations": [
@@ -4903,7 +4900,7 @@
       "_content_sample": "Skip to main content Who we are What we do Shareholders Insights LP Login LP Login Overview The EQT Share Corporate Governance Bondholders Svenska Shareholders With a Nordic heritage and a global mindset, EQT has a more than thirty-year track record of delivering consistent and attractive returns across multiple geographies, sectors and strategies. Reports & Presentations Upcoming Events Financial Targets & Dividend Policy Contacts News Watch the replay EQT Value Creation Day in London 2026 Q3 Announcement 2026 Q3 Announcement 2026 Presentation Webcast Transcript Guides and key documents Guide to EQT's financial model and statements Guide to EQT's ownership and lock-up structure Annual and Sustainability Report 2025 Corporate Documents Reports & Presentations Name Date Items EQT’s Annual Nordic Shareholder Event 2026 November 24, 2026 1 Presentation Download Q3 Announcement 2026 October 15, 2026 4 Q3 Announcement 2026 Download Presentation Download Webcast Watch Transcript Download Half-year Report 2026 July 17, 2026 4 Half-year Report 2026 Download Webcast presentation Download Webcast Watch Transcript Download Value Creation Day 2026 May 20, 2026 2 Presentation Download Replay Watch EQT AB Annual Shareholders' Meeting 2026 May 12, 2026 13 Recording from the Annual Shareholders' Meeting 2026 Watch Notice Download Notification of participation and advance voting form Download Proxy form Download Nomination Committee's proposals and motivated statement Download Information about proposed Board members Download Remuneration Report Download Auditor statement 8 54 Swedish Companies Act Download Board statement 18 4 Swedish Companies Act Download Board statement 19 22 Swedish Companies Act Download Auditor statement 20 14 Swedish Companies Act Download Presentations at the AGM Download Minutes Download Name EQT’s Annual Nordic Shareholder Event 2026 Name EQT’s Annual Nordic Shareholder Event 2026 Date November 24, 2026 Items 1 Presentation Download Q3 Announcement 2026 Name Q3 Announcement 2026 Date October 15, 2026 Items 4 Q3 Announcement 2026 Download Presentation Download Webcast Watch Transcript Download Half-year Report 2026 Name Half-year Report 2026 Date July 17, 2026 Items 4 Half-year Report 2026 Download Webcast presentation Download Webcast Watch Transcript Download Value Creation Day 2026 Name Value Creation Day 2026 Date May 20, 2026 Items 2 Presentation Download Replay Watch EQT AB Annual Shareholders' Meeting 2026 Name EQT AB Annual Shareholders' Meeting 2026 Date May 12, 2026 Items 13 Recording from the Annual Shareholders' Meeting 2026 Watch Notice Download Notification of participation and advance voting form Download Proxy form Download Nomination Committee's proposals and motivated statement Download Information about proposed Board members Download Remuneration Report Download Auditor statement 8 54 Swedish Companies Act Download Board statement 18 4 Swedish Companies Act Download Board statement 19 22 Swedish Companies Act Download Auditor statement 20 14 Swedish Companies Act Download Presentations at the AGM Download Minutes Download See all Upcoming Events EQT applies a silent period prior to the publication of its financial report for the period January - June, the year-end report, and the interim management statements for the first and third quarters. The silent period ends when the relevant report has been published. Detailed dates can be found in EQT’s financial calendar. Outside of silent periods, EQT is available to shareholders, analysts, and other market participants - responding to questions in line with publicly available information. EQT has robust internal frameworks and processes for handling stock market relevant information. Read more 20 Dec 2026 - 25 Jan 2027 Silent period Add to Calendar 26 Jan 2027 Year-end Report 2026 Add to Calendar 20 Mar 2027 - 19 Apr 2027 Silent period Add to Calendar Go to financial calendar Financial Targets and Dividend Policy Total revenue growth Total revenue growth is expected, over time, to exceed the long-term growth rate of the private markets industry. Adjusted EBITDA margin Adjusted EBITDA margin is expected, over time, to be in the range of 55 percent to 65 percent. Dividend policy EQT AB aims to generate a steadily increasing annual dividend per share. Contacts Olof Svensson Head of Shareholder and Bondholder Relations About Beatrice Kühn Jungkvist Shareholder Relations Vice President About Matilda Hellman Aasen Shareholder Relations Vice President About Sarah Waktel Executive Assistant About News Exclusive News and Insights Add your email address below to sign up for our EQT newsletters. Sign up now Contact us Offices +46850655300 Press Newsroom [email protected] Careers Careers at EQT Follow us LinkedIn X YouTube Instagram Legal Terms and Conditions of Use Cookie Notice Privacy Notice EQT Policies & Statements Complaints Handling Procedure Sustainable Finance Disclosure Fraud and Phishing Awareness Local sites Japan - 日本 Go to the top ©EQT AB 2027 . All rights reserved. December 31, 2026 EQT portfolio company Cerba HealthCare to change ownership December 16, 2026 EQT broadens access to some of Europe’s most innovative tech companies for individual investors, with new vehicle investing alongside Scaleup Europe Fund December 9, 2026 EQT consortium raises offer for Kakaku.com to JPY 3,750 per share December 2, 2026 EQT Life Sciences leads Relief Cardiovascular's oversubscribed USD 62 million Series B financing"
     },
     "https://www.macquarie.com/au/en/investors.html": {
-      "sha256": "e163a456660de812c9279753e62d1edb4737b88f3992402ba31ad12606d4fd1e",
+      "sha256": "4334f7e681b16b914227920707815555acb38c70c5d4534a678df74718409411",
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.macquarie.com/au/en/investors.html",
@@ -4914,7 +4911,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:32.944672+00:00",
+      "last_checked_at": "2027-01-02T00:42:11.575315+00:00",
       "last_error": null,
       "category": "GP",
       "institution": "Macquarie Asset Management",
@@ -4947,7 +4944,7 @@
           "bytes": 204177
         }
       ],
-      "last_checked_at": "2027-01-01T18:36:40.905966+00:00",
+      "last_checked_at": "2027-01-02T00:42:20.037899+00:00",
       "category": "GP",
       "institution": "Adamantem Capital",
       "associations": [
@@ -5088,7 +5085,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:56.297334+00:00",
+      "last_checked_at": "2027-01-02T00:43:50.204319+00:00",
       "category": "LP",
       "institution": "Fubon Hyundai Life Insurance",
       "source_field": "Source",
@@ -5130,7 +5127,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:38:01.133295+00:00",
+      "last_checked_at": "2027-01-02T00:43:54.405038+00:00",
       "category": "LP",
       "institution": "DB Insurance",
       "source_field": "Latest LP Report URL",
@@ -5172,12 +5169,12 @@
       "final_url": "https://www.hi.co.kr/serviceAction.do?view=bin%2FPA%2F03%2FHHPA03010M",
       "bytes": 984017,
       "document_type": "html",
-      "attempts": 1,
+      "attempts": 2,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:38:05.430654+00:00",
+      "last_checked_at": "2027-01-02T00:44:01.439620+00:00",
       "category": "LP",
       "institution": "Hyundai Marine & Fire Insurance",
       "associations": [
@@ -5225,7 +5222,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -5443,7 +5440,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:40:03.499631+00:00",
+      "last_checked_at": "2027-01-02T00:45:05.897823+00:00",
       "category": "LP",
       "institution": "Korea Asset Management Corporation",
       "source_field": "Source / Contact Page",
@@ -5492,20 +5489,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0240&disclosureNo=&reportFormRootNo=3160",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null
+      "manual_content_verified": false
     },
     "https://khnp.co.kr/main/contents.do?key=177": {
       "sha256": "68ebcb2dd3f4f451b470bce8ffe19411f2f288f6fea79abf1ffa6242542d40b0",
@@ -5519,7 +5503,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:40:05.384453+00:00",
+      "last_checked_at": "2027-01-02T00:45:07.737869+00:00",
       "category": "LP",
       "institution": "Korea Hydro & Nuclear Power",
       "source_field": "Latest LP Report URL",
@@ -5575,7 +5559,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:40:06.412571+00:00",
+      "last_checked_at": "2027-01-02T00:45:08.771081+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'with.khnp.co.kr'. (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -5745,7 +5729,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:40:45.200315+00:00",
+      "last_checked_at": "2027-01-02T00:45:47.744133+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -5929,7 +5913,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:41.769786+00:00",
+      "last_checked_at": "2027-01-02T00:41:14.476399+00:00",
       "category": "GP",
       "institution": "Ares Management",
       "source_field": "Latest GP Report URL",
@@ -5988,7 +5972,7 @@
         }
       ],
       "error_group": "page_extraction",
-      "last_checked_at": "2027-01-01T18:35:42.484957+00:00",
+      "last_checked_at": "2027-01-02T00:41:15.192736+00:00",
       "last_error": "HTML page had no extractable text and no usable linked PDF; direct document URL or browser rendering is required",
       "last_error_type": "html_extraction_empty",
       "fallback_attempted": true,
@@ -6019,7 +6003,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:37.410180+00:00",
+      "last_checked_at": "2027-01-02T00:42:16.331576+00:00",
       "category": "GP",
       "institution": "QIC",
       "source_field": "Latest GP Report URL",
@@ -6037,7 +6021,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:38.461984+00:00",
+      "last_checked_at": "2027-01-02T00:42:17.361087+00:00",
       "category": "GP",
       "institution": "QIC",
       "source_field": "Public Contact / IR Page",
@@ -6092,7 +6076,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "category": "GP",
       "institution": "Adamantem Capital",
       "source_field": "Latest GP Report URL",
@@ -6165,7 +6149,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "category": "GP",
       "institution": "TPG",
       "source_field": "Latest GP Report URL",
@@ -6263,7 +6247,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:46.854735+00:00",
+      "last_checked_at": "2027-01-02T00:41:21.789494+00:00",
       "category": "GP",
       "institution": "Bain Capital",
       "associations": [
@@ -6457,7 +6441,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:48.208602+00:00",
+      "last_checked_at": "2027-01-02T00:41:23.107825+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -6488,7 +6472,7 @@
       "fingerprint_basis": "normalized_pdf_text",
       "charset": null,
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:35:55.614176+00:00",
+      "last_checked_at": "2027-01-02T00:41:33.122833+00:00",
       "category": "GP",
       "institution": "Ardian",
       "source_field": "Latest GP Report URL",
@@ -6524,7 +6508,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_error_type": "http_429_rate_limited",
       "fallback_attempted": true,
@@ -6699,7 +6683,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:36:04.160565+00:00",
+      "last_checked_at": "2027-01-02T00:41:42.059536+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -6748,7 +6732,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:36:58.820500+00:00",
+      "last_checked_at": "2027-01-02T00:42:45.522771+00:00",
       "category": "LP",
       "institution": "The-K Teachers' Credit Union (KTCU)",
       "associations": [
@@ -6813,7 +6797,20 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false
+      "manual_content_verified": false,
+      "error_group": "access",
+      "last_error": "<urlopen error timed out>",
+      "last_error_type": "network_timeout",
+      "fallback_attempted": true,
+      "fallback_status": "all_alternatives_failed",
+      "fallback_errors": [
+        {
+          "url": "https://www.ktcu.or.kr/IN/IPW-IND-100101",
+          "error_type": "network_timeout",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "fallback_success_url": null
     },
     "https://www.hankyung.com/article/202608275822r": {
       "sha256": "94b4905a25d4062561be1726278f5742a6593954a5b33c20faacf43879cfa107",
@@ -6985,7 +6982,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:19.013260+00:00",
+      "last_checked_at": "2027-01-02T00:43:36.723980+00:00",
       "category": "LP",
       "institution": "Firefighters Mutual Aid Association",
       "source_field": "Source",
@@ -7030,7 +7027,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:36.021439+00:00",
+      "last_checked_at": "2027-01-02T00:43:44.877920+00:00",
       "category": "LP",
       "institution": "Government Employees Pension Service (GEPS)",
       "source_field": "Latest LP Report URL",
@@ -7078,20 +7075,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null
+      "manual_content_verified": false
     },
     "https://www.yna.co.kr/view/AKR20261116164900002": {
       "sha256": "3ee26b4eef9feca80cd069dbca8aa3187bf91bcc7c5d76a66856770d0bd76250",
@@ -7123,7 +7107,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:57.670410+00:00",
+      "last_checked_at": "2027-01-02T00:43:51.158655+00:00",
       "category": "LP",
       "institution": "Hanwha Life Insurance",
       "source_field": "Latest LP Report URL",
@@ -7247,19 +7231,13 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:38:34.387058+00:00",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
+      "last_checked_at": "2027-01-02T00:44:24.348773+00:00",
+      "last_error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>",
+      "last_error_type": "ssl_error",
       "fallback_attempted": true,
-      "fallback_status": "all_alternatives_failed",
-      "fallback_errors": [
-        {
-          "url": "https://www.koreapost.go.kr/kpost/subIndex/322.do",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null,
+      "fallback_status": "reachable_pending_manual_verification",
+      "fallback_errors": [],
+      "fallback_success_url": "https://www.koreapost.go.kr/kpost/subIndex/322.do",
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
       "associations": [
@@ -7284,7 +7262,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:38:52.839354+00:00",
+      "last_checked_at": "2027-01-02T00:44:28.760702+00:00",
       "category": "LP",
       "institution": "Korea Federation of Community Credit Cooperatives (KFCC)",
       "source_field": "Latest LP Report URL",
@@ -7351,7 +7329,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -7390,7 +7368,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:39:18.152840+00:00",
+      "last_checked_at": "2027-01-02T00:44:44.246362+00:00",
       "category": "LP",
       "institution": "Korea Workers' Compensation & Welfare Service",
       "source_field": "Latest LP Report URL",
@@ -7438,33 +7416,21 @@
       "manual_verified_data_available": false,
       "manual_content_verified": false,
       "fallback_for_url": "https://www.comwel.or.kr",
-      "fallback_status": "all_alternatives_failed",
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": true,
-      "fallback_errors": [
-        {
-          "url": "https://alio.go.kr/organ/organDisclosureDtl.do?apbaId=C0035",
-          "error_type": "network_timeout",
-          "error": "<urlopen error timed out>"
-        }
-      ],
-      "fallback_success_url": null
+      "fallback_status": "success"
     },
     "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030": {
-      "sha256": "9a095d76c1159dca1c2f669b247063e5576f5b104bd610d0fd722f2bc07869a3",
+      "sha256": "d78d8a52998b6dc6701890ac252751caf6a30aaef2292dcdeb9e5221ef73b23b",
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://yumam.kbiz.or.kr/asstMngmt/view?menuId=C070401030",
-      "bytes": 399294,
+      "bytes": 399314,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:39:30.965159+00:00",
+      "last_checked_at": "2027-01-02T00:44:46.837194+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
@@ -7479,18 +7445,18 @@
       "source_field": "Latest LP Report URL"
     },
     "https://yumam.kbiz.or.kr": {
-      "sha256": "7e489d4d273d615ce66cb44cf84bd12739fdaa5311e18f47edda32739c9a4970",
+      "sha256": "3f8d1dd224bb735cd544fdf9bc59420da843a45ba55a6601236e1fe8c70deddf",
       "status": 200,
       "content_type": "text/html;charset=UTF-8",
       "final_url": "https://yumam.kbiz.or.kr",
-      "bytes": 524795,
+      "bytes": 524757,
       "document_type": "html",
       "attempts": 1,
       "extraction_status": "success",
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:39:32.627711+00:00",
+      "last_checked_at": "2027-01-02T00:44:48.518417+00:00",
       "last_error": null,
       "category": "LP",
       "institution": "Korea Federation of SMEs Mutual Aid",
@@ -7523,7 +7489,7 @@
           "bytes": 235548
         }
       ],
-      "last_checked_at": "2027-01-01T18:39:39.890789+00:00",
+      "last_checked_at": "2027-01-02T00:44:55.623126+00:00",
       "category": "LP",
       "institution": "National Forestry Cooperative Federation",
       "source_field": "Latest LP Report URL",
@@ -7542,7 +7508,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:39:54.966106+00:00",
+      "last_checked_at": "2027-01-02T00:45:03.922627+00:00",
       "category": "LP",
       "institution": "Korea Asset Management Corporation",
       "source_field": "Latest LP Report URL",
@@ -7587,14 +7553,7 @@
       ],
       "manual_alternative_available": false,
       "manual_verified_data_available": false,
-      "manual_content_verified": false,
-      "error_group": "access",
-      "last_error": "<urlopen error timed out>",
-      "last_error_type": "network_timeout",
-      "fallback_attempted": false,
-      "fallback_status": "no_alternatives_registered",
-      "fallback_errors": [],
-      "fallback_success_url": null
+      "manual_content_verified": false
     },
     "http://kpub.knia.or.kr": {
       "category": "LP",
@@ -7619,7 +7578,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "<urlopen error timed out>",
       "last_error_type": "network_timeout",
       "fallback_attempted": true,
@@ -7658,7 +7617,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:40:36.518692+00:00",
+      "last_checked_at": "2027-01-02T00:45:39.077805+00:00",
       "category": "LP",
       "institution": "Heungkuk Fire & Marine Insurance",
       "source_field": "Latest LP Report URL",
@@ -7801,7 +7760,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>",
       "last_error_type": "ssl_error",
       "fallback_attempted": true,
@@ -7974,7 +7933,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "UTF-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T18:37:20.766461+00:00",
+      "last_checked_at": "2027-01-02T00:43:38.449073+00:00",
       "category": "LP",
       "institution": "Firefighters Mutual Aid Association",
       "associations": [
@@ -8016,7 +7975,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -8065,7 +8024,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -8132,7 +8091,7 @@
         }
       ],
       "error_group": "access",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00",
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00",
       "last_error": "HTTP Error 403: Forbidden",
       "last_error_type": "http_403_forbidden",
       "fallback_attempted": false,
@@ -8165,7 +8124,7 @@
       "fingerprint_basis": "normalized_html_text_or_metadata",
       "charset": "utf-8",
       "linked_documents": [],
-      "last_checked_at": "2027-01-01T12:46:10.801130+00:00",
+      "last_checked_at": "2027-01-02T00:44:26.157728+00:00",
       "category": "LP",
       "institution": "Korea Post",
       "source_field": "Korea Post official deposit-fund detailed management status",
@@ -8226,7 +8185,7 @@
       "source_field": "Latest LP Report URL",
       "source_role": "official_source",
       "manual_access_status": "manual_verified_dashboard_data",
-      "last_checked_at": "2027-01-01T18:35:17.706497+00:00"
+      "last_checked_at": "2027-01-02T00:40:43.174166+00:00"
     },
     "https://www.geps.or.kr/mgtNotice_financialAsset_financialCondition_tradingInstitution_selectionCmc": {
       "sha256": "582cf0ec3ff90a859bc22d7e757668c9f0f6b6a8c9c36765236646c6d909efc5",
